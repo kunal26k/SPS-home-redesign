@@ -1,0 +1,40 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Photographic",
+  "theme": "brand",
+  "axes": "mid/roman-serif/chromatic-green",
+  "hero": "Poster",
+  "nav": "floating pill",
+  "footer": "statement",
+  "imagery": "photographs, the owner own, natural",
+  "photos": [
+   "hero-campus",
+   "campus-deodar",
+   "program-*",
+   "gallery-*",
+   "events/*"
+  ],
+  "entry": "hero then about",
+  "fingerprint": "photographic/poster/pill/statement/join/rows",
+  "sections": [
+   "Hero",
+   "About",
+   "Academics",
+   "Voices",
+   "Life",
+   "News",
+   "Admissions",
+   "Visit",
+   "Footer"
+  ],
+  "signature": "the campus in the Deodar forests, hero photograph on a paper plate",
+  "waived": [
+   "80"
+  ],
+  "prompt": "Sharda Public School Home redesign, enquire or apply for admission",
+  "date": "2026-12-07"
+ }
+]

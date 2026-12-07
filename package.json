@@ -1,0 +1,13 @@
+{
+  "name": "sps-home-redesign",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Hallmark redesign of the Sharda Public School home page (static HTML/CSS).",
+  "type": "module",
+  "scripts": {
+    "vendor": "node scripts/vendor.mjs"
+  },
+  "dependencies": {
+    "@lucasmarkes/hairline": "0.5.1"
+  }
+}

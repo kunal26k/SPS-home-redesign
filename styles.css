@@ -29,7 +29,7 @@ strong { font-weight: 600; }
 .num, .dates time, .steps > li::before { font-variant-numeric: lining-nums tabular-nums; }
 
 /* One image treatment: the frame is the theme's, a hairline inset outline. */
-.about__photo img, .programs img, .life img, .nf-photo, .nf-thumb, .moments__quilt img { border-radius: var(--radius-img); outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; object-fit: cover; }
+.about__photo img, .programs img, .life img, .nf-photo, .nf-thumb { border-radius: var(--radius-img); outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; object-fit: cover; }
 
 /* ---------- Controls ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg); border: 1px solid var(--color-accent); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font: 600 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
@@ -200,11 +200,15 @@ p.statement { max-width: 34ch; }
 .nf-text { display: grid; gap: var(--space-md); justify-items: start; }
 .nf-text p { color: var(--color-ink-2); }
 
-.moments { grid-column: 9 / 13; display: grid; gap: var(--space-md); justify-items: start; padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-paper-2); }
-.moments__quilt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); width: 100%; }
-.moments__quilt img { width: 100%; aspect-ratio: 3 / 2; }
-.moments h3 { margin-top: var(--space-xs); font-size: var(--text-2xl); }
-.moments p { color: var(--color-ink-2); }
+.moments { grid-column: 9 / 13; align-self: stretch; position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: end; gap: var(--space-md); justify-items: start; min-height: 32rem; padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-field); color: var(--color-on-field); --color-focus: var(--color-focus-on-field); }
+/* 24 of the owner's album thumbnails, four across and six down, under a dark ink veil so the text reads. */
+.moments__collage { position: absolute; inset: 0; z-index: -2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr)); gap: var(--space-3xs); }
+.moments__collage img { width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block; }
+.moments::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in oklab, var(--color-ink) 72%, transparent); }
+.moments h3 { margin-top: var(--space-xs); font-size: var(--text-2xl); color: var(--color-on-field); }
+.moments p { color: var(--color-on-field-2); }
+.btn--on-field { background: transparent; color: var(--color-on-field); border-color: var(--color-on-field); }
+.btn--on-field:hover { background: var(--color-on-field); color: var(--color-ink); border-color: var(--color-on-field); }
 
 .events { margin-top: var(--section-gap-s); }
 .dates > li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: baseline; padding-block: var(--space-lg); border-top: 1px solid var(--color-rule); }

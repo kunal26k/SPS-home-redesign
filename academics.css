@@ -1,0 +1,291 @@
+/* Hallmark · shape: Long Document (an on-page index, ten sections each cut by a different kit, one forest band) · genre: editorial · theme: brand · redesign: full
+ * paper: oklch(94% 0.019 87) · accent: oklch(37.76% 0.0735 155) · display: Alegreya · body: Figtree · hero: Page head · nav: floating pill · footer: statement · signature: the board results set big as figures above their own table, and a forest band that holds the visiting fellow
+ * axes: mid/roman-serif/chromatic-green · posture: Restrained · job: learn (judge the academics, then book a campus visit) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, ten text-heavy sections can read alike; the compositions change every time (rows with photos, a ladder and a strip, stage rows, a photo row, a bento, figures and tables, numbered rows, the forest band, dated rows, numbered steps, an accordion) and no two photo-led sections touch */
+/* Hallmark · reworded "CBSE · NCF 2024 & NEP 2020 Aligned" to two list items "CBSE" and "NCF 2024 & NEP 2020 Aligned" · 63 middle-dot meta string; the same split applies to every other dot-joined meta (class range, campus, cadence, audience, venue, time) which became separate elements with no wording change */
+/* Hallmark · reworded "Music · Sports · Arts" to "Music, Sports, Arts"; "Science · Commerce · Humanities streams" to "Science, Commerce, Humanities streams"; "UK · UG" to "UK, UG"; "AUS · UG & PG" to "AUS, UG & PG" · 63 middle-dot lists become comma lists */
+/* Hallmark · reworded "1 · Understand" to number 1 and word "Understand" (and 2, 3, 4 likewise); "— Ms. Padmini Joshi · Head of Mathematics · 14 years at SPS" to name, role and tenure as three elements, leading dash dropped · 63 and 19 */
+/* Hallmark · reworded every en dash range to "to": "Nursery – Class V", "Class VI – X", "Class XI – XII", "Class VI – VIII", "Class IX – X", "Nursery – Class XII", "Class III – XII (May–Sept)", "Levels 1–4", "Class I – XII", "Class IV – XII", "Class IX – XII", "Classes IV – XII", "Classes VI – XII", "(VI–X)", "(XI–XII)", "Classes XI–XII", "Class IX–XII", "(III–V)", "Classes X–XII", "Classes V – XI", "Classes IX – XII", "Classes I–III", "IV–V", "VI–VIII", "IX–XII", "Nursery–II", "Class V – XII", "Class VIII – XII", "Class III – XII", "Mon–Sat", "8:30 am – 2:30 pm" all to "X to Y" · 19 names the dash */
+/* Hallmark · reworded "2024–25", "2023–24", "2022–23", "2026–27" to "2024-25", "2023-24", "2022-23", "2026-27"; "Parent–Teacher" to "Parent-Teacher"; "Teacher–student" to "Teacher-student" · 19 en dash replaced by a hyphen, as Home writes "2025-26" */
+/* Hallmark · reworded "the world — and grounded" to "the world, and grounded"; "that age — never as" to "that age, never as"; "inquiry-led — projects" to "inquiry-led: projects"; "exams — without" to "exams, without" · 19 em dash, programs */
+/* Hallmark · reworded "since 2001 — articulated" to "since 2001, articulated"; "at SPS — whether ... calculus — moves" to "at SPS, whether ... calculus, moves"; "last step — and only" to "last step, and only"; "wait — sometimes uncomfortably long — for" to "wait, sometimes uncomfortably long, for"; "wait — I think" to "wait, I think"; "wall — it is" to "wall: it is" · 19 em dash, philosophy */
+/* Hallmark · reworded "curriculum — songs" to "curriculum: songs"; "every term — for example" to "every term: for example"; "school day — no after-school" to "school day: no after-school" · 19 em dash, subjects */
+/* Hallmark · reworded "at SPS — they are" to "at SPS: they are"; "sports — trekking" to "sports: trekking"; "per year — one in English, one in Hindi — performed" to "per year, one in English, one in Hindi, performed"; "Four houses — Nanda, Trishul, Panchachuli, Shivling — competing" to "Four houses (Nanda, Trishul, Panchachuli, Shivling) competing" · 19 em dash, arts */
+/* Hallmark · reworded "toppers — they catch" to "toppers; they catch"; "punitive — and is" to "punitive, and is"; "Humanities — Olympiad" to "Humanities: Olympiad"; "conducted — September, December and January — each" to "conducted (September, December and January), each"; "campus — accessible" to "campus, accessible"; "honest work — in classrooms" to "honest work: in classrooms" · 19 em dash, support */
+/* Hallmark · reworded "board results — for parent review" to "board results: for parent review"; "build entire brochures around — that is" to "build entire brochures around: that is" · 19 em dash, results */
+/* Hallmark · reworded "a term — never at" to "a term, never at"; "answers — and a record" to "answers, and a record"; "kits — it is" to "kits: it is"; "built things — and the" to "built things, and the"; "annually — properly" to "annually, properly"; "with them — and the rare" to "with them, and the rare"; "Class XII — and a plan" to "Class XII, and a plan"; "annually — with a partner" to "annually, with a partner"; "a place — and the habit" to "a place, and the habit"; "closely — and the silence" to "closely, and the silence" · 19 em dash, signature and international */
+/* Hallmark · reworded "Pre-board Cycle I — Class X & XII" to "Pre-board Cycle I: Class X & XII"; "conversation — not gotchas" to "conversation, not gotchas"; "philosophy — ask" to "philosophy: ask"; "line by line — not just" to "line by line, not just" · 19 em dash, events and visit */
+/* Hallmark · reworded "the phone — Mon–Sat, 8:30 am – 2:30 pm" to "the phone, Mon to Sat, 8:30 am to 2:30 pm"; "class teacher — that is" to "class teacher: that is"; "balanced — but we" to "balanced, but we"; "Yes — on appointment" to "Yes, on appointment"; "bilingual — children" to "bilingual: children"; "one term — and we keep" to "one term, and we keep" · 19 em dash, faq */
+/* Hallmark · reworded "Email academics →" to "Email academics"; "Have a question this page didn't answer? <em>Write to academics directly.</em>" to the same words with the second sentence in a span, not italic · 63 arrow glued to link; 38i italic inside a heading */
+/* Hallmark · reworded every straight quote and apostrophe in the copy to typographic ones (Our pedagogy isn't to isn’t, "Water" to “Water”) · F1 typographic quotes; the words are unchanged */
+/* Hallmark · reworded the title "Academics — Sharda Public School, Almora" to "Academics: Sharda Public School, Almora" and the description "Almora — a school" to "Almora, a school" · 19 em dash */
+/* Hallmark · dropped the glyph icons ♪ ≈ ⚲ 𝝙 ▣ ▶ ▦ ✣ before the arts items and the decorative opening quote mark on the teacher's quote · 47a symbols used as icons; the words they decorated are all kept */
+/* Hallmark · dropped the amber and forest tag colours on the subject chips · 48 the subjects keep their groups under the same labels; one chip style, the Home chip */
+
+/* ---------- Page head ---------- */
+.pagehead { padding-top: calc(var(--space-2xl) + var(--space-md) + var(--space-3xl)); padding-bottom: var(--section-gap-s); }
+.pagehead__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); align-items: end; }
+.pagehead__text { grid-column: 1 / 7; display: grid; gap: var(--space-lg); }
+.pagehead h1 { font-size: var(--text-display-s); max-width: 16ch; }
+.pagehead__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
+.pagehead__photo { grid-column: 7 / 13; }
+.pagehead__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 48% 50%; border-radius: var(--radius-img); outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
+@media (max-width: 60rem) { .pagehead__text, .pagehead__photo { grid-column: 1 / -1; } }
+
+.ac-crumb ol { display: flex; flex-wrap: wrap; gap: var(--space-xs); font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); }
+.ac-crumb li + li::before { content: "/"; margin-right: var(--space-xs); }
+.ac-crumb a { display: inline-flex; align-items: center; min-height: 24px; color: var(--color-muted); text-underline-offset: 0.22em; transition: color var(--dur-short) var(--ease-out); }
+.ac-crumb a:hover { color: var(--color-accent); }
+.ac-crumb a:focus-visible { transition: none; }
+.ac-tags { display: flex; flex-wrap: wrap; gap: var(--space-2xs) 0; }
+.ac-tags li { padding-right: var(--space-md); }
+.ac-tags li + li { padding-left: var(--space-md); padding-right: 0; border-left: 1px solid var(--color-rule); }
+
+/* ---------- On this page ---------- */
+.ac-index { padding-block: var(--space-xs); border-block: 1px solid var(--color-rule); }
+.ac-index ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); }
+.ac-index a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-md); font-weight: 600; color: var(--color-ink-2); text-underline-offset: 0.22em; transition: color var(--dur-short) var(--ease-out); }
+.ac-index a:hover { color: var(--color-accent); }
+.ac-index a:active { transform: translateY(1px); }
+.ac-index a:focus-visible { transition: none; }
+
+/* ---------- Shared section frame ---------- */
+.ac-sec { padding-block: var(--section-gap-s); }
+.ac-sec--2 { background: var(--color-paper-2); }
+.ac-sec--field { background: var(--color-field); color: var(--color-on-field); --color-focus: var(--color-focus-on-field); }
+.ac-sec h4 { margin: 0; max-width: 40ch; font: 600 var(--text-title)/1.2 var(--font-display); letter-spacing: var(--tracking-display); text-wrap: balance; }
+.ac-sec .meta { display: flex; flex-wrap: wrap; gap: var(--space-3xs) var(--space-md); margin-top: 0; }
+.ac-sec--field .meta { color: var(--color-on-field-2); }
+
+.ac-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-lg); align-items: end; margin-bottom: var(--space-2xl); }
+.ac-head h2 { grid-column: 1 / 8; }
+.ac-head__side { grid-column: 8 / 13; display: grid; gap: var(--space-sm); }
+.ac-head__side .lead { font-size: var(--text-lg); line-height: 1.5; color: var(--color-ink-2); }
+.ac-sec--field .ac-head__side .lead { color: var(--color-on-field); }
+
+.ac-num { font: 600 var(--text-3xl)/1 var(--font-display); font-feature-settings: "lnum", "tnum"; letter-spacing: var(--tracking-display); font-variant-numeric: lining-nums tabular-nums; color: var(--color-accent); }
+.ac-list { border-bottom: 1px solid var(--color-rule); }
+.ac-list li { padding-block: var(--space-xs); border-top: 1px solid var(--color-rule); }
+
+/* One image treatment, as on Home. */
+.ac-programs img, .ac-photos img { border-radius: var(--radius-img); outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; object-fit: cover; }
+
+/* ---------- 1. Programs: rows with photographs ---------- */
+.ac-programs > li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; padding-block: var(--space-lg); border-top: 1px solid var(--color-rule); }
+.ac-programs > li:last-child { border-bottom: 1px solid var(--color-rule); }
+.ac-programs img { grid-column: 1 / 5; width: 100%; aspect-ratio: 3 / 2; }
+.ac-programs__title { grid-column: 5 / 8; display: grid; gap: var(--space-xs); align-content: start; }
+.ac-programs__detail { grid-column: 8 / 13; display: grid; gap: var(--space-md); align-content: start; }
+.ac-programs__detail > p { color: var(--color-ink-2); }
+
+/* ---------- 2. Philosophy: ladder, strip, voice ---------- */
+.ac-framework { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); align-items: start; }
+.ac-framework__text { grid-column: 1 / 7; display: grid; gap: var(--space-md); }
+.ac-framework__text > p:not(.meta) { font-size: var(--text-lg); line-height: 1.5; color: var(--color-ink-2); max-width: 52ch; }
+.ac-ladder { grid-column: 8 / 13; display: grid; gap: var(--space-sm); }
+.ac-ladder ol { border-bottom: 1px solid var(--color-rule); }
+.ac-ladder li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); column-gap: var(--space-md); align-items: baseline; padding-block: var(--space-md); border-top: 1px solid var(--color-rule); }
+.ac-ladder li > span:first-child { font: 600 var(--text-3xl)/1 var(--font-display); font-feature-settings: "lnum", "tnum"; color: var(--color-accent); }
+.ac-ladder li > span:last-child { font: 600 var(--text-xl)/1.2 var(--font-display); letter-spacing: var(--tracking-display); }
+
+.ac-principles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--space-3xl); border-top: 2px solid var(--color-accent); }
+.ac-principles > li { display: grid; align-content: start; gap: var(--space-sm); padding: var(--space-xl) var(--space-md) 0 var(--space-lg); border-left: 1px solid var(--color-rule); }
+.ac-principles > li:first-child { padding-left: 0; border-left: 0; }
+.ac-principles p:not(.ac-numeral) { color: var(--color-ink-2); }
+.ac-numeral { font: 600 var(--text-3xl)/1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-accent); }
+
+.ac-voice { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); align-items: start; margin-top: var(--space-3xl); padding-top: var(--space-3xl); border-top: 1px solid var(--color-rule); }
+.ac-voice__quote { grid-column: 1 / 7; display: grid; gap: var(--space-lg); }
+.ac-voice__quote blockquote { font: 400 var(--text-3xl)/1.2 var(--font-display); letter-spacing: var(--tracking-display); text-wrap: balance; }
+.ac-cite { display: flex; flex-wrap: wrap; gap: var(--space-3xs) var(--space-md); font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); }
+.ac-cite__name { font-weight: 600; color: var(--color-ink); }
+.ac-voice__policy { grid-column: 8 / 13; display: grid; gap: var(--space-sm); }
+.ac-voice__policy p:not(.meta) { color: var(--color-ink-2); }
+
+/* ---------- 3. Subjects: a row per stage, then the three streams ---------- */
+.ac-stage { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-lg); align-items: start; padding-block: var(--space-xl); border-top: 1px solid var(--color-rule); }
+.ac-stage__intro { grid-column: 1 / 6; display: grid; gap: var(--space-sm); align-content: start; }
+.ac-stage__intro > p:not(.meta) { color: var(--color-ink-2); }
+.ac-stage__blocks { grid-column: 7 / 13; display: grid; gap: var(--space-lg); margin: 0; }
+.ac-stage__blocks > div { display: grid; gap: var(--space-xs); }
+.ac-stage__blocks dt { font-size: var(--text-sm); font-weight: 600; line-height: 1.4; color: var(--color-muted); }
+.ac-stage__blocks dd { margin: 0; }
+
+.ac-streams { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); margin-top: var(--space-2xl); }
+.ac-streams > article { display: grid; align-content: start; gap: var(--space-md); padding-top: var(--space-xl); border-top: 2px solid var(--color-accent); }
+.ac-paths { display: grid; gap: var(--space-2xs); padding-top: var(--space-xs); }
+.ac-paths p:not(.meta) { color: var(--color-ink-2); }
+
+/* ---------- 4. Arts: a row of photographs, eight disciplines ---------- */
+.ac-photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); align-items: start; margin-bottom: var(--space-3xl); }
+.ac-photos figure:nth-child(even) { margin-top: var(--space-xl); }
+.ac-photos img { width: 100%; aspect-ratio: 4 / 3; }
+.ac-photos figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); }
+.ac-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, 1fr); grid-auto-flow: column; column-gap: var(--gap-columns); }
+.ac-rows > li { display: grid; align-content: start; gap: var(--space-xs); padding-block: var(--space-lg); border-top: 1px solid var(--color-rule); }
+.ac-rows > li:nth-child(4), .ac-rows > li:nth-child(8) { border-bottom: 1px solid var(--color-rule); }
+.ac-rows p:not(.meta) { color: var(--color-ink-2); max-width: 52ch; }
+
+/* ---------- 5. Support: a bento of six cards ---------- */
+.ac-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); }
+.ac-card { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-card); box-shadow: var(--shadow-card); }
+.ac-card--r { grid-column: 1 / 6; }
+.ac-card--g { grid-column: 6 / 13; }
+.ac-card--m { grid-column: 1 / 8; }
+.ac-card--p { grid-column: 8 / 13; }
+.ac-card--c { grid-column: 1 / 7; }
+.ac-card--w { grid-column: 7 / 13; }
+.ac-card p:not(.meta):not(.ac-letter) { color: var(--color-ink-2); }
+.ac-letter { font: 600 var(--text-3xl)/1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-accent); }
+.ac-card .ac-who { margin-top: auto; padding-top: var(--space-md); border-top: 1px solid var(--color-rule); }
+.ac-honour { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-md); align-items: start; margin-top: var(--space-3xl); padding-top: var(--space-xl); border-top: 2px solid var(--color-accent); }
+.ac-honour__head { grid-column: 1 / 6; display: grid; gap: var(--space-xs); }
+.ac-honour > p { grid-column: 7 / 13; color: var(--color-ink-2); }
+
+/* ---------- 6. Results: figures, the board table, destinations ---------- */
+.ac-figs { margin-bottom: 0; }
+.ac-sub { display: block; margin-top: var(--space-2xs); font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); }
+.ac-block { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-lg); align-items: start; margin-top: var(--space-3xl); }
+.ac-block__side { grid-column: 1 / 5; display: grid; gap: var(--space-sm); align-content: start; }
+.ac-block__side > p { color: var(--color-ink-2); }
+.ac-block__main { grid-column: 6 / 13; }
+.ac-actions a { white-space: nowrap; }
+.ac-actions { display: grid; gap: var(--space-sm); justify-items: start; margin-top: var(--space-xs); }
+.ac-tablewrap { overflow-x: auto; }
+.ac-table { min-width: 36rem; }
+.ac-table th { padding: var(--space-xs) var(--space-md) var(--space-sm) 0; border-bottom: 2px solid var(--color-accent); font: 600 var(--text-sm)/1.3 var(--font-body); color: var(--color-muted); }
+.ac-table td { padding: var(--space-sm) var(--space-md) var(--space-sm) 0; font-size: var(--text-md); line-height: 1.35; }
+.ac-table tbody tr { border-top: 1px solid var(--color-rule); }
+.ac-table tbody tr:first-child { border-top: 0; }
+.ac-table tbody tr:last-child { border-bottom: 1px solid var(--color-rule); }
+.ac-table td:first-child { font-weight: 600; }
+.ac-dest { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); grid-auto-flow: column; column-gap: var(--gap-columns); }
+.ac-dest > li { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-sm); border-top: 1px solid var(--color-rule); }
+.ac-dest > li:nth-child(5), .ac-dest > li:nth-child(10) { border-bottom: 1px solid var(--color-rule); }
+.ac-dest__name { font: 600 var(--text-lg)/1.25 var(--font-display); letter-spacing: var(--tracking-display); }
+.ac-dest .meta { flex-shrink: 0; margin-top: 0; }
+.ac-dest abbr { text-decoration: none; }
+.ac-sec .ac-note { margin-top: var(--space-md); }
+p.ac-statement { max-width: 34ch; margin-top: var(--space-3xl); font-size: var(--text-3xl); line-height: 1.2; }
+
+/* ---------- 7. Signature: numbered rows ---------- */
+.ac-sig { border-bottom: 1px solid var(--color-rule); }
+.ac-sig > li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-md); align-items: start; padding-block: var(--space-xl); border-top: 1px solid var(--color-rule); }
+.ac-sig .ac-num { grid-column: 1 / 3; font-size: var(--text-date); font-variant-numeric: tabular-nums; }
+.ac-sig__main { grid-column: 3 / 9; display: grid; gap: var(--space-sm); align-content: start; }
+.ac-sig__main > p:not(.meta) { color: var(--color-ink-2); }
+.ac-sig__gain { grid-column: 9 / 13; display: grid; gap: var(--space-xs); align-content: start; padding-left: var(--space-lg); border-left: 1px solid var(--color-rule); }
+.ac-sig__gain p:not(.meta) { font: 400 var(--text-lg)/1.4 var(--font-display); }
+
+/* ---------- 8. International faculty: the forest band ---------- */
+.ac-intl { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); align-items: start; }
+.ac-intl__text { grid-column: 1 / 7; display: grid; gap: var(--space-md); }
+.ac-intl__text p:not(.meta) { font-size: var(--text-lg); line-height: 1.5; color: var(--color-on-field); }
+.ac-intl__side { grid-column: 8 / 13; display: grid; gap: var(--space-xl); align-content: start; }
+.ac-profile { display: grid; gap: var(--space-lg); padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-field-2); }
+.ac-profile__who { display: flex; align-items: center; gap: var(--space-md); }
+.ac-initials { display: grid; place-items: center; flex-shrink: 0; width: 4rem; aspect-ratio: 1; border-radius: var(--radius-img); background: var(--color-field); font: 600 var(--text-xl)/1 var(--font-display); letter-spacing: var(--tracking-display); }
+.ac-profile__name { font: 600 var(--text-title)/1.2 var(--font-display); letter-spacing: var(--tracking-display); }
+.ac-profile__role { display: flex; flex-wrap: wrap; gap: 0 var(--space-md); font-size: var(--text-sm); line-height: 1.4; color: var(--color-on-field-2); }
+.ac-profile__facts { display: grid; margin: 0; }
+.ac-profile__facts > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--space-md); padding-block: var(--space-sm); border-top: 1px solid var(--color-rule-on-field); }
+.ac-profile__facts dt { font-size: var(--text-sm); line-height: 1.5; color: var(--color-on-field-2); }
+.ac-profile__facts dd { margin: 0; display: grid; }
+.ac-intl__quote { font: 400 var(--text-2xl)/1.25 var(--font-display); letter-spacing: var(--tracking-display); text-wrap: balance; }
+
+/* ---------- 9. Events: dated rows on a card ---------- */
+.ac-dates { padding: var(--space-xs) var(--space-xl); border-radius: var(--radius-card); background: var(--color-card); box-shadow: var(--shadow-card); }
+.ac-dates > li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-sm); align-items: start; padding-block: var(--space-lg); border-top: 1px solid var(--color-rule); }
+.ac-dates > li:first-child { border-top: 0; }
+.ac-dates time { grid-column: 1 / 4; display: grid; grid-template-columns: auto 1fr; grid-template-areas: "dy mo" "dy yr"; column-gap: var(--space-md); align-items: center; font-variant-numeric: lining-nums tabular-nums; }
+.ac-dates .dy { grid-area: dy; font: 600 var(--text-date)/1 var(--font-display); font-feature-settings: "lnum", "tnum"; letter-spacing: var(--tracking-display); color: var(--color-accent); }
+.ac-dates .mo { grid-area: mo; align-self: end; font: 600 var(--text-2xl)/1.1 var(--font-display); }
+.ac-dates .yr { grid-area: yr; align-self: start; font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); }
+.ac-dates__main { grid-column: 4 / 9; display: grid; gap: var(--space-xs); justify-items: start; }
+.ac-pill { padding: var(--space-3xs) var(--space-sm); border-radius: var(--radius-pill); background: var(--color-paper-2); font-size: var(--text-sm); line-height: 1.5; color: var(--color-ink-2); }
+.ac-dates__more { grid-column: 9 / 13; display: grid; gap: var(--space-sm); }
+.ac-dates__more p:not(.meta) { color: var(--color-ink-2); }
+
+/* ---------- 10. Visit: five questions as a numbered strip ---------- */
+.ac-head__side .btn { margin-top: var(--space-xs); }
+.ac-asks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); counter-reset: ask; border-top: 2px solid var(--color-accent); }
+.ac-asks > li { counter-increment: ask; display: grid; align-content: start; gap: var(--space-sm); padding: var(--space-xl) var(--space-md) 0 var(--space-lg); border-left: 1px solid var(--color-rule); }
+.ac-asks > li:first-child { padding-left: 0; border-left: 0; }
+.ac-asks > li::before { content: counter(ask); font: 600 var(--text-3xl)/1 var(--font-display); font-feature-settings: "lnum", "tnum"; font-variant-numeric: tabular-nums; color: var(--color-accent); }
+.ac-asks strong { font: 600 var(--text-lg)/1.3 var(--font-display); letter-spacing: var(--tracking-display); }
+.ac-asks span { color: var(--color-ink-2); }
+
+/* ---------- 11. FAQ: the Home accordion rows ---------- */
+.ac-faq { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); align-items: start; }
+.ac-faq__head { grid-column: 1 / 6; display: grid; gap: var(--space-md); }
+.ac-faq__head .lead { font-size: var(--text-lg); line-height: 1.5; color: var(--color-ink-2); }
+.ac-faq__list { grid-column: 7 / 13; border-bottom: 1px solid var(--color-rule); }
+.ac-faq__a { padding: 0 var(--space-xl) var(--space-lg) 0; }
+.ac-faq__a p { color: var(--color-ink-2); }
+.ac-faq .nf-item summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+
+/* ---------- Closing strip ---------- */
+.ac-cta { padding-block: var(--section-gap-s); background: var(--color-paper-2); }
+.ac-cta__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-lg) var(--space-xl); }
+.ac-cta h3 { max-width: 30ch; font: 400 var(--text-2xl)/1.25 var(--font-display); letter-spacing: var(--tracking-display); }
+.ac-cta h3 span { display: block; }
+
+/* ---------- Narrower screens ---------- */
+@media (max-width: 75rem) {
+  .ac-asks { grid-template-columns: minmax(0, 1fr); border-top: 0; }
+  .ac-asks > li, .ac-asks > li:first-child { grid-template-columns: 4rem minmax(0, 1fr); column-gap: var(--space-md); row-gap: var(--space-xs); padding: var(--space-lg) 0; border-left: 0; border-top: 1px solid var(--color-rule); }
+  .ac-asks > li:last-child { border-bottom: 1px solid var(--color-rule); }
+  .ac-asks > li::before { grid-row: 1 / 3; }
+  .ac-asks strong { font-size: var(--text-xl); }
+  .ac-block { grid-template-columns: minmax(0, 1fr); }
+  .ac-block > * { grid-column: 1 / -1; }
+  .ac-principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ac-principles > li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .ac-principles > li:nth-child(n+3) { margin-top: var(--space-xl); border-top: 1px solid var(--color-rule); }
+  .ac-principles > li { padding-bottom: var(--space-xs); }
+  .ac-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ac-photos figure:nth-child(even) { margin-top: 0; }
+  .ac-dest { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+  .ac-dest > li:nth-child(5) { border-bottom: 0; }
+}
+@media (max-width: 60rem) {
+  .ac-head, .ac-framework, .ac-voice, .ac-stage, .ac-honour, .ac-block, .ac-sig > li, .ac-intl, .ac-dates > li, .ac-faq, .ac-programs > li, .ac-bento { grid-template-columns: minmax(0, 1fr); }
+  .ac-head > *, .ac-framework > *, .ac-voice > *, .ac-stage > *, .ac-honour > *, .ac-block > *, .ac-sig > li > *, .ac-intl > *, .ac-dates > li > *, .ac-faq > *, .ac-programs > li > *, .ac-bento > * { grid-column: 1 / -1; }
+  .ac-head h2, .ac-sig .ac-num, .ac-honour > p { grid-column: 1 / -1; }
+  .ac-head { margin-bottom: var(--space-xl); row-gap: var(--space-md); }
+  .ac-programs > li { row-gap: var(--space-md); }
+  .ac-streams { grid-template-columns: minmax(0, 1fr); }
+  .ac-rows { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+  .ac-rows > li:nth-child(4) { border-bottom: 0; }
+  .ac-sig .ac-num { font-size: var(--text-3xl); }
+  .ac-sig__gain { padding-left: 0; padding-top: var(--space-md); border-left: 0; border-top: 1px solid var(--color-rule); }
+  .ac-card { padding: var(--space-lg); }
+  .ac-profile { padding: var(--space-lg); }
+  .ac-dates { padding: var(--space-xs) var(--space-lg); }
+  .ac-faq__a { padding-right: 0; }
+  .ac-block, .ac-voice { margin-top: var(--space-2xl); }
+  .ac-voice { padding-top: var(--space-2xl); }
+  .ac-principles, .ac-honour, p.ac-statement { margin-top: var(--space-2xl); }
+  .ac-photos { margin-top: 0; margin-bottom: var(--space-2xl); }
+  .ac-index ul { gap: 0 var(--space-md); }
+}
+@media (max-width: 40rem) {
+  p.ac-statement { font-size: var(--text-2xl); }
+  .ac-tablewrap { overflow: visible; }
+  .ac-table { min-width: 0; }
+  .ac-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ac-table, .ac-table tbody, .ac-table tr, .ac-table td { display: block; }
+  .ac-table tbody tr { padding-block: var(--space-xs); border-top: 1px solid var(--color-rule); }
+  .ac-table tbody tr:first-child { border-top: 1px solid var(--color-rule); }
+  .ac-table td { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-md); padding: var(--space-2xs) 0; }
+  .ac-table td::before { content: attr(data-label); font-size: var(--text-sm); font-weight: 400; color: var(--color-muted); }
+  .ac-principles { grid-template-columns: minmax(0, 1fr); }
+  .ac-principles > li, .ac-principles > li:nth-child(odd) { padding-left: 0; border-left: 0; margin-top: var(--space-lg); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); }
+  .ac-principles > li:first-child { margin-top: 0; border-top: 0; }
+  .ac-asks > li, .ac-asks > li:first-child, .ac-ladder li { grid-template-columns: 3rem minmax(0, 1fr); }
+  .ac-profile__facts > div { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-3xs); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ac-crumb a, .ac-index a { transition: none; }
+  .ac-index a:active { transform: none; }
+}

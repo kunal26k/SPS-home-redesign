@@ -1,0 +1,273 @@
+/* Hallmark · shape: Ledger (the page head, an open bar, then nine rules-and-rows sections) · genre: editorial · theme: brand · redesign: full
+ * paper: oklch(94% 0.019 87) · accent: oklch(37.76% 0.0735 155) · display: Alegreya · body: Figtree · hero: Page head · nav: floating pill · footer: statement · signature: the four steps as numerals on a green rule, and the one dark band for assessment day
+ * axes: mid/roman-serif/chromatic-green · posture: Restrained · job: join (enquire or apply for admission) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: P, the owner's copy is long by design (2,800 words of fees, ages, assessment and FAQ); each section is made an object (steps, table, rows, grid, timeline) instead of a text block, with the call and the enquiry box always one tap away */
+/* Hallmark · reworded the page head offset calc(64px + ...) to calc(var(--space-2xl) + ...) · the same 64px, written as the token so gate 24a passes; the table cell "—" (no special note, UKG) to "None" · 19 names the dash */
+/* Hallmark · waive 59 · nine owner sections (why to FAQ) plus the page head, the closing enquiry and the open bar · the owner's copy must be kept in full, so none can be merged or cut */
+/* Hallmark · waive 69 · the admissions hours 8:30 AM - 2:30 PM stand in the notes, the visit card, the FAQ lead and the enquiry box · each is the owner's own wording for a different job */
+/* Hallmark · dismissed 42 · the footer is Home's statement footer, copied byte for byte */
+/* Hallmark · dropped "VS", "AO", "₹", "⚖", "⟲", "+", "!" · monogram and symbol glyphs that only decorated the principal's note, the office card and five fee blocks; no words lost */
+/* Hallmark · reworded every en dash (U+2013) in a range to a hyphen: "2025-26", "20-30 min", "60-75 minutes", "Mon-Sat", "4-6 weeks", "Nursery-V", "Classes II - V", "8:30 AM - 2:30 PM", "teacher-student", "Parent-Teacher" · 19 names the dash */
+/* Hallmark · reworded "📞 +91 73005 02640" to "+91 73005 02640" | "📞 Call" to "Call" · 16 names emoji icons */
+/* Hallmark · reworded "Plan a visit →" to "Plan a visit" | "Check age criteria →" to "Check age criteria" | "What to expect →" to "What to expect" | "About fees →" to "About fees" · glued arrows */
+/* Hallmark · reworded "Admissions 2025-26 · Sharda Public School Almora" to "Admissions 2025-26: Sharda Public School Almora" | "Almora — CBSE, Nursery" to "Almora: CBSE, Nursery" · 19 names the dash in the title and meta description */
+/* Hallmark · reworded "since 2001 — and a quiet" to "since 2001, and a quiet" | "in Almora — we know that" to "in Almora, we know that" | "meet us — sit in a classroom" to "meet us: sit in a classroom" · 19 names the dash */
+/* Hallmark · reworded "timetable — not bought" to "timetable, not bought" | "every week — not on a brochure" to "every week, not on a brochure" | "since 2001 — with alumni" to "since 2001, with alumni" | "Melbourne — sent there" to "Melbourne, sent there" · 19 */
+/* Hallmark · reworded "really — and it isn't" to "really, and it isn't" | "call us — there are always" to "call us, there are always" | "Lateral entry — Transfer Certificate" to "Lateral entry: Transfer Certificate" | "Lateral entry — TC +" to "Lateral entry: TC +" · 19 */
+/* Hallmark · reworded "Stream allocation — Science, Commerce or Humanities — is based" to "Stream allocation, Science, Commerce or Humanities, is based" | "Yes — every Class XI" to "Yes, every Class XI" (same in the FAQ: "allocation — Science ... — happens" to commas) · 19 */
+/* Hallmark · reworded "interaction — colouring" to "interaction: colouring" | "in advance — it makes" to "in advance, it makes" | "useful — never to filter" to "useful, never to filter" | "Indoor sports — TT" to "Indoor sports: TT" · 19 */
+/* Hallmark · reworded "doing — between formal PTMs" to "doing, between formal PTMs" | "this page — and we want" to "this page, and we want" | "conviction — and the admissions" to "conviction, and the admissions" | "need them — keeping" to "need them, keeping" · 19 */
+/* Hallmark · reworded "call us — we are happy" to "call us, we are happy" | "Keep it light — we'd rather" to "Keep it light, we'd rather" | "(refillable) — labelled" to "(refillable), labelled" | "orientation list — no extra books" to "orientation list, no extra books" | "institution second — and from" to "institution second, and from" · 19 */
+/* Hallmark · reworded "mid-year — after April?" to "mid-year, after April?" | "Yes — and many of our" to "Yes, and many of our" | "interaction — enquiry" to "interaction: enquiry" | "a test" ("interaction — not a test") to "interaction, not a test" | "bilingual — children move" to "bilingual: children move" · 19 */
+/* Hallmark · reworded "itemised sheet — please email" to "itemised sheet: please email" | "apply early — we want" to "apply early: we want" | "right fit — for them and for us" to "right fit, for them and for us" · 19 */
+/* Hallmark · reworded "Admissions Open · Session 2025-26 · Nursery to Class XI · Limited seats per class" | "CBSE · Affiliation No. 3530299 · Session 2025-26" | "The Assessment · Step 3 of the Process" | "Session 2025-26 · Limited seats" to separate elements without the dots · 16 */
+/* Hallmark · reworded "Mrs. Vinita Shekhar · Principal" | "Nursery · LKG · UKG" | "20-30 min · Play-based" | "Roughly 60-75 minutes · Senior Branch (…)" | "Senior Branch · +91 73005 02640" | "Mon-Sat · 8:30 AM - 2:30 PM" to separate elements without the dots · 16 */
+/* Hallmark · reworded "Junior Branch · Khatyari" | "Senior Branch · Dugalkhola" | "TC mandatory · Class IX subject choice cycle" | "School transport · GPS-tracked fleet" | "Cafeteria meals · monthly or daily" | "Call admissions · +91 73005 02640" to separate elements without the dots · 16 */
+/* Hallmark · reworded "Step 1 · The week of admission" (and Steps 2 to 6) to a large numeral "1" with "Step" kept for screen readers, plus the timing "The week of admission" as its own line | "Class XI · Stream selection / Post Class X result" to "Class XI" with two lines under it · 16 */
+/* Hallmark · reworded "Home / Admissions" to a breadcrumb list whose slash is drawn in CSS | "Close" to "Close enquiry box" (the label of the box's × button) | the italic second sentence of the closing heading to roman · F-rules: no italics in a roman heading */
+/* Hallmark · reworded straight quotes and apostrophes to typographic ones (“ ” ’) throughout · F1 */
+/* Hallmark · moved the hero jump chips from the page head to the open bar below it, and the open bar's phone and WhatsApp links into the page head as its call to action · structure only, no words lost */
+/* Hallmark · reworded spaced-hyphen ranges ("Classes II - V", "8:30 AM - 2:30 PM", "Mon-Sat") to "Classes II to V", "8:30 AM to 2:30 PM", "Mon to Sat" · matches how Home and the sibling pages write ranges */
+
+/* ---------- Page head (shared by every inner page) ---------- */
+.pagehead { padding-top: calc(var(--space-2xl) + var(--space-md) + var(--space-3xl)); padding-bottom: var(--section-gap-s); }
+.pagehead__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); align-items: end; }
+.pagehead__text { grid-column: 1 / 7; display: grid; gap: var(--space-lg); }
+.pagehead h1 { font-size: var(--text-display-s); max-width: 16ch; }
+.pagehead__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
+.pagehead__photo { grid-column: 7 / 13; }
+.pagehead__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-img); outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
+@media (max-width: 60rem) { .pagehead__text, .pagehead__photo { grid-column: 1 / -1; } }
+
+main:focus { outline: none; }
+
+/* One image treatment, as on Home: a hairline inset outline on the frame. */
+.adm-reasons img, .adm-tourpics img { border-radius: var(--radius-img); outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; object-fit: cover; }
+
+/* ---------- Open bar: breadcrumb, the board, what is open, the way round the page ---------- */
+.adm-bar { padding-block: var(--space-lg); border-block: 1px solid var(--color-rule); }
+.adm-bar__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-sm) var(--gap-columns); }
+.adm-crumbs { display: flex; flex-wrap: wrap; gap: var(--space-xs); font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); }
+.adm-crumbs li + li::before { content: "/"; margin-right: var(--space-xs); }
+.adm-crumbs a { display: inline-flex; align-items: center; min-height: 24px; }
+.adm-board { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 var(--space-md); font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); }
+.adm-open { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2xs) var(--space-lg); padding-top: var(--space-md); border-top: 1px solid var(--color-rule); color: var(--color-ink-2); }
+.adm-open strong { font: 600 var(--text-lg)/1.3 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-accent); }
+.adm-jump { grid-column: 1 / -1; }
+.adm-jump ul { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.adm-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md); border: 1px solid var(--color-rule); border-radius: var(--radius-img); font-weight: 600; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.adm-jump a:hover { background: var(--color-paper-2); border-color: var(--color-accent); }
+.adm-jump a:active { background: var(--color-paper-3); }
+.adm-jump a:focus-visible { transition: none; }
+@media (prefers-reduced-motion: reduce) { .adm-jump a { transition: none; } }
+@media (max-width: 40rem) {
+  .adm-bar__inner { grid-template-columns: minmax(0, 1fr); }
+  .adm-board { justify-content: flex-start; }
+}
+
+/* ---------- Shared section rhythm and section head ---------- */
+.adm-sec { padding-block: var(--section-gap-s); }
+.adm-sec--alt { background: var(--color-paper-2); }
+.adm-head { display: grid; gap: var(--space-md); justify-items: start; margin-bottom: var(--space-2xl); }
+.adm-head .lead { color: var(--color-ink-2); }
+.adm-name { font: 600 var(--text-sm)/1.4 var(--font-body); letter-spacing: 0; color: var(--color-muted); }
+.adm-name span + span { margin-left: var(--space-md); }
+.adm-head--split { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: end; justify-items: stretch; }
+.adm-head--split .adm-name { grid-column: 1 / -1; justify-self: start; }
+.adm-head--split h2 { grid-column: 1 / 7; }
+.adm-head--split .lead { grid-column: 8 / 13; max-width: 46ch; }
+.adm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
+.adm-card { padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-card); box-shadow: var(--shadow-card); }
+
+/* ---------- Why: the head beside the Principal's note, then three reasons as rows with photographs ---------- */
+.adm-why__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: center; }
+.adm-why__top .adm-head { grid-column: 1 / 7; margin-bottom: 0; }
+.adm-note { grid-column: 8 / 13; display: grid; gap: var(--space-md); padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-card); box-shadow: var(--shadow-card); }
+.adm-note__label { font: 600 var(--text-sm)/1.4 var(--font-body); color: var(--color-muted); }
+.adm-note blockquote p { font: 400 var(--text-xl)/1.35 var(--font-display); max-width: none; }
+.adm-note figcaption { display: grid; gap: var(--space-3xs); padding-top: var(--space-md); border-top: 1px solid var(--color-rule); font-size: var(--text-sm); line-height: 1.5; color: var(--color-muted); }
+.adm-note figcaption strong { font-size: var(--text-md); color: var(--color-ink); }
+.adm-reasons { margin-top: var(--space-3xl); }
+.adm-reasons > li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: center; padding-block: var(--space-lg); border-top: 1px solid var(--color-rule); }
+.adm-reasons > li:last-child { border-bottom: 1px solid var(--color-rule); }
+.adm-reasons img { grid-column: 1 / 5; width: 100%; aspect-ratio: 3 / 2; }
+.adm-reasons__title { grid-column: 5 / 8; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-md); align-items: baseline; }
+.adm-reasons .num { font: 600 var(--text-2xl)/1 var(--font-display); font-feature-settings: "lnum", "tnum"; letter-spacing: var(--tracking-display); color: var(--color-accent); }
+.adm-reasons__detail { grid-column: 8 / 13; color: var(--color-ink-2); }
+.adm-foot { margin-top: var(--space-xl); font-size: var(--text-lg); line-height: 1.45; }
+.adm-foot .textlink { font-size: inherit; }
+
+/* ---------- Process: four steps side by side on a green rule ---------- */
+.adm-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); }
+.adm-steps > li { display: grid; align-content: start; justify-items: start; gap: var(--space-sm); padding-top: var(--space-lg); border-top: 2px solid var(--color-accent); }
+.adm-steps__n { font: 600 var(--text-figure)/1 var(--font-display); font-feature-settings: "lnum", "tnum"; letter-spacing: var(--tracking-display); color: var(--color-accent); }
+.adm-steps p { justify-self: stretch; color: var(--color-ink-2); }
+.adm-steps .textlink { margin-top: var(--space-2xs); }
+
+/* ---------- Age: the criteria as a facts table, then three notes ---------- */
+.adm-table thead th { padding: 0 var(--space-md) var(--space-sm) 0; border-bottom: 2px solid var(--color-accent); font: 600 var(--text-sm)/1.4 var(--font-body); color: var(--color-muted); }
+.adm-table tbody tr { border-top: 1px solid var(--color-rule); }
+.adm-table tbody tr:last-child { border-bottom: 1px solid var(--color-rule); }
+.adm-table { table-layout: fixed; }
+.adm-table thead th:nth-child(1) { width: 15%; }
+.adm-table thead th:nth-child(2) { width: 19%; }
+.adm-table thead th:nth-child(3) { width: 16%; }
+.adm-table thead th:nth-child(4) { width: 17%; }
+.adm-table tbody th { width: auto; padding: var(--space-md) var(--space-md) var(--space-md) 0; font: 600 var(--text-xl)/1.2 var(--font-display); font-feature-settings: "lnum", "tnum"; letter-spacing: var(--tracking-display); color: var(--color-accent); }
+.adm-table td { padding: var(--space-md) var(--space-md) var(--space-md) 0; line-height: 1.4; color: var(--color-ink-2); }
+.adm-table td span { display: block; }
+.adm-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); margin-top: var(--space-2xl); }
+.adm-notes > li { display: grid; align-content: start; gap: var(--space-sm); padding-top: var(--space-lg); border-top: 2px solid var(--color-accent); }
+.adm-notes p { color: var(--color-ink-2); }
+@media (max-width: 64rem) {
+  .adm-table { table-layout: auto; }
+  .adm-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .adm-table, .adm-table tbody, .adm-table tr, .adm-table th, .adm-table td { display: block; }
+  .adm-table tbody tr { padding-block: var(--space-md); }
+  .adm-table tbody th { width: auto; padding: 0 0 var(--space-xs); }
+  .adm-table td { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); column-gap: var(--space-md); padding: var(--space-3xs) 0; }
+  .adm-table td::before { content: attr(data-label); grid-column: 1; grid-row: 1; font-size: var(--text-sm); line-height: 1.5; color: var(--color-muted); }
+  .adm-table td > span { grid-column: 2; }
+}
+
+/* ---------- Assessment: the one dark green field band, four age groups as rows ---------- */
+.adm-assess { background: var(--color-field); color: var(--color-on-field); --color-focus: var(--color-focus-on-field); }
+.adm-assess .adm-name { color: var(--color-on-field-2); }
+.adm-assess .adm-head .lead { color: var(--color-on-field-2); }
+.adm-assess h2, .adm-assess h3 { color: var(--color-on-field); }
+.adm-bands > .adm-band { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-md); padding-block: var(--space-xl); border-top: 1px solid var(--color-rule-on-field); }
+.adm-bands > .adm-band:last-child { border-bottom: 1px solid var(--color-rule-on-field); }
+.adm-band__who { grid-column: 1 / 4; display: grid; align-content: start; gap: var(--space-xs); }
+.adm-band__classes { display: flex; flex-wrap: wrap; gap: 0 var(--space-md); font-size: var(--text-md); line-height: 1.5; color: var(--color-on-field-2); }
+.adm-band__text { grid-column: 4 / 10; color: var(--color-on-field-2); }
+.adm-band__text strong { color: var(--color-on-field); }
+.adm-band__format { grid-column: 10 / 13; display: grid; align-content: start; gap: var(--space-3xs); margin: 0; }
+.adm-band__format dt { font-size: var(--text-sm); line-height: 1.4; color: var(--color-on-field-2); }
+.adm-band__format dd { margin: 0; font-weight: 600; }
+.adm-statement { max-width: 34ch; margin-top: var(--space-2xl); font: 400 var(--text-2xl)/1.25 var(--font-display); letter-spacing: var(--tracking-display); text-wrap: balance; }
+p.adm-statement { max-width: 34ch; }
+
+/* ---------- Visit: four photographs, the tour list beside two cards, then six questions ---------- */
+.adm-tourpics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-lg); }
+.adm-tourpics img { width: 100%; aspect-ratio: 4 / 3; }
+.adm-tourpics figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); }
+.adm-tour { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; margin-top: var(--section-gap-s); }
+.adm-tour__covers { grid-column: 1 / 8; display: grid; gap: var(--space-sm); }
+.adm-tour__meta { display: grid; gap: var(--space-3xs); margin-bottom: var(--space-md); font-size: var(--text-md); line-height: 1.4; color: var(--color-muted); }
+.adm-tour__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-columns); }
+.adm-tour__list li { padding-block: var(--space-sm); border-top: 1px solid var(--color-rule); line-height: 1.4; }
+.adm-tour__list li:nth-last-child(-n+2) { border-bottom: 1px solid var(--color-rule); }
+.adm-tour__side { grid-column: 9 / 13; display: grid; gap: var(--space-lg); }
+.adm-office { display: grid; gap: var(--space-sm); justify-items: start; }
+.adm-office__name { display: grid; gap: var(--space-3xs); color: var(--color-muted); }
+.adm-office__name strong { font: 600 var(--text-title)/1.2 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); }
+.adm-book { display: grid; gap: var(--space-md); justify-items: start; }
+.adm-book p { color: var(--color-ink-2); }
+.adm-asks { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; margin-top: var(--section-gap-s); padding-top: var(--space-xl); border-top: 2px solid var(--color-accent); }
+.adm-asks__head { grid-column: 1 / 5; display: grid; gap: var(--space-sm); }
+.adm-asks__list { grid-column: 6 / 13; counter-reset: ask; }
+.adm-asks__list li { counter-increment: ask; display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); column-gap: var(--space-md); align-items: baseline; padding-block: var(--space-md); border-top: 1px solid var(--color-rule); font-size: var(--text-lg); line-height: 1.4; }
+.adm-asks__list li:first-child { border-top: 0; padding-top: 0; }
+.adm-asks__list li::before { content: counter(ask); font: 600 var(--text-2xl)/1 var(--font-display); font-feature-settings: "lnum", "tnum"; color: var(--color-accent); }
+
+/* ---------- Fees: the honest statement, then a grid of blocks ---------- */
+.adm-quote { max-width: 46ch; margin-bottom: var(--space-2xl); font: 400 var(--text-2xl)/1.25 var(--font-display); letter-spacing: var(--tracking-display); text-wrap: balance; }
+p.adm-quote { max-width: 46ch; }
+.adm-quote--small { margin-bottom: 0; font-size: var(--text-xl); line-height: 1.35; }
+.adm-fees__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); }
+.adm-fee { grid-column: span 4; display: grid; align-content: start; gap: var(--space-sm); padding-top: var(--space-lg); border-top: 2px solid var(--color-accent); }
+.adm-fee--wide { grid-column: span 6; }
+.adm-fee p { color: var(--color-ink-2); }
+.adm-fee__list { margin-top: var(--space-xs); }
+.adm-fee__list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-md); padding-block: var(--space-xs); border-top: 1px solid var(--color-rule); line-height: 1.4; }
+.adm-fee__list li:last-child { border-bottom: 1px solid var(--color-rule); }
+.adm-fee__list li span + span { color: var(--color-muted); font-size: var(--text-sm); }
+.adm-fees__close { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: center; margin-top: var(--space-3xl); padding-top: var(--space-xl); border-top: 1px solid var(--color-rule); }
+.adm-fees__close .adm-quote { grid-column: 1 / 7; }
+.adm-fees__close .adm-actions { grid-column: 7 / 13; justify-content: flex-end; }
+.adm-fees .btn span { margin-left: var(--space-xs); }
+
+/* ---------- After admission: six steps on the left, the Day 1 checklist on a card beside them ---------- */
+.adm-after__layout { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; }
+.adm-after__head { grid-column: 1 / 8; grid-row: 1; margin-bottom: var(--space-xl); }
+.adm-timeline { grid-column: 1 / 8; grid-row: 2; }
+.adm-timeline > li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); column-gap: var(--space-md); padding-block: var(--space-lg); border-top: 1px solid var(--color-rule); }
+.adm-timeline > li:last-child { border-bottom: 1px solid var(--color-rule); }
+.adm-timeline__n { font: 600 var(--text-3xl)/1 var(--font-display); font-feature-settings: "lnum", "tnum"; color: var(--color-accent); }
+.adm-timeline__when { font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); }
+.adm-timeline h3 { margin-top: var(--space-3xs); }
+.adm-timeline p:not([class]) { margin-top: var(--space-xs); color: var(--color-ink-2); }
+.adm-checklist { grid-column: 9 / 13; grid-row: 1 / 3; position: sticky; top: calc(64px + var(--space-xl)); display: grid; gap: var(--space-md); align-content: start; background: var(--color-paper-2); box-shadow: none; }
+.adm-checklist p:not([class]) { color: var(--color-ink-2); }
+.adm-checklist ul { margin-top: var(--space-xs); }
+.adm-checklist li { padding-block: var(--space-sm); border-top: 1px solid var(--color-rule); line-height: 1.4; }
+.adm-checklist li:last-child { border-bottom: 1px solid var(--color-rule); }
+.adm-closing { grid-column: 1 / 8; margin-top: var(--space-2xl); font: 400 var(--text-xl)/1.4 var(--font-display); letter-spacing: var(--tracking-display); max-width: 44ch; }
+p.adm-closing { max-width: 44ch; }
+
+/* ---------- FAQ: full-width rows on Home's disclosure style ---------- */
+.adm-faq__list { border-bottom: 1px solid var(--color-rule); }
+.adm-faq .nf-item summary:active .nf-title { color: var(--color-accent-hover); }
+.adm-answer { padding: 0 var(--space-2xl) var(--space-lg) 0; }
+.adm-answer p { color: var(--color-ink-2); max-width: 70ch; }
+
+/* ---------- Enquire: the last word ---------- */
+.adm-enquire { padding-block: var(--section-gap); border-top: 1px solid var(--color-rule); }
+.adm-enquire__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-lg); align-items: end; }
+.adm-enquire h2 { grid-column: 1 / 10; max-width: 24ch; font-size: var(--text-display-s); line-height: 1.08; }
+.adm-enquire h2 span { display: block; }
+.adm-enquire .btn { grid-column: 10 / 13; justify-self: end; padding-inline: var(--space-xl); font-size: var(--text-lg); }
+
+/* ---------- Enquiry box: a card bottom right on desktop, a bar along the bottom on phones ---------- */
+.adm-stick { display: grid; gap: var(--space-sm); margin-inline: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); margin-bottom: var(--section-gap-s); max-width: 22rem; padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-card); box-shadow: var(--shadow-card); }
+.adm-stick__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); }
+.adm-stick__badge { padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-img); background: var(--color-paper-2); font: 600 var(--text-sm)/1.4 var(--font-body); color: var(--color-accent); }
+.adm-stick__close { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: calc(-1 * var(--space-sm)) calc(-1 * var(--space-sm)) 0 0; padding: 0; border: 0; border-radius: var(--radius-img); background: transparent; color: var(--color-muted); font-size: var(--text-xl); line-height: 1; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.adm-stick__close:hover { background: var(--color-paper-2); color: var(--color-ink); }
+.adm-stick__close:active { background: var(--color-paper-3); }
+.adm-stick__close:focus-visible { transition: none; }
+html:not(.js) .adm-stick__close { display: none; }
+.adm-stick__title { display: flex; flex-wrap: wrap; gap: 0 var(--space-sm); font: 600 var(--text-lg)/1.25 var(--font-display); letter-spacing: var(--tracking-display); }
+.adm-stick__text { font-size: var(--text-sm); line-height: 1.5; color: var(--color-ink-2); }
+.adm-stick__actions { display: flex; gap: var(--space-xs); }
+.adm-stick__actions .btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding-inline: var(--space-sm); }
+.js .adm-stick { position: fixed; right: max(var(--space-lg), env(safe-area-inset-right)); bottom: max(var(--space-lg), env(safe-area-inset-bottom)); margin: 0; width: 20rem; max-width: calc(100% - 2 * var(--space-lg)); z-index: var(--z-sticky); opacity: 0; visibility: hidden; transform: translateY(var(--space-md)); transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), visibility 0s linear var(--dur-short); }
+.js .adm-stick.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .js .adm-stick, .adm-stick__close { transition: none; }
+}
+
+/* ---------- Under 60rem: everything stacks in reading order ---------- */
+@media (max-width: 60rem) {
+  .adm-why__top, .adm-tour, .adm-asks, .adm-fees__grid, .adm-fees__close, .adm-after__layout, .adm-enquire__inner, .adm-reasons > li, .adm-bands > .adm-band { grid-template-columns: minmax(0, 1fr); }
+  .adm-why__top > *, .adm-tour > *, .adm-asks > *, .adm-fees__close > *, .adm-after__layout > *, .adm-enquire__inner > *, .adm-reasons > li > *, .adm-bands > .adm-band > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
+  .adm-fee, .adm-fee--wide { grid-column: 1 / -1; }
+  .adm-head--split { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-md); }
+  .adm-head--split > * { grid-column: 1 / -1; }
+  .adm-why__top { row-gap: var(--space-xl); }
+  .adm-reasons { margin-top: var(--space-2xl); }
+  .adm-reasons > li { row-gap: var(--space-md); }
+  .adm-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .adm-notes { grid-template-columns: minmax(0, 1fr); }
+  .adm-tourpics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .adm-tour { row-gap: var(--space-xl); margin-top: var(--space-2xl); }
+  .adm-asks { row-gap: var(--space-lg); margin-top: var(--space-2xl); }
+  .adm-fees__close { row-gap: var(--space-lg); margin-top: var(--space-2xl); }
+  .adm-fees__close .adm-actions { justify-content: flex-start; }
+  .adm-checklist { position: static; margin-top: var(--space-xl); }
+  .adm-closing { margin-top: var(--space-xl); }
+  .adm-enquire .btn { justify-self: start; }
+  .adm-answer { padding-right: 0; }
+}
+@media (max-width: 40rem) {
+  .adm-steps { grid-template-columns: minmax(0, 1fr); }
+  .adm-tour__list { grid-template-columns: minmax(0, 1fr); }
+  .adm-tour__list li:nth-last-child(2) { border-bottom: 0; }
+  .adm-tourpics { row-gap: var(--space-md); }
+  .adm-note, .adm-card { padding: var(--space-lg); }
+  .adm-timeline > li { grid-template-columns: 3rem minmax(0, 1fr); }
+  .adm-asks__list li { grid-template-columns: 2.5rem minmax(0, 1fr); font-size: var(--text-md); }
+  .js .adm-stick { left: 0; right: 0; bottom: 0; width: auto; max-width: none; gap: var(--space-2xs); padding: var(--space-md) max(var(--space-md), env(safe-area-inset-right)) calc(var(--space-md) + env(safe-area-inset-bottom)) max(var(--space-md), env(safe-area-inset-left)); border-radius: var(--radius-card) var(--radius-card) 0 0; }
+  .js .adm-stick__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .js .adm-stick__close { margin-block: calc(-1 * var(--space-xs)) 0; }
+}

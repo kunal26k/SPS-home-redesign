@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events &amp; Gallery: Sharda Public School</title>
+<meta name="description" content="Sharda Public School, Almora, a school of excellence in the Deodar forests of Uttarakhand.">
+<meta name="theme-color" content="#1b4d30">
+<link rel="icon" href="assets/SPS-crest.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;600&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="events-gallery.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <nav class="nav__pill" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="Sharda Public School, home">
+      <img src="assets/SPS-crest.png" alt="" width="310" height="390">
+      <span>Sharda Public School</span>
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-menu">Menu</button>
+    <div class="nav__menu" id="site-nav-menu">
+      <ul class="nav__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="admissions.html">Admissions</a></li>
+        <li><a href="events-gallery.html" aria-current="page">Events &amp; Gallery</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <a class="btn btn--outline" href="admissions.html#enquire">Apply Now</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- Page head: the shared inner-page head, with the year in numbers beside the lead. -->
+<section class="pagehead" aria-labelledby="page-title">
+  <div class="container pagehead__inner">
+    <div class="pagehead__text">
+      <h1 id="page-title">A year of moments at SPS</h1>
+      <p class="lead">Assemblies, matches, lab sessions and everyday school life, organised by month.</p>
+      <ul class="eg-stats">
+        <li><span class="figure num">15</span><span class="eg-stats__label">Albums</span><span class="eg-stats__sub">2026-27</span></li>
+        <li><span class="figure num">185</span><span class="eg-stats__label">Photos</span></li>
+      </ul>
+    </div>
+    <figure class="pagehead__photo"><img src="photos/events/kavya-path/04.jpg" alt="A student at the SPS lectern on a stage hung with orange flower garlands and a Hindi banner" width="1280" height="853" fetchpriority="high"></figure>
+  </div>
+</section>
+
+<!-- Albums: a month filter over a collage of album covers; a card opens its photos in a viewer. -->
+<section class="eg" id="albums" aria-labelledby="eg-month-title">
+  <div class="container">
+    <div class="eg-upcoming" hidden>
+      <p class="eg-upcoming__label">Coming up</p>
+      <ul class="eg-upcoming__list">
+          <li data-date="2026-11-08" hidden><time datetime="2026-11-08"><span class="eg-upcoming__d num">8</span><span class="eg-upcoming__m">Nov</span></time><span class="eg-upcoming__name">Diwali</span></li>
+          <li data-date="2026-11-14" hidden><time datetime="2026-11-14"><span class="eg-upcoming__d num">14</span><span class="eg-upcoming__m">Nov</span></time><span class="eg-upcoming__name">Children&#x27;s Day</span></li>
+          <li data-date="2026-12-25" hidden><time datetime="2026-12-25"><span class="eg-upcoming__d num">25</span><span class="eg-upcoming__m">Dec</span></time><span class="eg-upcoming__name">Christmas</span></li>
+          <li data-date="2027-01-26" hidden><time datetime="2027-01-26"><span class="eg-upcoming__d num">26</span><span class="eg-upcoming__m">Jan</span></time><span class="eg-upcoming__name">Republic Day</span></li>
+      </ul>
+    </div>
+    <p class="eg-note" role="status" hidden></p>
+    <div class="eg-filter">
+      <p class="eg-year">2026-27</p>
+      <div class="eg-tabs" role="tablist" aria-label="Months">
+          <button class="eg-tab is-empty" type="button" role="tab" id="eg-tab-4" data-month="4" aria-selected="false" aria-controls="eg-panel" tabindex="-1" aria-disabled="true">April<span class="visually-hidden">, no albums</span></button>
+          <button class="eg-tab is-empty" type="button" role="tab" id="eg-tab-5" data-month="5" aria-selected="false" aria-controls="eg-panel" tabindex="-1" aria-disabled="true">May<span class="visually-hidden">, no albums</span></button>
+          <button class="eg-tab is-empty" type="button" role="tab" id="eg-tab-6" data-month="6" aria-selected="false" aria-controls="eg-panel" tabindex="-1" aria-disabled="true">June<span class="visually-hidden">, no albums</span></button>
+          <button class="eg-tab is-empty" type="button" role="tab" id="eg-tab-7" data-month="7" aria-selected="false" aria-controls="eg-panel" tabindex="-1" aria-disabled="true">July<span class="visually-hidden">, no albums</span></button>
+          <button class="eg-tab is-empty" type="button" role="tab" id="eg-tab-8" data-month="8" aria-selected="false" aria-controls="eg-panel" tabindex="-1" aria-disabled="true">August<span class="visually-hidden">, no albums</span></button>
+          <button class="eg-tab" type="button" role="tab" id="eg-tab-9" data-month="9" aria-selected="true" aria-controls="eg-panel" tabindex="0">September<span class="eg-tab__n num">15</span><span class="visually-hidden"> albums</span></button>
+          <button class="eg-tab is-empty" type="button" role="tab" id="eg-tab-10" data-month="10" aria-selected="false" aria-controls="eg-panel" tabindex="-1" aria-disabled="true">October<span class="visually-hidden">, no albums</span></button>
+          <button class="eg-tab is-empty" type="button" role="tab" id="eg-tab-11" data-month="11" aria-selected="false" aria-controls="eg-panel" tabindex="-1" aria-disabled="true">November<span class="visually-hidden">, no albums</span></button>
+          <button class="eg-tab is-empty" type="button" role="tab" id="eg-tab-12" data-month="12" aria-selected="false" aria-controls="eg-panel" tabindex="-1" aria-disabled="true">December<span class="visually-hidden">, no albums</span></button>
+          <button class="eg-tab is-empty" type="button" role="tab" id="eg-tab-1" data-month="1" aria-selected="false" aria-controls="eg-panel" tabindex="-1" aria-disabled="true">January<span class="visually-hidden">, no albums</span></button>
+          <button class="eg-tab is-empty" type="button" role="tab" id="eg-tab-2" data-month="2" aria-selected="false" aria-controls="eg-panel" tabindex="-1" aria-disabled="true">February<span class="visually-hidden">, no albums</span></button>
+          <button class="eg-tab is-empty" type="button" role="tab" id="eg-tab-3" data-month="3" aria-selected="false" aria-controls="eg-panel" tabindex="-1" aria-disabled="true">March<span class="visually-hidden">, no albums</span></button>
+      </div>
+    </div>
+    <div class="eg-panel" id="eg-panel" role="tabpanel" aria-labelledby="eg-tab-9" tabindex="0">
+      <div class="eg-panelhead">
+        <h2 id="eg-month-title">September 2026</h2>
+        <p class="eg-panelmeta"><span class="num">15 albums</span><span class="num">185 photos</span></p>
+      </div>
+      <ul class="eg-grid">
+        <li class="eg-card" id="swimming" data-month="9" data-date="2026-09-15">
+          <div class="eg-card__media">
+            <img src="photos/events/swimming/01-t.jpg" srcset="photos/events/swimming/01-t.jpg 480w, photos/events/swimming/01.jpg 1280w" sizes="(min-width: 60.0625rem) 52vw, (min-width: 40.0625rem) 50vw, 100vw" alt="" width="480" height="320" loading="lazy" decoding="async">
+            <span class="eg-card__cat">Sports</span>
+          </div>
+          <div class="eg-card__body">
+            <h3 class="eg-card__title"><a class="eg-card__link" href="photos/events/swimming/01.jpg">Swimming</a></h3>
+            <p class="eg-card__meta"><time datetime="2026-09-15">15 Sep 2026</time><span class="eg-card__count num">15 photos</span></p>
+          </div>
+        </li>
+        <li class="eg-card" id="pre-primary" data-month="9" data-date="2026-09-15">
+          <div class="eg-card__media">
+            <img src="photos/events/pre-primary/01-t.jpg" srcset="photos/events/pre-primary/01-t.jpg 480w, photos/events/pre-primary/01.jpg 1280w" sizes="(min-width: 60.0625rem) 52vw, (min-width: 40.0625rem) 50vw, 100vw" alt="" width="480" height="320" loading="lazy" decoding="async">
+            <span class="eg-card__cat">Campus Life</span>
+          </div>
+          <div class="eg-card__body">
+            <h3 class="eg-card__title"><a class="eg-card__link" href="photos/events/pre-primary/01.jpg">Pre-Primary Classrooms</a></h3>
+            <p class="eg-card__meta"><time datetime="2026-09-15">15 Sep 2026</time><span class="eg-card__count num">17 photos</span></p>
+          </div>
+        </li>
+        <li class="eg-card" id="taekwondo" data-month="9" data-date="2026-09-14">
+          <div class="eg-card__media">
+            <img src="photos/events/taekwondo/01-t.jpg" alt="" width="480" height="320" loading="lazy" decoding="async">
+            <span class="eg-card__cat">Sports</span>
+          </div>
+          <div class="eg-card__body">
+            <h3 class="eg-card__title"><a class="eg-card__link" href="photos/events/taekwondo/01.jpg">Taekwondo</a></h3>
+            <p class="eg-card__meta"><time datetime="2026-09-14">14 Sep 2026</time><span class="eg-card__count num">16 photos</span></p>
+          </div>
+        </li>
+        <li class="eg-card" id="road-safety" data-month="9" data-date="2026-09-14">
+          <div class="eg-card__media">
+            <img src="photos/events/road-safety/01-t.jpg" alt="" width="480" height="320" loading="lazy" decoding="async">
+            <span class="eg-card__cat">Community</span>
+          </div>
+          <div class="eg-card__body">
+            <h3 class="eg-card__title"><a class="eg-card__link" href="photos/events/road-safety/01.jpg">Road Safety Talk</a></h3>
+            <p class="eg-card__meta"><time datetime="2026-09-14">14 Sep 2026</time><span class="eg-card__count num">10 photos</span></p>
+          </div>
+        </li>
+        <li class="eg-card" id="hall-activity" data-month="9" data-date="2026-09-14">
+          <div class="eg-card__media">
+            <img src="photos/events/hall-activity/01-t.jpg" alt="" width="480" height="320" loading="lazy" decoding="async">
+            <span class="eg-card__cat">Campus Life</span>
+          </div>
+          <div class="eg-card__body">
+            <h3 class="eg-card__title"><a class="eg-card__link" href="photos/events/hall-activity/01.jpg">Primary Students in the Hall</a></h3>
+            <p class="eg-card__meta"><time datetime="2026-09-14">14 Sep 2026</time><span class="eg-card__count num">4 photos</span></p>
+          </div>
+        </li>
+        <li class="eg-card" id="chemistry" data-month="9" data-date="2026-09-14">
+          <div class="eg-card__media">
+            <img src="photos/events/chemistry/01-t.jpg" srcset="photos/events/chemistry/01-t.jpg 480w, photos/events/chemistry/01.jpg 1280w" sizes="(min-width: 60.0625rem) 52vw, (min-width: 40.0625rem) 50vw, 100vw" alt="" width="480" height="320" loading="lazy" decoding="async">
+            <span class="eg-card__cat">Academic</span>
+          </div>
+          <div class="eg-card__body">
+            <h3 class="eg-card__title"><a class="eg-card__link" href="photos/events/chemistry/01.jpg">Chemistry Lab Session</a></h3>
+            <p class="eg-card__meta"><time datetime="2026-09-14">14 Sep 2026</time><span class="eg-card__count num">14 photos</span></p>
+          </div>
+        </li>
+        <li class="eg-card" id="football-hockey" data-month="9" data-date="2026-09-14">
+          <div class="eg-card__media">
+            <img src="photos/events/football-hockey/01-t.jpg" srcset="photos/events/football-hockey/01-t.jpg 480w, photos/events/football-hockey/01.jpg 1280w" sizes="(min-width: 60.0625rem) 52vw, (min-width: 40.0625rem) 50vw, 100vw" alt="" width="480" height="320" loading="lazy" decoding="async">
+            <span class="eg-card__cat">Sports</span>
+          </div>
+          <div class="eg-card__body">
+            <h3 class="eg-card__title"><a class="eg-card__link" href="photos/events/football-hockey/01.jpg">Football &amp; Hockey</a></h3>
+            <p class="eg-card__meta"><time datetime="2026-09-14">14 Sep 2026</time><span class="eg-card__count num">14 photos</span></p>
+          </div>
+        </li>
+        <li class="eg-card" id="library-computers" data-month="9" data-date="2026-09-14">
+          <div class="eg-card__media">
+            <img src="photos/events/library-computers/01-t.jpg" alt="" width="480" height="320" loading="lazy" decoding="async">
+            <span class="eg-card__cat">Campus Life</span>
+          </div>
+          <div class="eg-card__body">
+            <h3 class="eg-card__title"><a class="eg-card__link" href="photos/events/library-computers/01.jpg">Library &amp; Computer Lab</a></h3>
+            <p class="eg-card__meta"><time datetime="2026-09-14">14 Sep 2026</time><span class="eg-card__count num">11 photos</span></p>
+          </div>
+        </li>
+        <li class="eg-card" id="dining" data-month="9" data-date="2026-09-14">
+          <div class="eg-card__media">
+            <img src="photos/events/dining/01-t.jpg" alt="" width="480" height="320" loading="lazy" decoding="async">
+            <span class="eg-card__cat">Campus Life</span>
+          </div>
+          <div class="eg-card__body">
+            <h3 class="eg-card__title"><a class="eg-card__link" href="photos/events/dining/01.jpg">Dining Hall &amp; Kitchen</a></h3>
+            <p class="eg-card__meta"><time datetime="2026-09-14">14 Sep 2026</time><span class="eg-card__count num">17 photos</span></p>
+          </div>
+        </li>
+        <li class="eg-card" id="campus" data-month="9" data-date="2026-09-14">
+          <div class="eg-card__media">
+            <img src="photos/events/campus/01-t.jpg" alt="" width="480" height="320" loading="lazy" decoding="async">
+            <span class="eg-card__cat">Campus Life</span>
+          </div>
+          <div class="eg-card__body">
+            <h3 class="eg-card__title"><a class="eg-card__link" href="photos/events/campus/01.jpg">Our Campus</a></h3>
+            <p class="eg-card__meta"><time datetime="2026-09-14">14 Sep 2026</time><span class="eg-card__count num">6 photos</span></p>
+          </div>
+        </li>
+        <li class="eg-card" id="kavya-path" data-month="9" data-date="2026-09-12">
+          <div class="eg-card__media">
+            <img src="photos/events/kavya-path/01-t.jpg" srcset="photos/events/kavya-path/01-t.jpg 480w, photos/events/kavya-path/01.jpg 1280w" sizes="(min-width: 60.0625rem) 52vw, (min-width: 40.0625rem) 50vw, 100vw" alt="" width="480" height="320" loading="lazy" decoding="async">
+            <span class="eg-card__cat">Cultural</span>
+          </div>
+          <div class="eg-card__body">
+            <h3 class="eg-card__title"><a class="eg-card__link" href="photos/events/kavya-path/01.jpg">Hindi Kavya Path</a></h3>
+            <p class="eg-card__meta"><time datetime="2026-09-12">12 Sep 2026</time><span class="eg-card__count num">9 photos</span></p>
+          </div>
+        </li>
+        <li class="eg-card" id="yoga" data-month="9" data-date="2026-09-12">
+          <div class="eg-card__media">
+            <img src="photos/events/yoga/01-t.jpg" srcset="photos/events/yoga/01-t.jpg 480w, photos/events/yoga/01.jpg 1280w" sizes="(min-width: 60.0625rem) 52vw, (min-width: 40.0625rem) 50vw, 100vw" alt="" width="480" height="320" loading="lazy" decoding="async">
+            <span class="eg-card__cat">Sports</span>
+          </div>
+          <div class="eg-card__body">
+            <h3 class="eg-card__title"><a class="eg-card__link" href="photos/events/yoga/01.jpg">Yoga Session</a></h3>
+            <p class="eg-card__meta"><time datetime="2026-09-12">12 Sep 2026</time><span class="eg-card__count num">15 photos</span></p>
+          </div>
+        </li>
+        <li class="eg-card" id="primary" data-month="9" data-date="2026-09-12">
+          <div class="eg-card__media">
+            <img src="photos/events/primary/01-t.jpg" alt="" width="480" height="320" loading="lazy" decoding="async">
+            <span class="eg-card__cat">Campus Life</span>
+          </div>
+          <div class="eg-card__body">
+            <h3 class="eg-card__title"><a class="eg-card__link" href="photos/events/primary/01.jpg">Primary Classrooms</a></h3>
+            <p class="eg-card__meta"><time datetime="2026-09-12">12 Sep 2026</time><span class="eg-card__count num">13 photos</span></p>
+          </div>
+        </li>
+        <li class="eg-card" id="middle-senior" data-month="9" data-date="2026-09-12">
+          <div class="eg-card__media">
+            <img src="photos/events/middle-senior/01-t.jpg" alt="" width="480" height="320" loading="lazy" decoding="async">
+            <span class="eg-card__cat">Campus Life</span>
+          </div>
+          <div class="eg-card__body">
+            <h3 class="eg-card__title"><a class="eg-card__link" href="photos/events/middle-senior/01.jpg">Middle &amp; Senior Classrooms</a></h3>
+            <p class="eg-card__meta"><time datetime="2026-09-12">12 Sep 2026</time><span class="eg-card__count num">18 photos</span></p>
+          </div>
+        </li>
+        <li class="eg-card" id="art-craft" data-month="9" data-date="2026-09-12">
+          <div class="eg-card__media">
+            <img src="photos/events/art-craft/01-t.jpg" alt="" width="480" height="320" loading="lazy" decoding="async">
+            <span class="eg-card__cat">Campus Life</span>
+          </div>
+          <div class="eg-card__body">
+            <h3 class="eg-card__title"><a class="eg-card__link" href="photos/events/art-craft/01.jpg">Art &amp; Craft</a></h3>
+            <p class="eg-card__meta"><time datetime="2026-09-12">12 Sep 2026</time><span class="eg-card__count num">6 photos</span></p>
+          </div>
+        </li>
+      </ul>
+      <div class="eg-empty" hidden>
+        <p class="eg-empty__title"></p>
+        <p class="eg-empty__text"></p>
+        <button class="textlink eg-empty__back" type="button"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container">
+    <p class="footer__statement">Sharda Public School stands in the ancient Deodar forests of Almora, Uttarakhand: a school of excellence, character, and Himalayan spirit.</p>
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="assets/SPS-crest.png" alt="Sharda Public School" width="310" height="390">
+        <p class="footer__motto">Learn<br>Excel<br>Perform</p>
+        <p class="footer__affil">CBSE Affiliated, Aff. No. 3530299<br>Almora, Uttarakhand, Est. 2001</p>
+      </div>
+      <nav class="footer__col" aria-labelledby="f-explore">
+        <h3 id="f-explore">Explore</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="academics.html">Academics</a></li>
+          <li><a href="admissions.html">Admissions</a></li>
+          <li><a href="events-gallery.html">Events &amp; Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-admissions">
+        <h3 id="f-admissions">Admissions</h3>
+        <ul>
+          <li><a href="admissions.html#why">Why SPS</a></li>
+          <li><a href="admissions.html#age">Age criteria</a></li>
+          <li><a href="admissions.html#visit">Campus visit</a></li>
+          <li><a href="admissions.html#fees">Fees</a></li>
+          <li><a href="admissions.html#faq">Admissions FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="footer__col">
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="tel:+917300502640">+91 73005 02640</a></li>
+          <li><a href="tel:+915962236611">05962 236611</a></li>
+          <li><a href="mailto:contact@shardapublicschool.com">contact@shardapublicschool.com</a></li>
+          <li><a href="mailto:admission@shardapublicschool.com">admission@shardapublicschool.com</a></li>
+          <li><a href="https://wa.me/917300502640">WhatsApp us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 Sharda Public School, Almora, Uttarakhand.</p>
+      <p class="footer__seva">Seva Parmo Dharma<br>Service before Self</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="eg-viewer" id="eg-viewer" aria-labelledby="eg-viewer-title" aria-describedby="eg-viewer-desc">
+  <div class="eg-viewer__inner">
+    <div class="eg-viewer__bar">
+      <div class="eg-viewer__head">
+        <p class="eg-viewer__title" id="eg-viewer-title"></p>
+        <p class="eg-viewer__desc" id="eg-viewer-desc"></p>
+        <p class="eg-viewer__meta"><time class="eg-viewer__date"></time><span class="eg-viewer__cat"></span></p>
+      </div>
+      <p class="eg-viewer__count num" role="status" aria-live="polite"></p>
+      <button class="eg-vbtn eg-viewer__close" type="button">Close<span class="visually-hidden"> album</span></button>
+    </div>
+    <div class="eg-viewer__stage">
+      <button class="eg-vbtn eg-vbtn--icon eg-viewer__prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+      <figure class="eg-viewer__fig"></figure>
+      <button class="eg-vbtn eg-vbtn--icon eg-viewer__next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+    <div class="eg-viewer__foot">
+      <ul class="eg-viewer__strip" aria-label="All photos in this album"></ul>
+      <a class="eg-viewer__dl" href="photos/events/swimming/01.jpg" download>Download</a>
+    </div>
+  </div>
+</dialog>
+
+<script type="application/json" id="eg-data">{"swimming":{"desc":"Young swimmers practise in the indoor pool with kickboards and arm bands, ending with a group photo.","photos":[["A student kicks across the pool holding a blue kickboard",1280,853],["Wide view of the indoor pool with students practising in the water",1280,853],["A group of young swimmers in caps and arm bands pose in the shallow end",1280,853],["Young swimmers in caps and goggles sit on the pool edge with kickboards",1280,853],["Students splash in the pool with a ball and kickboards",1280,853],["Two students in arm bands laugh in the water",960,1280],["Three students on the pool edge raise their hands",960,1280],["Three students in arm bands and goggles chat in the water",1280,853],["A student in a swimsuit jumps into the pool toward a man waiting in the water",960,1280],["Students sit on the pool edge beside a man in the water",960,1280],["A swimmer in a blue cap and orange arm bands paddles across the pool",960,1280],["A student in a blue cap and arm bands kicks through the water",960,1280],["Students in caps and goggles play in the water",1280,853],["A line of students sit at the pool edge",960,1280],["Smiling students in the pool flash peace signs",1280,853]]},"pre-primary":{"desc":"Young children learn at colourful tables in bright pre-primary classrooms, with their teachers close by.","photos":[["A teacher walks between tables in a bright pre-primary classroom with colourful wall displays",1280,853],["A child waves with a big smile in the classroom",960,1280],["A child turns the pages of a number worksheet at a blue table",1280,853],["A crowd of smiling young students gathered close, one holding a pink bottle",1280,853],["A busy pre-primary classroom with curtains, wall charts and a teacher at the back",1280,853],["Young students work on activity sheets at a shared table",1280,853],["A girl in a red polo smiles with a hand on her head at the activity table",1280,853],["A child looks up from a book at a group table",1280,853],["Two classmates rest their chins in their hands at orange desks",1280,853],["Students sit at colourful desks in front of a world map",1280,853],["Children at desks with maple-leaf tops in a bright classroom",1280,853],["A teacher stands among students seated at red desks",1280,853],["Smiling students in white shirts and ties at red desks",1280,853],["Children sit around a round table with green shelves behind them",1280,853],["Children at a table working on worksheets near a curtained window",1280,853],["Three children sit at a blue table, one with a raised hand",1280,853],["A girl rests her chin on her hand and smiles at the camera",1280,853]]},"taekwondo":{"desc":"Students in white uniforms and coloured belts practise sparring and kicks, with a group photo at the end.","photos":[["Two students in sparring gear trade a high kick while teammates watch from the side",1280,853],["The taekwondo group poses together in the practice hall, two students in splits at the front",1280,853],["Two students practise high kicks while the group looks on",1280,853],["Students in headgear and chest guards spar in the practice hall",1280,853],["A student in blue headgear kicks at his sparring partner in red",960,1280],["Wide view of two students sparring while others sit along the wall",1280,817],["A student leaps into a kick during a sparring round",1280,853],["Two students trade kicks as teammates look on",1280,853],["Students in headgear jump and kick in a sparring bout",1280,853],["A sparring round in progress with teammates seated behind",1280,773],["Two students in sparring gear stand either side of a student with a black belt",1280,853],["Two sparring students clinch in headgear and chest guards",960,1280],["Students in white uniforms and coloured belts pose together",1280,853],["Sparring partners clinch while a teammate looks on",1280,871],["Two students in sparring gear rest on a chair between rounds",960,1280],["A student holds a green practice stick while another watches",1280,856]]},"road-safety":{"desc":"A police officer spoke to students beside display boards of traffic signs, with the hall full of listeners.","photos":[["A police officer speaks to the students beside boards of road signs",1280,853],["An officer seated at the front of the hall with the assembled students behind",1280,853],["The officer speaks into a microphone next to boards showing traffic signs",960,1280],["The officer at the stage podium as students watch from their seats",1280,853],["The officer and a teacher on stage with the display boards",1280,853],["Students seated in rows across the hall",1280,853],["Students listen closely during the talk",1280,853],["The officer stands beside a board of mandatory traffic signs",1280,853],["The officer seated among students in the audience",1280,853],["Students seated in rows with the officer at the front",1280,853]]},"hall-activity":{"desc":"Younger students in school uniform stand in rows in a bright hall, following hand and arm movements together.","photos":[["Students in shirts and ties follow hand movements in the hall",1280,853],["Rows of younger students raise their arms together in the hall",1280,853],["Students raise their hands during the group activity",1280,853],["A smiling student waves a hand during the activity",1280,853]]},"chemistry":{"desc":"Senior students in lab coats and gloves carry out a chemistry experiment at the science lab sink.","photos":[["An experiment in progress at the lab sink, students in lab coats and gloves gathered around",1280,853],["Chemistry students in lab coats and gloves line up along the lab bench",1280,853],["Close-up of white powder in a glass dish beside an orange cloth",1280,853],["Students in lab coats gather in front of shelves of chemical bottles",1280,853],["Students in lab coats lean in over the experiment",1280,853],["Students at the lab sink beside a rack of test tubes",1280,853],["Students gather around glassware and test tubes during the experiment",1280,853],["Gloved hands handle beakers and a glass dish at the sink",1280,853],["Students smile as they work behind glass flasks",1280,853],["Students gather around the lab sink to watch the experiment",1280,853],["The class lines up in lab coats and blue gloves in front of the lab cupboards",1280,853],["Group photo of students in lab coats at the lab sink",1280,853],["A cheerful group photo with students making hand gestures in the lab",1280,853],["Students pose with playful hand gestures at the end of the session",1280,853]]},"football-hockey":{"desc":"Students play football and hockey on the school playground, with cones and small goals set out for the session.","photos":[["A student juggles a yellow football while classmates look on",1280,853],["Two students contest the ball with hockey sticks on the playground",1280,853],["Students spread across the sandy playground during their games",1280,853],["Students challenge for the ball during a football game",1280,853],["Students with hockey sticks play among marker cones on the playground",1280,853],["Students in blue, green and red shirts play football near a small goal",1280,853],["Five students chase a yellow football on the playground",853,1280],["Two students face off with hockey sticks",1280,853],["Students chase the ball near a small goal and cones",1280,853],["A student lunges for the hockey ball between two others",1280,853],["Two students go for the ball on the dusty ground",1280,853],["A student bends to hit the ball with a hockey stick",1280,853],["Students pass and chase a football on the playground",1280,767],["A student reaches for the ball with his hockey stick",1280,853]]},"library-computers":{"desc":"The school library with its wooden tables and glass-fronted bookcases, and students at work in the computer lab.","photos":[["Students work at computers in the computer lab",1280,853],["Wooden tables and red chairs in the sunlit library",1280,853],["Two smiling students sit at computers in the lab",1280,853],["The library with long tables, red chairs and glass-fronted bookcases",1280,853],["Glass-fronted bookcases filled with books beside red chairs",1280,853],["Two men work with papers at a desk in the library",1280,853],["The computer lab seen from above, with students at rows of monitors",1280,853],["Students at computers beside a bright window",1280,853],["Two students concentrate on their screens",1280,853],["A row of students typing at computers",989,1280],["A student looks up from the keyboard as classmates work beside him",1280,853]]},"dining":{"desc":"Lunchtime in the dining hall, with long steel tables and hill views, and the kitchen team at work.","photos":[["A cook at a large wok while a colleague works at the counter in the school kitchen",1280,853],["The open dining hall with steel tables and a view of the hills",1280,853],["Students eating from steel trays at a long table, seen from above",1280,853],["Students queue with their trays at the serving counter",1280,818],["Students eat lunch at a long steel table by the windows",1280,853],["Two smiling students show their trays in the busy dining hall",1280,853],["Students at long tables beneath large windows",1280,853],["Kitchen staff cooking at the serving counter while students eat beyond",1280,853],["Students eating together at a steel table",1280,853],["Students eating at long tables, seen from above",960,1280],["Two students eat from trays at a steel table",1280,853],["Students seated along a long table by large windows",1280,853],["Students have lunch with the hills visible through the windows",1280,845],["Students eating from steel trays at a long table",960,1280],["Two students with palms together smile beside classmates eating",1280,853],["A quiet corner of the dining hall with a view of the hills",1280,853],["Kitchen staff in the foreground with students eating at tables behind",1280,853]]},"campus":{"desc":"The school buildings on the hillside, with the playground in front and the mountains beyond.","photos":[["Students play on the sandy ground below the school buildings",1280,853],["The school block and playground under a cloudy sky",1280,853],["The brick school block rising above the playground on a bright day",1280,853],["The school buildings with mountains in the distance",1280,853],["The tall brick-and-white school block seen from below against blue sky",1280,853],["Students on the playground with the school block and hills behind",1280,853]]},"kavya-path":{"desc":"Students took the stage to recite Hindi poetry in front of an audience of classmates and teachers.","photos":[["A student speaks at the lectern while the hall fills with students and staff",1280,853],["A student speaks into the microphone at the SPS lectern",958,1280],["Teachers seated at a table in front of the packed audience",1280,853],["A student at the SPS lectern on a stage hung with orange flower garlands and a Hindi banner",1280,853],["A student speaks at the lectern on stage while others wait at the side",1280,853],["Teachers at a table with students seated all around them in the hall",1280,853],["Students seated and watching the programme in the hall",1280,853],["Senior students seated in the audience, listening",1280,853],["A student flashes a peace sign from the audience",1280,853]]},"yoga":{"desc":"Students practise yoga on mats in a bright hall, moving through backbends, balances and stretches.","photos":[["A student balances in a standing split while classmates practise on mats behind her",1280,853],["Rows of students on blue and purple mats in a bright yoga hall",1280,853],["A student sits with hands in prayer while a classmate holds a handstand behind her",960,1280],["A student in a deep backbend with classmates practising behind",1280,853],["Students try different balancing poses across the hall",1280,853],["A student in a bow pose at the front while classmates stretch behind",1280,725],["Students in child's pose on mats across the hall",1280,853],["A student in a deep backbend on a blue mat, with classmates behind",960,1280],["Students kneeling on mats and looking up at the camera",1280,853],["Students stretching in rows on their mats",1280,853],["A student holds a standing split while classmates practise nearby",1280,853],["Wide view of the yoga hall with students spread out on their mats",1280,684],["Two students stretch on blue mats during a pose sequence",1280,853],["Students bend deeply over their mats in the bright hall",1280,853],["Students on mats in the yoga hall, seen from the front",989,1280]]},"primary":{"desc":"Primary students at work in sunny classrooms, writing, drawing and learning at their desks.","photos":[["A teacher bends to help students at their desks in a sunny classroom",1280,853],["A girl at her desk makes a peace sign beside a pink water bottle",960,1280],["Wide view of a classroom with students at teal desks and artwork on the walls",1280,853],["Students write at their desks, one looking up at the camera",1280,853],["Two classmates at their desks in green and black uniforms",960,1280],["A girl sits at her desk while a teacher helps students behind her",960,1280],["Students at desks beneath pictures on a pink-panelled wall",1280,853],["Students writing at desks in a bright classroom",1280,853],["A girl in a red polo tilts her head and smiles at her desk",1280,853],["Students draw and write at their desks",1280,853],["Rows of students working at their desks facing the whiteboard",1280,853],["Two girls in blue and red polos smile for the camera",960,1280],["A student writes at a desk along a classroom wall",960,1280]]},"middle-senior":{"desc":"Middle and senior students in their classrooms, cheerful and busy with lessons and classwork.","photos":[["A class of students raise their hands and cheer for the camera",1280,853],["Senior students in SPS jackets smile, some making peace signs",1280,853],["A classroom of students at desks smiling towards the camera",1280,853],["Students in a bright classroom wave and cheer",1280,853],["A classroom viewed from the back as students work at their desks",1280,853],["A student stands beside his desk holding a notebook, classmates behind him",1280,853],["Students at desks in the classroom, one smiling at the camera",1280,853],["Students work quietly at desks in a classroom with wooden panelling",1280,853],["Students in school jackets crowd together, two making peace signs",1280,927],["A student with a floral bag smiles and flashes a peace sign",1280,853],["Students at the front of the class cheer and call out",1280,960],["A teacher sits with students at a desk in the classroom",1280,853],["A teacher stands in front of the class in a sunlit room",1280,853],["Students at desks, some smiling and raising their hands",1280,853],["Students in school jackets stand together in the classroom",1280,853],["Students seated in rows with wooden wall panels behind",1280,853],["A girl with a steel water bottle sits at her desk among classmates",1280,853],["Students gather at the whiteboard making peace signs",1280,853]]},"art-craft":{"desc":"Students colouring and drawing at their desks, with markers, colouring books and finished artwork.","photos":[["Three students smile and make peace signs over their drawing books",1280,853],["Close-up of students colouring a patterned drawing with markers",1280,853],["Students at desks with art books in a busy classroom",1280,853],["Two students smile over a colouring book and markers",1280,853],["Students at a desk with their paintings and drawing materials",1280,853],["Students show their drawings at their desk while classmates work behind",1280,853]]}}</script>
+<script src="main.js" defer></script>
+<script src="events-gallery.js" defer></script>
+</body>
+</html>

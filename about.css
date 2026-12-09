@@ -1,0 +1,197 @@
+/* Hallmark · shape: Tabbed index (one panel open at a time, all panels in sequence without script) · genre: editorial · theme: brand · redesign: full
+ * paper: oklch(94% 0.019 87) · accent: oklch(37.76% 0.0735 155) · display: Alegreya · body: Figtree · hero: Page head · nav: floating pill · footer: statement · signature: the five-tab index of office, principal, admission, help and voices, with the feedback form that opens the visitor's own email app and never claims a send
+ * axes: mid/roman-serif/chromatic-green · posture: Restrained · job: join (reach the school, enquire, give feedback) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a tab row and hairline rows are the kit's own parts and read as Home's cousins, which is the brief; the live feedback form claimed "on its way" while sending nowhere, and the honest mailto flow is the difference */
+/* Hallmark · dropped _next/static/chunks, _R_ · the Next.js runtime scripts are not part of this static page, which carries its own small about.js */
+/* Hallmark · dropped ★ ★ ★ ★ ★ and ★ ★ ★ ★ ☆ on six testimonials · star ratings the school did not publish as data, and the owner's brief says never show star ratings */
+/* Hallmark · dropped avatar initials RK AT MS PJ SN VR · letter avatars stand in for a photograph of a person that does not exist; the name and role carry the attribution */
+/* Hallmark · dropped the decorative quote glyph on each testimonial · the quotation marks now sit in the quote text itself, as on Home */
+/* Hallmark · dropped help-row letter chips A and O · single-letter icons with no meaning beyond the row name beside them */
+/* Hallmark · dropped the drawn map (grid, route line, pin) with its caption "Khatyari · Dugalkhola · Almora" and the pin glyph ◉ · a hand-drawn map is an illustration, and the caption repeats the two campuses listed beside it */
+/* Hallmark · reworded "Almora — 263601, Uttarakhand" to "Almora 263601, Uttarakhand" · 19 names the em dash, and Home writes the PIN the same way */
+/* Hallmark · reworded "+91 73005 02640  · 05962 236611" to "+91 73005 02640, 05962 236611" · 63 names the middle dot */
+/* Hallmark · reworded "Established 2001 · Nursery to Class XII" to two lines, "Established 2001" and "Nursery to Class XII" · 63 splits the middle-dot string */
+/* Hallmark · reworded "◉ Almora · Kumaon" to the photograph caption "Almora, Kumaon" · 63 names the middle dot, the glyph is a decorative pin, and 54 names a label before a heading */
+/* Hallmark · reworded "Everything you need to know about Sharda Public School" to "All about Sharda Public School" and the spaced en dashes in "Nursery – Class V", "Class VI – XII", "Nursery – XI" and "Mon – Sat, 8:30 am – 2:30 pm" to "to" · 19 names the dash and the cliche "Everything you need to" */
+/* Hallmark · waive 77 · the closing prompt is one statement and one action, the owner's own cta-strip, set under the footer-statement pattern on purpose; padding it with a visual would invent content · explicit scope from the page brief */
+/* Hallmark · reworded "Khatyari · Nursery–V" and "Dugalkhola · VI–XII" to a place and a class range on separate lines · 63 splits the middle-dot strings */
+/* Hallmark · reworded "Mon–Sat · 8:30–2:30" to "Mon to Sat, 8:30 to 2:30", "Nursery–V" and "VI–XII" to "Nursery to V" and "VI to XII", and "2025–26" to "2025-26" as Home writes it · 63 names the middle dot and 19 the dash */
+/* Hallmark · reworded "Enquiries, visits, forms · also on WhatsApp" to "Enquiries, visits, forms; also on WhatsApp" · 63 names the middle dot */
+/* Hallmark · reworded "students — someone", "suggestions — all of it", "email — every email", "term — these are" and "Write to … — every email" to colons, and the Bisht quote "mountains — it's" to "mountains, it's" · 19 names the em dash used as a separator */
+/* Hallmark · reworded the eyebrows "School Contact", "Principal's Office", "How to Get Admission", "Help & Support" and "Testimonials" into the five tab labels, and dropped the eyebrow "Give Feedback" into the form's accessible name · 54 names the eyebrow, and each now repeats the tab or the heading beside it */
+/* Hallmark · reworded the step numerals "01" to "04" to the ordered list counter 1 to 4, with "Step One" to "Step Four" kept as plain labels · the number is the ordered list's own counter */
+/* Hallmark · dropped the arrow in "Request an appointment →" · 63 names the arrow glued to link text */
+/* Hallmark · reworded "Still have questions? We'd rather you ask than wonder." to the same words with the italic phrase "We'd rather you ask" set in roman · 38i names italic inside a roman heading */
+/* Hallmark · reworded the feedback confirmation "Thank you, your message is on its way to the Principal's office" to an honest note that the email app has been opened and nothing is sent until the visitor presses send there · the live form posts nowhere, so it must not claim a send */
+/* Hallmark · reworded the title "About — Sharda Public School" to "About: Sharda Public School" and the description's dash to a comma · 19 names the dash */
+
+/* ---------- Page head ---------- */
+.pagehead { padding-top: calc(var(--space-2xl) + var(--space-md) + var(--space-3xl)); padding-bottom: var(--section-gap-s); }
+.pagehead__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); align-items: end; }
+.pagehead__text { grid-column: 1 / 7; display: grid; gap: var(--space-lg); }
+.pagehead h1 { font-size: var(--text-display-s); max-width: 16ch; }
+.pagehead__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
+.pagehead__photo { grid-column: 7 / 13; }
+.pagehead__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 66% 50%; border-radius: var(--radius-img); outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
+@media (max-width: 60rem) { .pagehead__text, .pagehead__photo { grid-column: 1 / -1; } }
+.crumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); }
+.crumb li + li::before { content: "/"; margin-right: var(--space-xs); }
+.crumb a { display: inline-flex; align-items: center; min-height: 24px; }
+.crumb a:hover { color: var(--color-accent); }
+.crumb a[aria-current="page"] { color: var(--color-ink-2); text-decoration: none; }
+
+/* ---------- The tabbed index ---------- */
+.tabsec { padding-block: var(--section-gap-s); background: var(--color-paper-2); }
+.tabs__list { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); border-bottom: 1px solid var(--color-rule); }
+html:not(.js) .tabs__list { display: none; }
+.tabs__tab { min-height: 48px; margin-bottom: -1px; padding: 0 var(--space-2xs); border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--color-ink-2); font: 600 var(--text-md)/1.2 var(--font-body); cursor: pointer; transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.tabs__tab:hover { color: var(--color-ink); border-bottom-color: var(--color-rule); }
+.tabs__tab:active { transform: translateY(1px); }
+.tabs__tab[aria-selected="true"] { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+.tabs__tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+.tabs__tab:disabled { opacity: 0.55; cursor: not-allowed; }
+.panel { padding-top: var(--space-2xl); }
+.js .panel:not(.is-active) { display: none; }
+html:not(.js) .panel + .panel { margin-top: var(--space-2xl); border-top: 1px solid var(--color-rule); }
+.panel__body:focus-visible { outline-offset: var(--space-sm); border-radius: var(--radius-img); }
+.panel__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-md); align-items: end; margin-bottom: var(--space-2xl); }
+.panel__head h2 { grid-column: 1 / 7; }
+.panel__head .lead { grid-column: 7 / 13; max-width: 46ch; color: var(--color-ink-2); }
+.about-img, .place img { border-radius: var(--radius-img); outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; object-fit: cover; }
+dl, dd { margin: 0; }
+small { font-size: var(--text-sm); line-height: 1.4; }
+
+/* ---------- Contact ---------- */
+.contact-layout { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; }
+.contact-card { grid-column: 1 / 8; }
+.contact-card .meta { margin-top: var(--space-xs); }
+.crows { margin-top: var(--space-lg); }
+.crows > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--gap-columns); padding-block: var(--space-lg); border-top: 1px solid var(--color-rule); }
+.crows > div:last-child { border-bottom: 1px solid var(--color-rule); }
+.crows dt { font: 600 var(--text-md)/1.4 var(--font-body); color: var(--color-muted); }
+.crows dd { display: grid; gap: var(--space-2xs); justify-items: start; min-width: 0; overflow-wrap: anywhere; }
+.crows dd strong { display: block; }
+.crows dd small { display: block; color: var(--color-muted); }
+.crows a, .pp-contact a, .help-extra a { display: inline-flex; align-items: center; min-height: 24px; text-underline-offset: 0.22em; }
+.crows dd small a { display: inline; min-height: 0; }
+.crows a:hover, .pp-contact a:hover, .help-extra a:hover { color: var(--color-accent); }
+.place { grid-column: 9 / 13; display: grid; gap: var(--space-md); justify-items: start; }
+.place figure { width: 100%; }
+.place img { width: 100%; aspect-ratio: 3 / 2; }
+.place figcaption { margin-top: var(--space-xs); }
+.place p:not([class]) { color: var(--color-ink-2); }
+.place__meta { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-columns); padding-top: var(--space-md); border-top: 1px solid var(--color-rule); }
+.place__meta dt { font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); }
+.place__meta dd { color: var(--color-ink-2); }
+
+/* ---------- Principal ---------- */
+.pp-layout { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; }
+.pp-name { grid-column: 1 / 5; padding-top: var(--space-xl); border-top: 2px solid var(--color-accent); }
+.pp-name h3 { font-size: var(--text-title); }
+.pp-body { grid-column: 6 / 13; display: grid; gap: var(--space-lg); justify-items: start; }
+.pp-quote p { max-width: 28ch; font: 400 var(--text-display-s)/1.1 var(--font-display); letter-spacing: var(--tracking-display); text-wrap: balance; }
+.pp-body > p { color: var(--color-ink-2); }
+.pp-contact { width: 100%; }
+.pp-contact > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--gap-columns); padding-block: var(--space-md); border-top: 1px solid var(--color-rule); }
+.pp-contact > div:last-child { border-bottom: 1px solid var(--color-rule); }
+.pp-contact dt { color: var(--color-muted); }
+.pp-contact dd { min-width: 0; overflow-wrap: anywhere; }
+
+/* ---------- Admissions ---------- */
+.adm-layout { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; }
+.adm-glance { grid-column: 1 / 6; display: grid; gap: var(--space-md); justify-items: start; padding-top: var(--space-xl); border-top: 2px solid var(--color-accent); }
+.adm-glance p { color: var(--color-ink-2); }
+.adm-key { width: 100%; }
+.adm-key tr { border-top: 1px solid var(--color-rule); }
+.adm-key tr:last-child { border-bottom: 1px solid var(--color-rule); }
+.adm-key th { width: 40%; padding: var(--space-md) var(--space-md) var(--space-md) 0; font-weight: 400; color: var(--color-muted); }
+.adm-key td { padding: var(--space-md) 0; font-weight: 600; }
+.adm-steps { grid-column: 7 / 13; counter-reset: step; }
+.adm-steps > li { counter-increment: step; display: grid; grid-template-columns: 4rem minmax(0, 1fr); column-gap: var(--space-md); padding-block: var(--space-lg); border-top: 1px solid var(--color-rule); }
+.adm-steps > li:last-child { border-bottom: 1px solid var(--color-rule); }
+.adm-steps > li::before { content: counter(step); grid-row: 1 / 4; font: 600 var(--text-3xl)/1 var(--font-display); font-feature-settings: "lnum", "tnum"; font-variant-numeric: lining-nums tabular-nums; color: var(--color-accent); }
+.adm-steps > li > * { grid-column: 2; }
+.adm-steps .meta { margin-top: 0; }
+.adm-steps h3 { margin-top: var(--space-2xs); }
+.adm-steps p:not(.meta) { margin-top: var(--space-xs); color: var(--color-ink-2); }
+
+/* ---------- Help and feedback ---------- */
+.help-layout { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; }
+.help-card { grid-column: 1 / 6; display: grid; gap: var(--space-md); align-content: start; padding-top: var(--space-xl); border-top: 2px solid var(--color-accent); }
+.help-card > p { color: var(--color-ink-2); }
+.help-list { margin-top: var(--space-xs); }
+.help-list > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-md); align-items: center; padding-block: var(--space-md); border-top: 1px solid var(--color-rule); }
+.help-list > li:last-child { border-bottom: 1px solid var(--color-rule); }
+.help-name { display: grid; gap: var(--space-3xs); font-weight: 600; }
+.help-name small { font-weight: 400; color: var(--color-muted); }
+.help-list a.num { display: inline-flex; align-items: center; min-height: 44px; font: 600 var(--text-lg)/1 var(--font-body); color: var(--color-accent); white-space: nowrap; text-underline-offset: 0.22em; }
+.help-list a.num:hover { color: var(--color-accent-hover); text-decoration-thickness: 2px; }
+.help-extra { display: grid; gap: var(--space-xs); margin-top: var(--space-md); }
+.help-extra p { color: var(--color-ink-2); }
+
+.fb-card { grid-column: 7 / 13; display: grid; gap: var(--space-md); padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-card); box-shadow: var(--shadow-card); }
+.fb-card > p { color: var(--color-ink-2); }
+.fb-form { display: grid; gap: var(--space-lg); margin-top: var(--space-xs); }
+.fb-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--space-md); }
+.fb-field { display: grid; gap: var(--space-xs); align-content: start; min-width: 0; margin: 0; padding: 0; border: 0; }
+.fb-field label, .fb-field legend { padding: 0; font: 600 var(--text-sm)/1.3 var(--font-body); color: var(--color-ink-2); }
+.fb-field input[type="text"], .fb-field input[type="email"], .fb-field select, .fb-field textarea { width: 100%; min-height: 48px; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-muted); border-radius: var(--radius-img); background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-md)/1.4 var(--font-body); transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+.fb-field textarea { min-height: 9rem; resize: vertical; }
+.fb-field ::placeholder { color: var(--color-muted); opacity: 1; }
+.fb-field input:hover, .fb-field select:hover, .fb-field textarea:hover { border-color: var(--color-ink-2); }
+.fb-field input:focus-visible, .fb-field select:focus-visible, .fb-field textarea:focus-visible { border-color: var(--color-accent); outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+.fb-field input:disabled, .fb-field select:disabled, .fb-field textarea:disabled { opacity: 0.55; cursor: not-allowed; }
+.fb-field.is-valid input, .fb-field.is-valid select, .fb-field.is-valid textarea { border-color: var(--color-success); box-shadow: inset 0 0 0 1px var(--color-success); }
+.fb-field.is-invalid input, .fb-field.is-invalid select, .fb-field.is-invalid textarea { border-color: var(--color-error); box-shadow: inset 0 0 0 1px var(--color-error); }
+.fb-field.is-invalid label { color: var(--color-error); }
+.fb-err { max-width: none; font-size: var(--text-sm); line-height: 1.4; font-weight: 600; color: var(--color-error); }
+.fb-rate { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.fb-rate label { position: relative; display: inline-flex; padding: 0; }
+.fb-rate input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.fb-rate span { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; border: 1px solid var(--color-muted); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); font: 600 var(--text-md)/1 var(--font-body); font-variant-numeric: lining-nums tabular-nums; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.fb-rate label:hover input:not(:checked) + span { background: var(--color-paper-2); border-color: var(--color-ink-2); }
+.fb-rate label:active span { transform: translateY(1px); }
+.fb-rate input:checked + span { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.fb-rate input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+.fb-rate input:disabled + span { opacity: 0.55; cursor: not-allowed; }
+.fb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
+.fb-note { max-width: 40ch; margin-top: 0; }
+.fb-status { max-width: none; padding: var(--space-md); border-radius: var(--radius-img); background: var(--color-paper); box-shadow: inset 0 0 0 1px var(--color-success); color: var(--color-ink); font-weight: 600; }
+.fb-status.is-error { box-shadow: inset 0 0 0 1px var(--color-error); color: var(--color-error); }
+
+/* ---------- Testimonials ---------- */
+.tquotes { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-lg); }
+.tquotes > li { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-lg); grid-column: span 4; padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-card); box-shadow: var(--shadow-card); }
+.tquotes > li:first-child { grid-column: 1 / 8; grid-row: 1 / 3; background: var(--color-field); color: var(--color-on-field); box-shadow: none; --color-focus: var(--color-focus-on-field); }
+.tquotes > li:nth-child(2), .tquotes > li:nth-child(3) { grid-column: 8 / 13; }
+.tquotes blockquote p { max-width: none; font: 400 var(--text-lg)/1.45 var(--font-display); }
+.tquotes > li:first-child blockquote p { font-size: var(--text-2xl); line-height: 1.25; }
+.tq__by { max-width: none; font-size: var(--text-sm); line-height: 1.5; color: var(--color-muted); }
+.tq__by strong { color: var(--color-ink); font-size: var(--text-md); }
+.tquotes > li:first-child .tq__by { color: var(--color-on-field-2); }
+.tquotes > li:first-child .tq__by strong { color: var(--color-on-field); }
+
+/* ---------- Still have questions ---------- */
+.ask { padding-block: var(--section-gap-s); }
+.ask__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-lg) var(--space-xl); }
+.ask h2 { max-width: 24ch; }
+
+/* ---------- Under 60rem ---------- */
+@media (max-width: 60rem) {
+  .panel__head, .contact-layout, .pp-layout, .adm-layout, .help-layout { grid-template-columns: minmax(0, 1fr); }
+  .panel__head > *, .contact-layout > *, .pp-layout > *, .adm-layout > *, .help-layout > * { grid-column: 1 / -1 !important; }
+  .contact-layout, .adm-layout, .help-layout, .pp-layout { row-gap: var(--space-xl); }
+  .panel__head { margin-bottom: var(--space-xl); }
+  .crows > div, .pp-contact > div { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xs); }
+  .tquotes { grid-template-columns: minmax(0, 1fr); }
+  .tquotes > li, .tquotes > li:first-child, .tquotes > li:nth-child(2), .tquotes > li:nth-child(3) { grid-column: 1 / -1; grid-row: auto; padding: var(--space-lg); }
+  .fb-card { padding: var(--space-lg); }
+}
+@media (max-width: 40rem) {
+  .fb-row { grid-template-columns: minmax(0, 1fr); }
+  .tabs__list { gap: 0 var(--space-md); }
+  .place__meta { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-sm); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tabs__tab, .fb-field input, .fb-field select, .fb-field textarea, .fb-rate span { transition: none; }
+}

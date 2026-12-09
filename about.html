@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About: Sharda Public School</title>
+<meta name="description" content="Sharda Public School, Almora, a school of excellence in the Deodar forests of Uttarakhand.">
+<meta name="theme-color" content="#1b4d30">
+<link rel="icon" href="assets/SPS-crest.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;600&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="about.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <nav class="nav__pill" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="Sharda Public School, home">
+      <img src="assets/SPS-crest.png" alt="" width="310" height="390">
+      <span>Sharda Public School</span>
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-menu">Menu</button>
+    <div class="nav__menu" id="site-nav-menu">
+      <ul class="nav__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="admissions.html">Admissions</a></li>
+        <li><a href="events-gallery.html">Events &amp; Gallery</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+      </ul>
+      <a class="btn btn--outline" href="admissions.html#enquire">Apply Now</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- Page head: the headline, the intro, the campus photograph. -->
+<section class="pagehead" aria-labelledby="page-title">
+  <div class="container pagehead__inner">
+    <div class="pagehead__text">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+        </ol>
+      </nav>
+      <h1 id="page-title">A school of excellence in the Deodar forests of Almora.</h1>
+      <p class="lead">All about Sharda Public School: how to reach us, who leads us, how admissions work, and what our families and alumni have to say.</p>
+    </div>
+    <figure class="pagehead__photo"><img src="photos/about/banner-about.jpg" alt="The school’s brick and white senior block on the hillside under a clouded Kumaon sky" width="1600" height="720" fetchpriority="high"></figure>
+  </div>
+</section>
+
+<!-- The five panels: a tablist when scripting is on, one after another when it is off. -->
+<section class="tabsec" id="grid" aria-label="More about the school">
+  <div class="container">
+    <div class="tabs__list" role="tablist" aria-label="About sections">
+      <button class="tabs__tab" type="button" role="tab" id="tab-contact" aria-controls="contact-panel" aria-selected="true">School Contact</button>
+      <button class="tabs__tab" type="button" role="tab" id="tab-principal" aria-controls="principal-panel" aria-selected="false" tabindex="-1">Principal’s Office</button>
+      <button class="tabs__tab" type="button" role="tab" id="tab-admissions" aria-controls="admissions-panel" aria-selected="false" tabindex="-1">How to Get Admission</button>
+      <button class="tabs__tab" type="button" role="tab" id="tab-help" aria-controls="help-panel" aria-selected="false" tabindex="-1">Help &amp; Support</button>
+      <button class="tabs__tab" type="button" role="tab" id="tab-testimonials" aria-controls="testimonials-panel" aria-selected="false" tabindex="-1">Testimonials</button>
+    </div>
+
+    <!-- Contact -->
+    <div class="panel is-active" id="contact" data-tab="contact">
+      <div class="panel__body" id="contact-panel" role="tabpanel" aria-labelledby="tab-contact" tabindex="0">
+        <div class="panel__head">
+          <h2 id="contact-title">Reach the front office.</h2>
+          <p class="lead">Two campuses, one front office. For admissions, call or WhatsApp the admissions number, or visit the Senior Branch during office hours.</p>
+        </div>
+        <div class="contact-layout">
+          <div class="contact-card">
+            <h3>Sharda Public School</h3>
+            <p class="meta">Front Office &amp; General Enquiries</p>
+            <dl class="crows">
+              <div class="crow">
+                <dt>Junior Branch</dt>
+                <dd><strong>Nursery to Class V</strong>Khatyari, Khagmara Kote,<br>Almora 263601, Uttarakhand</dd>
+              </div>
+              <div class="crow">
+                <dt>Senior Branch</dt>
+                <dd><strong>Class VI to XII</strong>Near Circuit House, Dugalkhola,<br>Almora 263601, Uttarakhand<small>The admissions office is at the Senior Branch.</small></dd>
+              </div>
+              <div class="crow">
+                <dt>Phone</dt>
+                <dd><span><a href="tel:+917300502640">+91 73005 02640</a>, <a href="tel:+915962236611">05962 236611</a></span><small>Also <a href="tel:+915962236073">05962 236073</a> and <a href="tel:+915962230283">05962 230283</a></small></dd>
+              </div>
+              <div class="crow">
+                <dt>Email</dt>
+                <dd><a href="mailto:contact@shardapublicschool.com">contact@shardapublicschool.com</a></dd>
+              </div>
+              <div class="crow">
+                <dt>Admissions</dt>
+                <dd><a href="mailto:admission@shardapublicschool.com">admission@shardapublicschool.com</a><small>Mon to Sat, 8:30 am to 2:30 pm</small></dd>
+              </div>
+              <div class="crow">
+                <dt>Affiliation</dt>
+                <dd><strong>Central Board of Secondary Education</strong>CBSE Affiliation No. 3530299<small>Established 2001</small><small>Nursery to Class XII</small></dd>
+              </div>
+            </dl>
+          </div>
+          <aside class="place">
+            <figure><img src="photos/about/about-hills.jpg" width="1200" height="800" alt="The school campus with the Kumaon hills behind" loading="lazy" decoding="async"><figcaption class="meta">Almora, Kumaon</figcaption></figure>
+            <h3>Find us in the hills.</h3>
+            <p>Two campuses in Almora: the Junior Branch at Khatyari for Nursery to Class V, and the Senior Branch near Circuit House, Dugalkhola, for Classes VI to XII. Admissions visits are at the Senior Branch.</p>
+            <dl class="place__meta">
+              <div><dt>Junior Branch</dt><dd>Khatyari</dd><dd>Nursery to V</dd></div>
+              <div><dt>Senior Branch</dt><dd>Dugalkhola</dd><dd>VI to XII</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <!-- Principal -->
+    <div class="panel" id="principal" data-tab="principal">
+      <div class="panel__body" id="principal-panel" role="tabpanel" aria-labelledby="tab-principal" tabindex="0">
+        <div class="panel__head">
+          <h2 id="principal-title">A word from our Principal.</h2>
+        </div>
+        <div class="pp-layout">
+          <div class="pp-name">
+            <h3>Mrs. Vinita Shekhar</h3>
+            <p class="meta">Principal</p>
+          </div>
+          <div class="pp-body">
+            <blockquote class="pp-quote"><p>“I assure that the doors of our Institution will always be open to both students and their parents.”</p></blockquote>
+            <p>It is both an honour and a privilege to serve as the Principal of Sharda Public School, an esteemed institution renowned for its commitment to excellence and its continuous efforts to establish the highest standards of education in Almora.</p>
+            <p>In addition to my goal of being an effective administrator, I aspire to be a trusted mentor, friend, philosopher, and guide to our students: someone they can rely on and trust as they grow and realise their potential in various fields of education.</p>
+            <dl class="pp-contact">
+              <div><dt>Email</dt><dd><a href="mailto:contact@shardapublicschool.com">contact@shardapublicschool.com</a></dd></div>
+              <div><dt>School Office</dt><dd><a href="tel:+915962236611">05962 236611</a></dd></div>
+              <div><dt>Meetings</dt><dd>By appointment</dd></div>
+            </dl>
+            <a class="textlink" href="mailto:contact@shardapublicschool.com">Request an appointment</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admissions -->
+    <div class="panel" id="admissions" data-tab="admissions">
+      <div class="panel__body" id="admissions-panel" role="tabpanel" aria-labelledby="tab-admissions" tabindex="0">
+        <div class="panel__head">
+          <h2 id="admissions-title">Four steps from enquiry to enrolment.</h2>
+          <p class="lead">Admissions for Session 2025-26 are open from Nursery to Class XI. Age criteria, what happens on assessment day, fees and FAQs are all on the admissions page.</p>
+        </div>
+        <div class="adm-layout">
+          <aside class="adm-glance">
+            <h3>At a glance</h3>
+            <p>The admissions office is at the Senior Branch, near Circuit House, Dugalkhola. Walk-ins are welcome; a call or WhatsApp lets us arrange a teacher and a class to visit.</p>
+            <table class="adm-key">
+              <caption class="visually-hidden">Admissions at a glance</caption>
+              <tbody>
+                <tr><th scope="row">Session</th><td>2025-26</td></tr>
+                <tr><th scope="row">Classes open</th><td>Nursery to XI</td></tr>
+                <tr><th scope="row">Office hours</th><td>Mon to Sat, 8:30 to 2:30</td></tr>
+                <tr><th scope="row">Where</th><td>Senior Branch</td></tr>
+              </tbody>
+            </table>
+            <a class="btn btn--outline" href="admissions.html">Read the admissions guide</a>
+          </aside>
+          <ol class="adm-steps">
+            <li>
+              <p class="meta">Step One</p>
+              <h3>Enquiry &amp; school visit.</h3>
+              <p>Visit our campus or connect with us to understand our programs and environment.</p>
+            </li>
+            <li>
+              <p class="meta">Step Two</p>
+              <h3>Registration.</h3>
+              <p>Collect the admission form and submit it with the required documents.</p>
+            </li>
+            <li>
+              <p class="meta">Step Three</p>
+              <h3>Interaction / assessment.</h3>
+              <p>A brief, age-appropriate interaction or assessment to understand class readiness.</p>
+            </li>
+            <li>
+              <p class="meta">Step Four</p>
+              <h3>Verification &amp; confirmation.</h3>
+              <p>Admission is finalised after document verification and fee submission.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- Help and feedback -->
+    <div class="panel" id="help" data-tab="help">
+      <div class="panel__body" id="help-panel" role="tabpanel" aria-labelledby="tab-help" tabindex="0">
+        <div class="help-layout">
+          <div class="help-card">
+            <h2 id="help-title">Who to call for what.</h2>
+            <p>Call the admissions line for anything about joining SPS, or the school office for everything else. Admissions office hours: Mon to Sat, 8:30 am to 2:30 pm.</p>
+            <ul class="help-list">
+              <li><span class="help-name">Admissions<small>Enquiries, visits, forms; also on WhatsApp</small></span><a class="num" href="tel:+917300502640">+91 73005 02640</a></li>
+              <li><span class="help-name">School Office<small>General enquiries</small></span><a class="num" href="tel:+915962236611">05962 236611</a></li>
+              <li><span class="help-name">School Office<small>Alternate line</small></span><a class="num" href="tel:+915962236073">05962 236073</a></li>
+              <li><span class="help-name">School Office<small>Alternate line</small></span><a class="num" href="tel:+915962230283">05962 230283</a></li>
+            </ul>
+            <div class="help-extra">
+              <h3>Can’t find what you need?</h3>
+              <p>Write to <a href="mailto:contact@shardapublicschool.com">contact@shardapublicschool.com</a>: every email is read by a person and routed to the right office.</p>
+            </div>
+          </div>
+
+          <div class="fb-card">
+            <h2 id="feedback-title">Tell us how we’re doing.</h2>
+            <p>Compliments, complaints, suggestions: all of it goes to the Principal’s office and the relevant Head of School. We respond to every signed message within five working days.</p>
+            <form class="fb-form" id="feedback" aria-label="Give Feedback" action="mailto:contact@shardapublicschool.com" method="post" enctype="text/plain">
+              <div class="fb-row">
+                <div class="fb-field">
+                  <label for="fbName">Your name</label>
+                  <input id="fbName" type="text" name="name" required autocomplete="name" placeholder="As you’d like us to address you" aria-describedby="fbName-err">
+                  <p class="fb-err" id="fbName-err" hidden></p>
+                </div>
+                <div class="fb-field">
+                  <label for="fbRole">You are a</label>
+                  <select id="fbRole" name="role" required aria-describedby="fbRole-err">
+                    <option value="" selected>Select…</option>
+                    <option>Parent / Guardian</option>
+                    <option>Current Student</option>
+                    <option>Alumnus / Alumna</option>
+                    <option>Staff Member</option>
+                    <option>Prospective Family</option>
+                    <option>Other</option>
+                  </select>
+                  <p class="fb-err" id="fbRole-err" hidden></p>
+                </div>
+              </div>
+              <div class="fb-row">
+                <div class="fb-field">
+                  <label for="fbEmail">Email</label>
+                  <input id="fbEmail" type="email" name="email" required autocomplete="email" placeholder="you@example.com" aria-describedby="fbEmail-err">
+                  <p class="fb-err" id="fbEmail-err" hidden></p>
+                </div>
+                <div class="fb-field">
+                  <label for="fbTopic">Topic</label>
+                  <select id="fbTopic" name="topic" required aria-describedby="fbTopic-err">
+                    <option value="" selected>Select a topic…</option>
+                    <option>Academics &amp; Curriculum</option>
+                    <option>Admissions Process</option>
+                    <option>Facilities &amp; Hostel</option>
+                    <option>Transport</option>
+                    <option>Co-curricular &amp; Sports</option>
+                    <option>A compliment</option>
+                    <option>Something else</option>
+                  </select>
+                  <p class="fb-err" id="fbTopic-err" hidden></p>
+                </div>
+              </div>
+              <fieldset class="fb-field fb-rating">
+                <legend id="fbRateLabel">Overall, how would you rate your experience?</legend>
+                <div class="fb-rate">
+                  <label><input type="radio" name="rating" value="1"><span>1</span></label>
+                  <label><input type="radio" name="rating" value="2"><span>2</span></label>
+                  <label><input type="radio" name="rating" value="3"><span>3</span></label>
+                  <label><input type="radio" name="rating" value="4"><span>4</span></label>
+                  <label><input type="radio" name="rating" value="5"><span>5</span></label>
+                </div>
+              </fieldset>
+              <div class="fb-field">
+                <label for="fbMsg">Your message</label>
+                <textarea id="fbMsg" name="message" required rows="5" placeholder="Be as specific as you’d like: names, dates, what worked, what didn’t." aria-describedby="fbMsg-err"></textarea>
+                <p class="fb-err" id="fbMsg-err" hidden></p>
+              </div>
+              <div class="fb-actions">
+                <button type="submit" class="btn fb-submit">Send feedback</button>
+                <p class="meta fb-note" id="fb-note">This opens your email app with the message ready to send to contact@shardapublicschool.com. Nothing is sent until you press send there.</p>
+              </div>
+              <p class="fb-status" id="fb-status" role="status" aria-live="polite" hidden></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="panel" id="testimonials" data-tab="testimonials">
+      <div class="panel__body" id="testimonials-panel" role="tabpanel" aria-labelledby="tab-testimonials" tabindex="0">
+        <div class="panel__head">
+          <h2 id="testimonials-title">Voices from our community.</h2>
+          <p class="lead">Parents, students and alumni in their own words. We pick a fresh set every term: these are from the spring of 2026.</p>
+        </div>
+        <ul class="tquotes">
+          <li>
+            <blockquote><p>“What sets Sharda apart isn’t the mountains, it’s how the teachers know every child. Our daughter went from anxious about Maths to leading her class quiz team in two years.”</p></blockquote>
+            <p class="tq__by"><strong>Reema &amp; Karan Bisht</strong><br>Parents<br>Class VII &amp; Class III</p>
+          </li>
+          <li>
+            <blockquote><p>“The Himalayan Education programme isn’t a gimmick. Six days at base camp taught me more about leadership and patience than any classroom ever did. I miss the school every day at college.”</p></blockquote>
+            <p class="tq__by"><strong>Aarav Tiwari</strong><br>Alumnus<br>Class of 2024<br>IIT Roorkee</p>
+          </li>
+          <li>
+            <blockquote><p>“Admissions was the most respectful process I’ve been through as a parent. No hidden fees, no donations, just a quiet conversation about what’s right for my son. That alone told me a lot about the school.”</p></blockquote>
+            <p class="tq__by"><strong>Meera Shah</strong><br>Parent<br>Class XI (new admit)</p>
+          </li>
+          <li>
+            <blockquote><p>“Teaching here for nine years has been the steadiest, most dignified work of my career. The school protects classroom time fiercely, and that lets us actually teach.”</p></blockquote>
+            <p class="tq__by"><strong>Prof. Padmini Joshi</strong><br>Faculty<br>Department of Literature</p>
+          </li>
+          <li>
+            <blockquote><p>“I came for the boarding and stayed for the choir. Every house sings on Founder’s Day and I still cry when I hear our school song. Sharda is a place that holds you, gently.”</p></blockquote>
+            <p class="tq__by"><strong>Saachi Negi</strong><br>Class XII<br>Boarder since Class VI</p>
+          </li>
+          <li>
+            <blockquote><p>“We compared four schools across Uttarakhand. Sharda was the only one where the Principal sat down with us herself, asked about our son’s hobbies, and remembered his name when we visited again three months later.”</p></blockquote>
+            <p class="tq__by"><strong>Vikram Rawat</strong><br>Parent<br>Class IV</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Still have questions -->
+<section class="ask" aria-labelledby="ask-title">
+  <div class="container ask__inner">
+    <h2 id="ask-title">Still have questions? We’d rather you ask than wonder.</h2>
+    <a class="btn" href="admissions.html#enquire">Talk to admissions</a>
+  </div>
+</section>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container">
+    <p class="footer__statement">Sharda Public School stands in the ancient Deodar forests of Almora, Uttarakhand: a school of excellence, character, and Himalayan spirit.</p>
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="assets/SPS-crest.png" alt="Sharda Public School" width="310" height="390">
+        <p class="footer__motto">Learn<br>Excel<br>Perform</p>
+        <p class="footer__affil">CBSE Affiliated, Aff. No. 3530299<br>Almora, Uttarakhand, Est. 2001</p>
+      </div>
+      <nav class="footer__col" aria-labelledby="f-explore">
+        <h3 id="f-explore">Explore</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="academics.html">Academics</a></li>
+          <li><a href="admissions.html">Admissions</a></li>
+          <li><a href="events-gallery.html">Events &amp; Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-admissions">
+        <h3 id="f-admissions">Admissions</h3>
+        <ul>
+          <li><a href="admissions.html#why">Why SPS</a></li>
+          <li><a href="admissions.html#age">Age criteria</a></li>
+          <li><a href="admissions.html#visit">Campus visit</a></li>
+          <li><a href="admissions.html#fees">Fees</a></li>
+          <li><a href="admissions.html#faq">Admissions FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="footer__col">
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="tel:+917300502640">+91 73005 02640</a></li>
+          <li><a href="tel:+915962236611">05962 236611</a></li>
+          <li><a href="mailto:contact@shardapublicschool.com">contact@shardapublicschool.com</a></li>
+          <li><a href="mailto:admission@shardapublicschool.com">admission@shardapublicschool.com</a></li>
+          <li><a href="https://wa.me/917300502640">WhatsApp us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 Sharda Public School, Almora, Uttarakhand.</p>
+      <p class="footer__seva">Seva Parmo Dharma<br>Service before Self</p>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+<script src="about.js" defer></script>
+</body>
+</html>

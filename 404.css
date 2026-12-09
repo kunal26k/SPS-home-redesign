@@ -1,0 +1,16 @@
+/* Hallmark · shape: Plain notice (a page head with no photograph) · genre: editorial · theme: brand · redesign: full
+ * paper: oklch(94% 0.019 87) · accent: oklch(37.76% 0.0735 155) · display: Alegreya · body: Figtree · hero: Page head · nav: floating pill · footer: statement · signature: one honest sentence, one way home, four links to the rest of the site
+ * axes: mid/roman-serif/chromatic-green · posture: Restrained · job: join (get a lost visitor back into the site) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E3 S3 R4 V4 · weakest: E and S, a 404 is a utility page with nothing to show, so it carries no photograph and leans on the type and the same nav and footer as Home */
+/* Hallmark · reworded "404" with "This page could not be found." to the h1 "Page not found" and the sentence "This page could not be found." · the Next.js default put the number in the h1 and the sentence in an h2; the brief sets the new head */
+/* Hallmark · dropped the Next.js inline error styles and dark-scheme colours · the page now uses the site's own tokens */
+/* Hallmark · dismissed 42 · a statement footer, copied from Home as the brief requires */
+
+.pagehead { padding-top: calc(var(--space-2xl) + var(--space-md) + var(--space-3xl)); padding-bottom: var(--section-gap-s); }
+.pagehead__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); align-items: end; }
+.pagehead__text { grid-column: 1 / 7; display: grid; gap: var(--space-lg); }
+.pagehead h1 { font-size: var(--text-display-s); max-width: 16ch; }
+.pagehead__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
+@media (max-width: 60rem) { .pagehead__text { grid-column: 1 / -1; } }
+.notfound__links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
+.notfound__links .textlink { display: inline-flex; align-items: center; min-height: 44px; }

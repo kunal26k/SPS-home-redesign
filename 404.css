@@ -6,11 +6,11 @@
 /* Hallmark · dropped the Next.js inline error styles and dark-scheme colours · the page now uses the site's own tokens */
 /* Hallmark · dismissed 42 · a statement footer, copied from Home as the brief requires */
 
-.pagehead { padding-top: calc(var(--space-2xl) + var(--space-md) + var(--space-3xl)); padding-bottom: var(--section-gap-s); }
-.pagehead__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); align-items: end; }
-.pagehead__text { grid-column: 1 / 7; display: grid; gap: var(--space-lg); }
+.pagehead { padding-top: calc(var(--space-2xl) + var(--space-md) + var(--v-lg)); padding-bottom: var(--section-gap-s); }
+.pagehead__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--v-xl); align-items: end; }
+.pagehead__text { grid-column: 1 / 7; display: grid; gap: var(--v-lg); }
 .pagehead h1 { font-size: var(--text-display-s); max-width: 16ch; }
-.pagehead__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
+.pagehead__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--v-md) var(--space-lg); }
 @media (max-width: 60rem) { .pagehead__text { grid-column: 1 / -1; } }
-.notfound__links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
+.notfound__links { display: flex; flex-wrap: wrap; gap: var(--v-xs) var(--space-lg); }
 .notfound__links .textlink { display: inline-flex; align-items: center; min-height: 44px; }

@@ -42,11 +42,22 @@
   const n = cards.length;
   if (!n) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  // A pinned card taller than the space under its sticky top would hide its own bottom, so the stack falls back to a plain list.
+  const fit = () => {
+    stack.classList.remove('stack--flat');
+    const items = Array.from(stack.querySelectorAll('.stack__item'));
+    const notSticky = getComputedStyle(items[0]).position !== 'sticky';
+    const tooTall = items.some((li) => parseFloat(getComputedStyle(li).top) + li.firstElementChild.offsetHeight > innerHeight);
+    stack.classList.toggle('stack--flat', notSticky || tooTall);
+  };
+  fit();
+  addEventListener('resize', fit);
   let queued = false;
   const reset = () => cards.forEach((c) => c.style.removeProperty('--stack-scale'));
   const update = () => {
     queued = false;
     if (reduce.matches) return;
+    if (stack.classList.contains('stack--flat')) { reset(); return; }
     const rect = stack.getBoundingClientRect();
     const span = rect.height - innerHeight;
     const p = span > 0 ? Math.min(1, Math.max(0, -rect.top / span)) : 0;

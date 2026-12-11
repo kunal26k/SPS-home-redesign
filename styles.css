@@ -131,9 +131,11 @@ strong { font-weight: 600; }
 
 /* ---------- Academics: stacking cards ---------- */
 .academics .container > h2 { margin-bottom: var(--space-2xl); }
-.stack { padding-bottom: var(--space-2xl); }
+.stack { padding-inline: calc(var(--space-md) + var(--space-2xs)); padding-bottom: var(--space-2xl); }
 .stack__item { position: sticky; top: calc(var(--space-3xl) + var(--i) * var(--space-md)); }
 .stack__item + .stack__item { margin-top: var(--space-4xl); }
+.stack--flat .stack__item { position: static; }
+.stack--flat .stack__item + .stack__item { margin-top: var(--space-lg); }
 .stack__card { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: center; min-height: clamp(20rem, 48vh, 28rem); padding: var(--space-xl); border-radius: var(--radius-card); box-shadow: var(--shadow-card); transform: scale(var(--stack-scale, 1)); transform-origin: top center; }
 .stack__text { grid-column: 1 / 6; display: grid; gap: var(--space-sm); }
 .stack__card img { grid-column: 6 / 13; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }

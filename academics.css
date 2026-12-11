@@ -21,6 +21,7 @@
 /* Hallmark · reworded the title "Academics — Sharda Public School, Almora" to "Academics: Sharda Public School, Almora" and the description "Almora — a school" to "Almora, a school" · 19 em dash */
 /* Hallmark · dropped the glyph icons ♪ ≈ ⚲ 𝝙 ▣ ▶ ▦ ✣ before the arts items and the decorative opening quote mark on the teacher's quote · 47a symbols used as icons; the words they decorated are all kept */
 /* Hallmark · dropped the amber and forest tag colours on the subject chips · 48 the subjects keep their groups under the same labels; one chip style, the Home chip */
+/* Hallmark · answered scroll motion · the three stages are stacking cards shared with Home (sticky, scale only, transform-only, reduced-motion off) at the owner's request */
 
 /* ---------- Page head ---------- */
 .pagehead { padding-top: calc(var(--space-2xl) + var(--space-md) + var(--space-3xl)); padding-bottom: var(--section-gap-s); }
@@ -68,15 +69,12 @@
 .ac-list li { padding-block: var(--space-xs); border-top: 1px solid var(--color-rule); }
 
 /* One image treatment, as on Home. */
-.ac-programs img, .ac-photos img { border-radius: var(--radius-img); outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; object-fit: cover; }
+.ac-photos img { border-radius: var(--radius-img); outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; object-fit: cover; }
 
-/* ---------- 1. Programs: rows with photographs ---------- */
-.ac-programs > li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; padding-block: var(--space-lg); border-top: 1px solid var(--color-rule); }
-.ac-programs > li:last-child { border-bottom: 1px solid var(--color-rule); }
-.ac-programs img { grid-column: 1 / 5; width: 100%; aspect-ratio: 3 / 2; }
-.ac-programs__title { grid-column: 5 / 8; display: grid; gap: var(--space-xs); align-content: start; }
-.ac-programs__detail { grid-column: 8 / 13; display: grid; gap: var(--space-md); align-content: start; }
-.ac-programs__detail > p { color: var(--color-ink-2); }
+/* ---------- 1. Programs: stacking cards (shared .stack from styles.css) ---------- */
+.stack .ac-list { margin-top: var(--space-xs); }
+.stack__card--forest .ac-list, .stack__card--green .ac-list { border-bottom-color: var(--color-rule-on-field); }
+.stack__card--forest .ac-list li, .stack__card--green .ac-list li { border-top-color: var(--color-rule-on-field); color: inherit; }
 
 /* ---------- 2. Philosophy: ladder, strip, voice ---------- */
 .ac-framework { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); align-items: start; }
@@ -249,11 +247,10 @@ p.ac-statement { max-width: 34ch; margin-top: var(--space-3xl); font-size: var(-
   .ac-dest > li:nth-child(5) { border-bottom: 0; }
 }
 @media (max-width: 60rem) {
-  .ac-head, .ac-framework, .ac-voice, .ac-stage, .ac-honour, .ac-block, .ac-sig > li, .ac-intl, .ac-dates > li, .ac-faq, .ac-programs > li, .ac-bento { grid-template-columns: minmax(0, 1fr); }
-  .ac-head > *, .ac-framework > *, .ac-voice > *, .ac-stage > *, .ac-honour > *, .ac-block > *, .ac-sig > li > *, .ac-intl > *, .ac-dates > li > *, .ac-faq > *, .ac-programs > li > *, .ac-bento > * { grid-column: 1 / -1; }
+  .ac-head, .ac-framework, .ac-voice, .ac-stage, .ac-honour, .ac-block, .ac-sig > li, .ac-intl, .ac-dates > li, .ac-faq, .ac-bento { grid-template-columns: minmax(0, 1fr); }
+  .ac-head > *, .ac-framework > *, .ac-voice > *, .ac-stage > *, .ac-honour > *, .ac-block > *, .ac-sig > li > *, .ac-intl > *, .ac-dates > li > *, .ac-faq > *, .ac-bento > * { grid-column: 1 / -1; }
   .ac-head h2, .ac-sig .ac-num, .ac-honour > p { grid-column: 1 / -1; }
   .ac-head { margin-bottom: var(--space-xl); row-gap: var(--space-md); }
-  .ac-programs > li { row-gap: var(--space-md); }
   .ac-streams { grid-template-columns: minmax(0, 1fr); }
   .ac-rows { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
   .ac-rows > li:nth-child(4) { border-bottom: 0; }

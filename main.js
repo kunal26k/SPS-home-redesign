@@ -33,3 +33,33 @@
   });
   if (!items.some((d) => d.open)) items[0].open = true;
 })();
+
+// Academics stacking cards: each card scales down slightly as the next slides over it. Ported from the Stacking Cards component on 21st.dev by Khoa Phan.
+(function () {
+  const stack = document.querySelector('.stack');
+  if (!stack) return;
+  const cards = Array.from(stack.querySelectorAll('.stack__card'));
+  const n = cards.length;
+  if (!n) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let queued = false;
+  const reset = () => cards.forEach((c) => c.style.removeProperty('--stack-scale'));
+  const update = () => {
+    queued = false;
+    if (reduce.matches) return;
+    const rect = stack.getBoundingClientRect();
+    const span = rect.height - innerHeight;
+    const p = span > 0 ? Math.min(1, Math.max(0, -rect.top / span)) : 0;
+    cards.forEach((c, i) => {
+      const scaleTo = 1 - (n - i) * 0.03;
+      const t = Math.min(1, Math.max(0, (p - i / n) / (1 - i / n)));
+      c.style.setProperty('--stack-scale', String(1 - t * (1 - scaleTo)));
+    });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  reduce.addEventListener('change', () => { if (reduce.matches) reset(); else queue(); });
+  if (reduce.matches) return;
+  update();
+})();

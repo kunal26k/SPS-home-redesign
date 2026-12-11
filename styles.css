@@ -6,6 +6,7 @@
 /* Hallmark · dropped _next/static/chunks, _R_ · the Next.js runtime scripts are not part of this static page, which carries its own small main.js */
 /* Hallmark · reworded "Summer Trek — Pindari Glacier" to "Summer Trek: Pindari Glacier" · 19 names the dash */
 /* Hallmark · dismissed 42 · a statement footer, one closing sentence set large with the owner's three existing link groups beneath it, not the default four link columns with a social row */
+/* Hallmark · answered scroll motion · the academic stages are stacking cards (sticky, scale only, transform-only, reduced-motion off) at the owner's request, ported from the 21st.dev Stacking Cards component to plain CSS and JS */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -28,7 +29,7 @@ strong { font-weight: 600; }
 .num, .dates time, .steps > li::before { font-variant-numeric: lining-nums tabular-nums; }
 
 /* One image treatment: the frame is the theme's, a hairline inset outline. */
-.about__photo img, .programs img, .life img, .nf-photo, .nf-thumb { border-radius: var(--radius-img); outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; object-fit: cover; }
+.about__photo img, .stack img, .life img, .nf-photo, .nf-thumb { border-radius: var(--radius-img); outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; object-fit: cover; }
 
 /* ---------- Controls ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg); border: 1px solid var(--color-accent); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font: 600 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
@@ -128,12 +129,39 @@ strong { font-weight: 600; }
 .facts__table th { width: 24%; padding: var(--space-sm) var(--space-md) var(--space-sm) 0; font: 600 var(--text-2xl)/1.1 var(--font-display); font-feature-settings: "lnum", "tnum"; color: var(--color-accent); white-space: nowrap; }
 .facts__table td { padding: var(--space-sm) 0; font-size: var(--text-lg); line-height: 1.35; }
 
-/* ---------- Academics: rows with photographs ---------- */
+/* ---------- Academics: stacking cards ---------- */
 .academics .container > h2 { margin-bottom: var(--space-2xl); }
-.programs > li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: center; padding-block: var(--space-lg); border-top: 1px solid var(--color-rule); }
-.programs img { grid-column: 1 / 5; width: 100%; aspect-ratio: 3 / 2; }
-.programs__title { grid-column: 5 / 8; }
-.programs__detail { grid-column: 8 / 13; color: var(--color-ink-2); }
+.stack { padding-bottom: var(--space-2xl); }
+.stack__item { position: sticky; top: calc(var(--space-3xl) + var(--i) * var(--space-md)); }
+.stack__item + .stack__item { margin-top: var(--space-4xl); }
+.stack__card { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: center; min-height: clamp(20rem, 48vh, 28rem); padding: var(--space-xl); border-radius: var(--radius-card); box-shadow: var(--shadow-card); transform: scale(var(--stack-scale, 1)); transform-origin: top center; }
+.stack__text { grid-column: 1 / 6; display: grid; gap: var(--space-sm); }
+.stack__card img { grid-column: 6 / 13; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.stack__num { font: 600 var(--text-2xl)/1 var(--font-display); font-feature-settings: "lnum", "tnum"; }
+.stack__text h3, .stack__text .meta { margin: 0; }
+.stack__detail { max-width: 46ch; }
+.stack__card--forest { background: var(--color-field); color: var(--color-on-field); --color-focus: var(--color-focus-on-field); }
+.stack__card--forest .meta, .stack__card--forest .stack__num { color: var(--color-on-field-2); }
+.stack__card--cream { background: var(--color-card); color: var(--color-ink); }
+.stack__card--cream .meta { color: var(--color-muted); }
+.stack__card--cream .stack__num { color: var(--color-accent); }
+.stack__card--green { background: var(--color-accent); color: var(--color-accent-ink); --color-focus: var(--color-focus-on-field); }
+.stack__card--green .meta, .stack__card--green .stack__num { color: var(--color-on-field-2); }
+.stack__card--sand { background: var(--color-paper-3); color: var(--color-ink); }
+.stack__card--sand .meta { color: var(--color-muted); }
+.stack__card--sand .stack__num { color: var(--color-accent); }
+.stack__card--pine { background: var(--color-field-2); color: var(--color-on-field); --color-focus: var(--color-focus-on-field); }
+.stack__card--pine .meta, .stack__card--pine .stack__num { color: var(--color-on-field-2); }
+.stack__card--paper { background: var(--color-paper); color: var(--color-ink); }
+.stack__card--paper .meta { color: var(--color-muted); }
+.stack__card--paper .stack__num { color: var(--color-accent); }
+@media (max-height: 40rem) {
+  .stack__item { position: static; }
+  .stack__item + .stack__item { margin-top: var(--space-lg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stack__card { transform: none; }
+}
 .academics__foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; padding-top: var(--space-2xl); border-top: 1px solid var(--color-rule); }
 .statement { grid-column: 1 / 9; max-width: 34ch; font: 400 var(--text-2xl)/1.25 var(--font-display); letter-spacing: var(--tracking-display); }
 p.statement { max-width: 34ch; }
@@ -295,8 +323,8 @@ p.footer__statement { max-width: 32ch; }
 /* ---------- Under 60rem: everything stacks in reading order ---------- */
 @media (max-width: 60rem) {
   .about, .voices, .news, .visit { padding-top: var(--section-gap); padding-bottom: var(--section-gap-s); }
-  .about__split, .facts, .facts__head, .academics__foot, .principal, .principal__body, .news__layout, .admissions__head, .admissions__steps, .admissions__foot, .visit__layout, .life__grid, .dates > li, .programs > li { grid-template-columns: minmax(0, 1fr); }
-  .about__split > *, .facts > *, .academics__foot > *, .principal > *, .principal__body > *, .news__layout > *, .admissions__head > *, .admissions__steps > *, .admissions__foot > *, .visit__layout > *, .dates > li > *, .programs > li > *, .life__grid > * { grid-column: 1 / -1 !important; }
+  .about__split, .facts, .facts__head, .academics__foot, .principal, .principal__body, .news__layout, .admissions__head, .admissions__steps, .admissions__foot, .visit__layout, .life__grid, .dates > li { grid-template-columns: minmax(0, 1fr); }
+  .about__split > *, .facts > *, .academics__foot > *, .principal > *, .principal__body > *, .news__layout > *, .admissions__head > *, .admissions__steps > *, .admissions__foot > *, .visit__layout > *, .dates > li > *, .life__grid > * { grid-column: 1 / -1 !important; }
   .life__grid > * { grid-row: auto !important; }
   .about__split { row-gap: var(--space-xl); }
   .about__rows { margin-top: var(--space-2xl); }
@@ -321,7 +349,9 @@ p.footer__statement { max-width: 32ch; }
   .facts { row-gap: var(--space-lg); }
   .facts__figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts__figs li:nth-child(odd) { padding-left: 0; border-left: 0; }
-  .programs > li { row-gap: var(--space-md); }
+  .stack__card { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-md); padding: var(--space-lg); min-height: auto; }
+  .stack__text, .stack__card img { grid-column: 1 / -1; }
+  .stack__card img { aspect-ratio: 16 / 9; }
   .academics__foot { row-gap: var(--space-lg); }
   .news__layout { row-gap: var(--space-xl); }
   .admissions__head, .admissions__steps, .admissions__foot, .visit__layout { row-gap: var(--space-xl); }

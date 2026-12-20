@@ -227,11 +227,14 @@ html:has(.eg-viewer[open]) { overflow: hidden; }
 .eg-book.is-open .eg-book__pool { opacity: 1; }
 
 /* Cloths: brand tokens only */
-.eg-book:nth-child(5n + 1) { --cloth: var(--color-field); --cloth-ink: var(--color-on-field); }
-.eg-book:nth-child(5n + 2) { --cloth: var(--color-accent); --cloth-ink: var(--color-accent-ink); }
-.eg-book:nth-child(5n + 3) { --cloth: var(--color-paper-3); --cloth-ink: var(--color-ink); }
-.eg-book:nth-child(5n + 4) { --cloth: var(--color-field-2); --cloth-ink: var(--color-on-field); }
-.eg-book:nth-child(5n + 5) { --cloth: var(--color-card); --cloth-ink: var(--color-ink); }
+.eg-book:nth-child(8n + 1) { --cloth: var(--cloth-forest); --cloth-ink: var(--color-on-field); }
+.eg-book:nth-child(8n + 2) { --cloth: var(--cloth-rust); --cloth-ink: var(--color-on-field); }
+.eg-book:nth-child(8n + 3) { --cloth: var(--cloth-navy); --cloth-ink: var(--color-on-field); }
+.eg-book:nth-child(8n + 4) { --cloth: var(--cloth-ochre); --cloth-ink: var(--color-on-field); }
+.eg-book:nth-child(8n + 5) { --cloth: var(--cloth-plum); --cloth-ink: var(--color-on-field); }
+.eg-book:nth-child(8n + 6) { --cloth: var(--cloth-teal); --cloth-ink: var(--color-on-field); }
+.eg-book:nth-child(8n + 7) { --cloth: var(--cloth-olive); --cloth-ink: var(--color-on-field); }
+.eg-book:nth-child(8n + 8) { --cloth: var(--cloth-sky); --cloth-ink: var(--color-on-field); }
 
 /* Caption and sound switch under the shelf */
 .eg-shelf__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--v-sm) var(--space-lg); margin-top: var(--v-md); }

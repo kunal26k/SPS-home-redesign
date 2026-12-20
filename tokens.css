@@ -14,6 +14,8 @@
   --color-rule: oklch(79% 0.03 88);
   --color-accent: oklch(37.76% 0.0735 155); --color-accent-hover: oklch(31% 0.066 155); --color-accent-ink: oklch(97% 0.012 90); --color-focus: oklch(42% 0.15 155);
   --color-field: oklch(27% 0.055 155); --color-field-2: oklch(33% 0.058 155); --color-on-field: oklch(94% 0.02 88); --color-on-field-2: oklch(82% 0.03 100); --color-rule-on-field: oklch(42% 0.05 155); --color-focus-on-field: oklch(86% 0.13 150);
+  /* Book cloths: one tone (L 40%, C 0.07), eight hues, all carrying --color-on-field */
+  --cloth-forest: oklch(40% 0.07 155); --cloth-rust: oklch(40% 0.07 45); --cloth-navy: oklch(40% 0.07 255); --cloth-ochre: oklch(40% 0.07 80); --cloth-plum: oklch(40% 0.07 350); --cloth-teal: oklch(40% 0.07 195); --cloth-olive: oklch(40% 0.07 120); --cloth-sky: oklch(40% 0.07 230);
   --hairline-plate: var(--color-card); --hairline-hi: var(--color-ink); --hairline-edge: var(--color-accent); --hairline-mid: color-mix(in oklab, var(--color-accent) 62%, var(--color-paper-2)); --hairline-lo: color-mix(in oklab, var(--color-accent) 34%, var(--color-paper-2)); --hairline-stroke: 1.2;
   --font-display: "Alegreya", Georgia, ui-serif, serif; --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
   --radius-card: 24px; --radius-img: 14px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: 0 1px 2px oklch(20% 0.03 155 / 0.12), 0 4px 14px oklch(20% 0.03 155 / 0.1);

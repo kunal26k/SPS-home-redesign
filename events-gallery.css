@@ -178,11 +178,12 @@ html:has(.eg-viewer[open]) { overflow: hidden; }
 .eg.is-shelf .eg-tab[aria-selected="true"] .eg-tab__n { color: var(--color-on-field-2); }
 .eg.is-shelf .eg-tab[aria-selected="true"]:hover { background: var(--color-field-2); border-color: var(--color-field-2); }
 
-.eg-shelf { --eg-book-h: 340px; --cover: 231px; position: relative; margin-top: var(--v-xs); padding-top: var(--v-sm); }
+.eg-shelf { --eg-book-h: clamp(340px, calc(70svh - var(--space-xl)), 760px); --cover: 231px; position: relative; margin-top: var(--v-xs); padding-top: var(--v-sm); }
 .eg-shelf[hidden] { display: none; }
 .eg-shelf__back { position: absolute; inset: 0 0 8px; border-radius: 4px 4px 0 0; background: linear-gradient(to bottom, color-mix(in oklab, var(--color-ink) 9%, transparent), color-mix(in oklab, var(--color-ink) 2%, transparent) 38%, transparent); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-ink) 12%, transparent); pointer-events: none; }
 .eg-shelf__plank { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; border-radius: 2px; background: linear-gradient(to bottom, color-mix(in oklab, var(--color-field-2) 78%, var(--color-paper)) 0 8px, var(--color-field) 8px 100%); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-paper) 30%, transparent), 0 10px 16px -8px color-mix(in oklab, var(--color-ink) 50%, transparent); pointer-events: none; }
 .eg-shelf__scroll { position: relative; overflow-x: auto; overflow-y: hidden; padding: var(--space-lg) var(--space-sm) var(--space-xs); scrollbar-width: thin; overscroll-behavior-x: contain; }
+.eg-shelf__scroll.is-fit { overflow-x: hidden; }
 .eg-shelf__row { position: relative; margin-inline: auto; height: var(--eg-book-h); perspective: 1600px; list-style: none; padding: 0; }
 
 .eg-book { position: absolute; left: 0; top: 0; width: var(--t); height: var(--eg-book-h); transform: translateX(var(--x, 0px)); transform-style: preserve-3d; z-index: 1; }
@@ -221,7 +222,7 @@ html:has(.eg-viewer[open]) { overflow: hidden; }
 .eg-book__cover { position: absolute; left: 0; top: 0; width: var(--cover); height: 100%; transform: translateX(var(--t)) rotateY(90deg); transform-origin: 0 50%; backface-visibility: hidden; overflow: hidden; border-radius: 2px 4px 4px 2px; background: var(--color-paper-3); pointer-events: none; }
 .eg-book.is-open .eg-book__cover { pointer-events: auto; cursor: pointer; }
 .eg-book__cover img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
-.eg-book__hinge { position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in oklab, var(--color-ink) 42%, transparent) 0, color-mix(in oklab, var(--color-ink) 12%, transparent) 5%, transparent 12%); pointer-events: none; }
+.eg-book__hinge { position: absolute; inset: 0 auto 0 0; width: 12%; background: linear-gradient(90deg, color-mix(in oklab, var(--color-ink) 42%, transparent) 0, color-mix(in oklab, var(--color-ink) 12%, transparent) 42%, transparent 100%); pointer-events: none; }
 .eg-book__cover .eg-book__shade { opacity: 0.5; transition: opacity 0.5s var(--ease-out); }
 .eg-book.is-open .eg-book__cover .eg-book__shade { opacity: 0; transition-delay: 0.08s; }
 .eg-book.is-open:has(.eg-book__btn:focus-visible) .eg-book__cover { outline: 2px solid var(--color-focus); outline-offset: 2px; }
@@ -260,7 +261,7 @@ html:has(.eg-viewer[open]) { overflow: hidden; }
 .eg-sound:disabled { opacity: 0.55; cursor: not-allowed; }
 
 @media (max-width: 60rem) {
-  .eg-shelf { --eg-book-h: 260px; }
+  .eg-shelf { --eg-book-h: clamp(260px, calc(70svh - var(--space-xl)), 390px); }
   .eg-shelf__scroll { scroll-snap-type: x proximity; }
 }
 

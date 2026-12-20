@@ -312,9 +312,22 @@
     }
 
     function layout() {
-      const H = parseFloat(getComputedStyle(root).getPropertyValue('--eg-book-h')) || 340;
+      // Book height follows the window (the shelf fills about 70% of it, set in CSS)
+      const H = row.offsetHeight || 340;
       const cover = Math.round(H * 0.68);
       root.style.setProperty('--cover', cover + 'px');
+      const vis = visible();
+      vis.forEach((b) => { if (b.t0 == null) b.t0 = b.t; });
+      const sumT0 = vis.reduce((sum, b) => sum + b.t0, 0) || 1;
+      const avail = scroller.clientWidth - 2 * PAD - (vis.length + 1) * GAP - cover - 2 * PAD;
+      // Spines widen with the books, but only as far as the whole shelf still fits across
+      const k = Math.max(1, Math.min(1.4, H / 340, avail / sumT0));
+      books.forEach((b) => {
+        if (b.t0 == null) b.t0 = b.t;
+        b.t = Math.round(b.t0 * k);
+        b.li.style.setProperty('--t', b.t + 'px');
+        b.li.style.setProperty('--fs', Math.round((14 + ((b.t0 - 30) / 24) * 4) * k) + 'px');
+      });
       let x = 0;
       visible().forEach((b) => {
         const open = b === openBook;
@@ -324,12 +337,15 @@
         x += (open ? cover + PAD : b.t) + GAP;
       });
       row.style.width = Math.max(0, x - GAP) + 'px';
+      // When the books fit, the 3D cover faces of closed books must not make the shelf scroll sideways
+      const sp = getComputedStyle(scroller);
+      scroller.classList.toggle('is-fit', x - GAP <= scroller.clientWidth - parseFloat(sp.paddingLeft) - parseFloat(sp.paddingRight));
       return cover;
     }
 
     function reveal(b) {
       const cover = parseFloat(root.style.getPropertyValue('--cover')) || 231;
-      if (scroller.scrollWidth <= scroller.clientWidth + 1) return;
+      if (scroller.classList.contains('is-fit') || scroller.scrollWidth <= scroller.clientWidth + 1) return;
       const rowLeft = row.offsetLeft;
       const target = rowLeft + b.x + (cover / 2) - scroller.clientWidth / 2;
       scroller.scrollTo({ left: Math.max(0, target), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
@@ -565,7 +581,12 @@
       if (!openBook && vis[0]) openById(vis[0].id, true, true);
     }
     window.matchMedia('(max-width: 60rem)').addEventListener('change', () => layout());
-    window.addEventListener('resize', () => { if (openBook) reveal(openBook); });
+    let resizeQueued = false;
+    window.addEventListener('resize', () => {
+      if (resizeQueued) return;
+      resizeQueued = true;
+      requestAnimationFrame(() => { resizeQueued = false; layout(); if (openBook) reveal(openBook); });
+    });
     sync();
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-ready')));
 

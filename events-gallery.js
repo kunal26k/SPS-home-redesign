@@ -1,5 +1,6 @@
 // Events & Gallery: month filter (tabs), album viewer (dialog), "Coming up" dates and the New tag.
 // Without this script every album card is a link to its first full-size photo.
+// The albums become a 3D bookshelf, a plain CSS and JS port of the Bookshelf component from beUI on 21st.dev (its geometry, timings, keyboard model and synthesized sounds; no React or Tailwind).
 (function () {
   const section = document.getElementById('albums');
   const dataEl = document.getElementById('eg-data');
@@ -22,6 +23,7 @@
   const note = section.querySelector('.eg-note');
   const countOf = (c) => DATA[c.id].photos.length;
   const monthOf = (c) => Number(c.dataset.month);
+  let shelf = null;
 
   // ---------- Month filter ----------
   function showMonth(tab, focus) {
@@ -61,6 +63,7 @@
       if (first) { back.textContent = 'Show ' + names[0]; back.dataset.month = first.dataset.month; }
       empty.hidden = false;
     }
+    if (shelf) shelf.sync();
   }
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => showMonth(tab, false));
@@ -196,6 +199,377 @@
     open(a.closest('.eg-card'), a, 0);
   });
 
+  // ---------- Bookshelf ----------
+  // Progressive enhancement: the card grid stays in the page (and is the no-script view); this builds the shelf from it.
+  function buildShelf() {
+    const GAP = 3;
+    const PAD = 16;
+    const counts = cards.map(countOf);
+    const lo = Math.min.apply(null, counts);
+    const hi = Math.max.apply(null, counts);
+    const thick = (n) => (hi === lo ? 42 : Math.round(30 + ((n - lo) / (hi - lo)) * 24));
+    const mk = (tag, cls, parent) => { const n = document.createElement(tag); if (cls) n.className = cls; if (parent) parent.appendChild(n); return n; };
+
+    const root = mk('div', 'eg-shelf');
+    mk('div', 'eg-shelf__back', root).setAttribute('aria-hidden', 'true');
+    mk('div', 'eg-shelf__plank', root).setAttribute('aria-hidden', 'true');
+    const scroller = mk('div', 'eg-shelf__scroll', root);
+    const row = mk('div', 'eg-shelf__row', scroller);
+    row.setAttribute('role', 'list');
+
+    const books = cards.map((card, i) => {
+      const id = card.id;
+      const title = card.querySelector('.eg-card__title').textContent.trim();
+      const cat = card.querySelector('.eg-card__cat').textContent.trim();
+      const time = card.querySelector('time');
+      const n = counts[i];
+      const t = thick(n);
+      const li = mk('div', 'eg-book', row);
+      li.setAttribute('role', 'listitem');
+      li.dataset.id = id;
+      li.dataset.month = card.dataset.month;
+      li.style.setProperty('--t', t + 'px');
+      li.style.setProperty('--fs', Math.round(14 + ((t - 30) / 24) * 4) + 'px');
+      const lift = mk('div', 'eg-book__lift', li);
+      const tilt = mk('div', 'eg-book__tilt', lift);
+      const turn = mk('div', 'eg-book__turn', tilt);
+      // The visible spine is decoration; the real control is the transparent button laid over it.
+      const face = mk('div', 'eg-book__spine', turn);
+      face.setAttribute('aria-hidden', 'true');
+      mk('span', 'eg-book__stitle', face).textContent = title;
+      mk('span', 'eg-book__scat', face).textContent = cat;
+      mk('span', 'eg-book__shade', face);
+      const btn = mk('button', 'eg-book__btn', turn);
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed', 'false');
+      btn.setAttribute('aria-label', title + ', ' + plural(n, 'photo'));
+      btn.tabIndex = -1;
+      const cover = mk('div', 'eg-book__cover', turn);
+      cover.setAttribute('aria-hidden', 'true');
+      const im = mk('img', '', cover);
+      const base = 'photos/events/' + id + '/01';
+      im.src = base + '-t.jpg';
+      im.srcset = base + '-t.jpg 480w, ' + base + '.jpg 1280w';
+      im.sizes = '40px';
+      im.alt = '';
+      im.width = 480;
+      im.height = 320;
+      im.decoding = 'async';
+      mk('span', 'eg-book__hinge', cover);
+      mk('span', 'eg-book__shade', cover);
+      mk('div', 'eg-book__pool', li).setAttribute('aria-hidden', 'true');
+      return { id, card, li, btn, cover, img: im, t, n, title, cat, dateText: time.textContent, dateAttr: time.getAttribute('datetime'), month: monthOf(card), x: 0 };
+    });
+    const byId = (id) => books.find((b) => b.id === id);
+
+    // Caption, the "View photos" button and the Sound switch
+    const foot = mk('div', 'eg-shelf__foot');
+    const caption = mk('div', 'eg-shelf__caption', foot);
+    caption.setAttribute('aria-live', 'polite');
+    const cTitle = mk('p', 'eg-shelf__ctitle', caption);
+    const cMeta = mk('p', 'eg-shelf__cmeta', caption);
+    const actions = mk('div', 'eg-shelf__actions', foot);
+    const viewBtn = mk('button', 'btn', actions);
+    viewBtn.type = 'button';
+    const putBtn = mk('button', 'btn btn--outline', actions);
+    putBtn.type = 'button';
+    putBtn.textContent = 'Put back';
+    const soundBtn = mk('button', 'eg-sound', foot);
+    soundBtn.type = 'button';
+    soundBtn.setAttribute('role', 'switch');
+    soundBtn.setAttribute('aria-checked', 'false');
+    mk('span', 'eg-sound__label', soundBtn).textContent = 'Sound';
+    mk('span', 'eg-sound__thumb', mk('span', 'eg-sound__track', soundBtn));
+
+    // Move the month heading above the label tabs so the tabs sit right over the shelf
+    const head = section.querySelector('.eg-panelhead');
+    const filter = section.querySelector('.eg-filter');
+    if (head && filter) filter.parentNode.insertBefore(head, filter);
+    panel.insertBefore(root, grid);
+    panel.appendChild(foot);
+    section.classList.add('is-shelf');
+
+    let openBook = null;
+    let closing = null;
+    let closingTimer = 0;
+    const visible = () => books.filter((b) => !b.li.hidden);
+    const selectedMonth = () => Number((tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0]).dataset.month);
+
+    function setCaption() {
+      const b = openBook;
+      if (b) {
+        cTitle.textContent = b.title;
+        cMeta.innerHTML = '';
+        [b.cat, b.dateText, plural(b.n, 'photo')].forEach((txt) => { mk('span', '', cMeta).textContent = txt; });
+        viewBtn.textContent = 'View ' + plural(b.n, 'photo');
+        actions.hidden = false;
+      } else {
+        cTitle.textContent = 'Choose a book';
+        cMeta.innerHTML = '';
+        mk('span', '', cMeta).textContent = 'Select a spine to take an album off the shelf.';
+        actions.hidden = true;
+      }
+    }
+
+    function layout() {
+      const H = parseFloat(getComputedStyle(root).getPropertyValue('--eg-book-h')) || 340;
+      const cover = Math.round(H * 0.68);
+      root.style.setProperty('--cover', cover + 'px');
+      let x = 0;
+      visible().forEach((b) => {
+        const open = b === openBook;
+        if (open) x += PAD;
+        b.x = x;
+        b.li.style.setProperty('--x', x + 'px');
+        x += (open ? cover + PAD : b.t) + GAP;
+      });
+      row.style.width = Math.max(0, x - GAP) + 'px';
+      return cover;
+    }
+
+    function reveal(b) {
+      const cover = parseFloat(root.style.getPropertyValue('--cover')) || 231;
+      if (scroller.scrollWidth <= scroller.clientWidth + 1) return;
+      const rowLeft = row.offsetLeft;
+      const target = rowLeft + b.x + (cover / 2) - scroller.clientWidth / 2;
+      scroller.scrollTo({ left: Math.max(0, target), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    }
+
+    function setRoving(b) {
+      books.forEach((x) => { x.btn.tabIndex = x === b ? 0 : -1; });
+    }
+
+    function openById(id, instant) {
+      const b = byId(id);
+      if (!b || b.li.hidden || b === openBook) return;
+      if (openBook) closeBook(true);
+      openBook = b;
+      b.img.sizes = '1280px';
+      b.li.classList.remove('is-closing');
+      b.li.classList.add('is-open');
+      b.btn.setAttribute('aria-pressed', 'true');
+      setRoving(b);
+      layout();
+      setCaption();
+      sounds.play('pull');
+      reveal(b);
+    }
+
+    function closeBook(keepCaption) {
+      const b = openBook;
+      if (!b) return;
+      openBook = null;
+      b.li.classList.remove('is-open');
+      b.li.classList.add('is-closing');
+      b.btn.setAttribute('aria-pressed', 'false');
+      b.li.style.removeProperty('--rx');
+      b.li.style.removeProperty('--ry');
+      if (closing && closing !== b) closing.li.classList.remove('is-closing');
+      closing = b;
+      clearTimeout(closingTimer);
+      closingTimer = setTimeout(() => { b.li.classList.remove('is-closing'); if (closing === b) closing = null; }, 800);
+      sounds.play('push');
+      layout();
+      if (!keepCaption) setCaption();
+    }
+
+    function focusBook(b) { b.btn.tabIndex = 0; setRoving(b); b.btn.focus(); }
+
+    function openViewer(b, trigger) { open(b.card, trigger || b.btn, 0); }
+
+    row.addEventListener('click', (e) => {
+      const btn = e.target.closest('.eg-book__btn');
+      const cov = e.target.closest('.eg-book__cover');
+      const li = e.target.closest('.eg-book');
+      if (!li) { if (e.target === row || e.target === scroller) closeBook(); return; }
+      const b = byId(li.dataset.id);
+      if (cov && b === openBook) { openViewer(b, b.btn); b.btn.focus({ preventScroll: true }); return; }
+      if (!btn) return;
+      if (b === openBook) openViewer(b, b.btn);
+      else openById(b.id);
+    });
+    scroller.addEventListener('click', (e) => { if (e.target === scroller) closeBook(); });
+
+    row.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const vis = visible();
+      const cur = vis.findIndex((b) => b.btn === document.activeElement);
+      if (cur < 0) return;
+      let j = -1;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = Math.min(cur + 1, vis.length - 1);
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = Math.max(cur - 1, 0);
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = vis.length - 1;
+      else if (e.key === 'Escape') { if (openBook) { e.preventDefault(); closeBook(); } return; }
+      if (j < 0) return;
+      e.preventDefault();
+      if (j === cur) return;
+      const wasOpen = !!openBook;
+      focusBook(vis[j]);
+      if (wasOpen) openById(vis[j].id);
+    });
+
+    viewBtn.addEventListener('click', () => { if (openBook) openViewer(openBook, viewBtn); });
+    putBtn.addEventListener('click', () => { const b = openBook; closeBook(); if (b) focusBook(b); });
+
+    // Tap sound as the mouse runs over spines, at most one every 45ms
+    let lastTap = 0;
+    row.addEventListener('pointerover', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const li = e.target.closest('.eg-book');
+      if (!li || li === (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.eg-book'))) return;
+      if (openBook && li.dataset.id === openBook.id) return;
+      const now = performance.now();
+      if (now - lastTap < 45) return;
+      lastTap = now;
+      sounds.play('tap');
+    });
+
+    // Cursor tilt on the open cover: up to 6 degrees toward the pointer, mouse only
+    row.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || reduceMotion.matches || !openBook) return;
+      const r = openBook.cover.getBoundingClientRect();
+      if (!r.width) return;
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      if (Math.abs(px) > 0.5 || Math.abs(py) > 0.5) return;
+      openBook.li.style.setProperty('--ry', (px * 12).toFixed(2) + 'deg');
+      openBook.li.style.setProperty('--rx', (-py * 12).toFixed(2) + 'deg');
+    });
+    row.addEventListener('pointerout', (e) => {
+      if (!openBook || !e.target.closest('.eg-book__cover')) return;
+      if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.eg-book__cover')) return;
+      openBook.li.style.removeProperty('--rx');
+      openBook.li.style.removeProperty('--ry');
+    });
+
+    // ---------- Sound (opt-in, off by default; the AudioContext is made on the first sound after the switch is on) ----------
+    const sounds = (function () {
+      let on = false;
+      let ctx = null;
+      let master = null;
+      let white = null;
+      let friction = null;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      function init() {
+        ctx = new Ctx();
+        master = ctx.createGain();
+        master.gain.value = 0.2;
+        master.connect(ctx.destination);
+        const sr = ctx.sampleRate;
+        white = ctx.createBuffer(1, Math.floor(sr * 0.5), sr);
+        const w = white.getChannelData(0);
+        for (let i = 0; i < w.length; i++) w[i] = Math.random() * 2 - 1;
+        friction = ctx.createBuffer(1, Math.floor(sr * 0.6), sr);
+        const f = friction.getChannelData(0);
+        const grain = Math.max(1, Math.floor(sr * 0.003));
+        let amp = 0;
+        let target = 0;
+        for (let i = 0; i < f.length; i++) {
+          if (i % grain === 0) target = Math.random() < 0.06 ? 1.5 : 0.3 + Math.random() * 0.7;
+          amp += (target - amp) * 0.02;
+          f[i] = (Math.random() * 2 - 1) * amp;
+        }
+      }
+      function burst(buffer, at, o) {
+        const q = o.q === undefined ? 0.8 : o.q;
+        const src = ctx.createBufferSource();
+        src.buffer = buffer;
+        const filt = ctx.createBiquadFilter();
+        filt.type = o.type;
+        filt.Q.value = q;
+        filt.frequency.setValueAtTime(o.frequency, at);
+        if (o.to) filt.frequency.exponentialRampToValueAtTime(o.to, at + o.attack + o.decay);
+        const g = ctx.createGain();
+        const peak = at + o.attack;
+        g.gain.setValueAtTime(0, at);
+        g.gain.linearRampToValueAtTime(o.gain, peak);
+        g.gain.setTargetAtTime(0, peak, o.decay / 3);
+        src.connect(filt);
+        filt.connect(g);
+        g.connect(master);
+        const len = o.attack + o.decay * 1.6 + 0.02;
+        src.start(at, Math.random() * Math.max(0, buffer.duration - len));
+        src.stop(peak + o.decay * 1.6 + 0.02);
+      }
+      function body(at, o) {
+        const osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(o.frequency, at);
+        osc.frequency.exponentialRampToValueAtTime(o.frequency * 0.88, at + o.decay);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, at);
+        g.gain.exponentialRampToValueAtTime(o.gain, at + 0.003);
+        g.gain.exponentialRampToValueAtTime(0.0001, at + o.decay);
+        osc.connect(g);
+        g.connect(master);
+        osc.start(at);
+        osc.stop(at + o.decay + 0.02);
+      }
+      const recipes = {
+        pull(now) {
+          burst(white, now, { type: 'highpass', frequency: 3200, attack: 0.001, decay: 0.012, gain: 0.3 });
+          burst(friction, now + 0.008, { type: 'bandpass', frequency: 850, to: 2000, q: 0.7, attack: 0.05, decay: 0.17, gain: 0.75 });
+          burst(white, now + 0.2, { type: 'lowpass', frequency: 1100, q: 0.5, attack: 0.002, decay: 0.06, gain: 0.45 });
+          body(now + 0.2, { frequency: 190, decay: 0.07, gain: 0.22 });
+        },
+        push(now) {
+          burst(friction, now, { type: 'bandpass', frequency: 1800, to: 750, q: 0.7, attack: 0.04, decay: 0.17, gain: 0.65 });
+          burst(white, now + 0.22, { type: 'highpass', frequency: 2200, attack: 0.001, decay: 0.01, gain: 0.35 });
+          burst(white, now + 0.22, { type: 'lowpass', frequency: 600, q: 0.6, attack: 0.002, decay: 0.08, gain: 0.75 });
+          body(now + 0.22, { frequency: 115, decay: 0.09, gain: 0.4 });
+        },
+        tap(now) {
+          burst(friction, now, { type: 'bandpass', frequency: 2600 + Math.random() * 900, to: 1800, attack: 0.004, decay: 0.04, gain: 0.3 });
+        },
+      };
+      return {
+        supported: !!Ctx,
+        set(v) { on = v; },
+        play(name) {
+          if (!on || !Ctx) return;
+          try {
+            if (!ctx) init();
+            if (ctx.state === 'suspended') ctx.resume();
+            recipes[name](ctx.currentTime);
+          } catch (err) { /* audio is optional */ }
+        },
+      };
+    })();
+    if (!sounds.supported) { soundBtn.disabled = true; soundBtn.title = 'Sound is not available in this browser'; }
+    soundBtn.addEventListener('click', () => {
+      const v = soundBtn.getAttribute('aria-checked') !== 'true';
+      soundBtn.setAttribute('aria-checked', String(v));
+      sounds.set(v);
+    });
+
+    // Month change: show that month's books, put the open one back
+    function sync() {
+      const m = selectedMonth();
+      let any = false;
+      books.forEach((b) => { b.li.hidden = b.month !== m; if (!b.li.hidden) any = true; });
+      if (openBook && openBook.month !== m) {
+        const b = openBook;
+        openBook = null;
+        b.li.classList.remove('is-open', 'is-closing');
+        b.btn.setAttribute('aria-pressed', 'false');
+      }
+      root.hidden = !any;
+      foot.hidden = !any;
+      const vis = visible();
+      setRoving(openBook || vis[0] || null);
+      layout();
+      setCaption();
+      scroller.scrollLeft = 0;
+    }
+    window.matchMedia('(max-width: 60rem)').addEventListener('change', () => layout());
+    window.addEventListener('resize', () => { if (openBook) reveal(openBook); });
+    sync();
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-ready')));
+
+    return { sync, openById, buttonOf: (id) => (byId(id) || {}).btn };
+  }
+
   // ---------- A hash that names an album opens it ----------
   let noteTimer;
   function say(text) {
@@ -212,12 +586,14 @@
     if (card && card.classList.contains('eg-card')) {
       const tab = tabs.find((t) => Number(t.dataset.month) === monthOf(card));
       if (tab && tab.getAttribute('aria-selected') !== 'true') showMonth(tab, false);
-      if (scroll) card.scrollIntoView({ block: 'center', behavior: 'auto' });
-      if (!dlg.open) open(card, card.querySelector('.eg-card__link'), 0);
+      if (shelf) shelf.openById(card.id, true);
+      else if (scroll) card.scrollIntoView({ block: 'center', behavior: 'auto' });
+      if (!dlg.open) open(card, shelf ? shelf.buttonOf(card.id) : card.querySelector('.eg-card__link'), 0);
     } else if (!document.getElementById(id)) {
       say('That album could not be found.');
     }
   }
+  shelf = buildShelf();
   window.addEventListener('hashchange', () => fromHash(true));
   fromHash(true);
 

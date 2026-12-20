@@ -339,7 +339,7 @@
       books.forEach((x) => { x.btn.tabIndex = x === b ? 0 : -1; });
     }
 
-    function openById(id, instant) {
+    function openById(id, instant, quiet) {
       const b = byId(id);
       if (!b || b.li.hidden || b === openBook) return;
       if (openBook) closeBook(true);
@@ -351,7 +351,7 @@
       setRoving(b);
       layout();
       setCaption();
-      sounds.play('pull');
+      if (!quiet) sounds.play('pull');
       reveal(b);
     }
 
@@ -561,6 +561,8 @@
       layout();
       setCaption();
       scroller.scrollLeft = 0;
+      // One book stands open by default, so the shelf shows what it does
+      if (!openBook && vis[0]) openById(vis[0].id, true, true);
     }
     window.matchMedia('(max-width: 60rem)').addEventListener('change', () => layout());
     window.addEventListener('resize', () => { if (openBook) reveal(openBook); });

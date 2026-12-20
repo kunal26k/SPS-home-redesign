@@ -191,6 +191,9 @@ html:has(.eg-viewer[open]) { overflow: hidden; }
 .eg-book.is-open { z-index: 3; }
 .eg-shelf.is-ready .eg-book { transition: transform 0.5s var(--ease-out); }
 .eg-book__lift, .eg-book__tilt, .eg-book__turn { position: absolute; inset: 0; transform-style: preserve-3d; }
+/* The 3D wrappers never take the pointer: a lifted, tipped book would otherwise hide most of its own button behind them */
+.eg-book, .eg-book__lift, .eg-book__tilt, .eg-book__turn { pointer-events: none; }
+.eg-book__btn { pointer-events: auto; }
 .eg-book__lift { transform-origin: 50% 100% 0; transition: transform 0.3s var(--ease-out); }
 .eg-book__tilt { transform-origin: calc(var(--cover) / 2) 50% 0; transition: transform 0.4s var(--ease-out); }
 .eg-book__turn { transform-origin: calc(var(--t) / 2) 50% calc(var(--cover) / -2); transition: transform 0.5s var(--ease-out); }

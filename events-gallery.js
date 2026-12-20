@@ -271,9 +271,6 @@
     const actions = mk('div', 'eg-shelf__actions', foot);
     const viewBtn = mk('button', 'btn', actions);
     viewBtn.type = 'button';
-    const putBtn = mk('button', 'btn btn--outline', actions);
-    putBtn.type = 'button';
-    putBtn.textContent = 'Put back';
     const soundBtn = mk('button', 'eg-sound', foot);
     soundBtn.type = 'button';
     soundBtn.setAttribute('role', 'switch');
@@ -393,18 +390,21 @@
 
     function openViewer(b, trigger) { open(b.card, trigger || b.btn, 0); }
 
-    row.addEventListener('click', (e) => {
-      const btn = e.target.closest('.eg-book__btn');
-      const cov = e.target.closest('.eg-book__cover');
+    // One book always stands open. A click anywhere on the open book opens its photos;
+    // a click on another book swaps them. Nothing else puts a book back.
+    const onOpenBook = (e) => {
+      if (!openBook) return false;
+      const r = openBook.cover.getBoundingClientRect();
+      return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    };
+    scroller.addEventListener('click', (e) => {
+      if (onOpenBook(e)) { openViewer(openBook, openBook.btn); openBook.btn.focus({ preventScroll: true }); return; }
       const li = e.target.closest('.eg-book');
-      if (!li) { if (e.target === row || e.target === scroller) closeBook(); return; }
+      if (!li || !e.target.closest('.eg-book__btn')) return;
       const b = byId(li.dataset.id);
-      if (cov && b === openBook) { openViewer(b, b.btn); b.btn.focus({ preventScroll: true }); return; }
-      if (!btn) return;
       if (b === openBook) openViewer(b, b.btn);
       else openById(b.id);
     });
-    scroller.addEventListener('click', (e) => { if (e.target === scroller) closeBook(); });
 
     row.addEventListener('keydown', (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -416,7 +416,6 @@
       else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = Math.max(cur - 1, 0);
       else if (e.key === 'Home') j = 0;
       else if (e.key === 'End') j = vis.length - 1;
-      else if (e.key === 'Escape') { if (openBook) { e.preventDefault(); closeBook(); } return; }
       if (j < 0) return;
       e.preventDefault();
       if (j === cur) return;
@@ -426,7 +425,6 @@
     });
 
     viewBtn.addEventListener('click', () => { if (openBook) openViewer(openBook, viewBtn); });
-    putBtn.addEventListener('click', () => { const b = openBook; closeBook(); if (b) focusBook(b); });
 
     // Tap sound as the mouse runs over spines, at most one every 45ms
     let lastTap = 0;

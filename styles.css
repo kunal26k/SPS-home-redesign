@@ -79,7 +79,12 @@ strong { font-weight: 600; }
 /* ---------- Hero: Poster ---------- */
 .hero { position: relative; display: flex; align-items: flex-end; min-height: 100dvh; padding-block: var(--space-3xl) var(--space-xl); isolation: isolate; overflow: clip; background: var(--color-paper-3); }
 .hero__img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 100% 62%; }
-.hero__inner { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: flex-end; }
+.hero__inner { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: flex-start; }
+.hero__video { object-position: 50% 50%; background: var(--color-paper-3); }
+.hero__pause { position: absolute; z-index: 3; right: var(--space-lg); bottom: var(--space-lg); min-height: 2.75rem; padding: var(--space-2xs) var(--space-md); border: 1px solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); font: inherit; font-size: var(--text-sm); cursor: pointer; transition: transform 0.2s var(--ease-out), opacity 0.2s var(--ease-out); }
+.hero__pause:hover { transform: translateY(-1px); }
+.hero__pause:active { transform: translateY(0); opacity: 0.85; }
+.hero__pause:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; transition: none; }
 .plate { max-width: 38rem; padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-paper); box-shadow: var(--shadow-card); }
 .plate h1 { max-width: 20ch; font-size: var(--text-display-s); line-height: 1.04; }
 .plate .lead { margin-top: var(--space-md); font-size: var(--text-md); line-height: 1.55; max-width: 52ch; color: var(--color-ink-2); }
@@ -88,6 +93,8 @@ strong { font-weight: 600; }
 @media (max-width: 60rem) {
   .hero { display: block; min-height: 0; padding: 0 0 var(--space-lg); background: var(--color-paper); }
   .hero__img { position: relative; inset: auto; height: 52dvh; min-height: 18rem; object-position: 45% 62%; }
+  .hero__video { display: block; object-position: 68% 40%; }
+  .hero__pause { top: calc(max(52dvh, 18rem) - var(--space-xl) - 2.75rem - var(--space-sm)); bottom: auto; right: var(--space-md); }
   .hero__inner { display: block; margin-top: calc(-1 * var(--space-xl)); }
   .plate { max-width: none; padding: var(--space-lg); }
 }

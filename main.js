@@ -74,3 +74,22 @@
   if (reduce.matches) return;
   update();
 })();
+
+// Home banner video: plays muted on loop, never for reduced-motion visitors; a button pauses it (WCAG 2.2.2)
+(function () {
+  const v = document.querySelector('.hero__video');
+  const btn = document.querySelector('.hero__pause');
+  if (!v || !btn) return;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const set = (playing) => {
+    btn.textContent = playing ? 'Pause video' : 'Play video';
+    btn.setAttribute('aria-pressed', playing ? 'false' : 'true');
+  };
+  const play = () => { const p = v.play(); if (p && p.catch) p.catch(() => set(false)); };
+  btn.hidden = false;
+  v.addEventListener('play', () => set(true));
+  v.addEventListener('pause', () => set(false));
+  btn.addEventListener('click', () => { if (v.paused) play(); else v.pause(); });
+  set(false);
+  if (!still.matches) play();
+})();

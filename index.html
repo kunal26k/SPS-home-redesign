@@ -40,7 +40,11 @@
 
 <!-- Hero: Poster. The campus photograph, full bleed, with the headline on a paper plate at its base. -->
 <section class="hero" id="home" aria-labelledby="hero-title">
-  <img class="hero__img" src="photos/hero-campus.jpg" width="2000" height="1125" alt="The Sharda Public School campus above the Almora valley, with students on the school ground" fetchpriority="high">
+  <video class="hero__img hero__video" muted loop playsinline preload="auto" poster="video/hero-faces-poster.jpg" width="1920" height="1080" aria-label="Sharda Public School students smiling at the camera, one after another">
+    <source src="video/hero-faces-1280.mp4" type="video/mp4" media="(max-width: 60rem)">
+    <source src="video/hero-faces-1920.mp4" type="video/mp4">
+  </video>
+  <button class="hero__pause" type="button" aria-pressed="false" hidden>Pause video</button>
   <div class="container hero__inner">
     <div class="plate">
       <h1 id="hero-title">Where the Himalayas Shape Young Minds</h1>

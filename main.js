@@ -85,11 +85,22 @@
     btn.textContent = playing ? 'Pause video' : 'Play video';
     btn.setAttribute('aria-pressed', playing ? 'false' : 'true');
   };
+  let userPaused = false;
+  v.muted = true; // the property, not only the attribute: Safari checks it before allowing autoplay
   const play = () => { const p = v.play(); if (p && p.catch) p.catch(() => set(false)); };
   btn.hidden = false;
   v.addEventListener('play', () => set(true));
   v.addEventListener('pause', () => set(false));
-  btn.addEventListener('click', () => { if (v.paused) play(); else v.pause(); });
+  btn.addEventListener('click', () => { if (v.paused) { userPaused = false; play(); } else { userPaused = true; v.pause(); } });
   set(false);
-  if (!still.matches) play();
+  if (still.matches) return;
+  play();
+  // Low Power Mode and some Safari settings refuse autoplay; the first touch, click, key or scroll counts as permission
+  const nudge = () => {
+    if (v.paused && !userPaused) play();
+    ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach((t) => window.removeEventListener(t, nudge));
+  };
+  ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach((t) => window.addEventListener(t, nudge, { passive: true }));
+  // Start again when the tab comes back, unless the visitor paused it
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && v.paused && !userPaused) play(); });
 })();

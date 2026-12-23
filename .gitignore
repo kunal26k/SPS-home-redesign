@@ -1,7 +1,0 @@
-node_modules/
-.DS_Store
-.hallmark/before/
-.hallmark/after/
-.hallmark/*.json
-!.hallmark/log.json
-before/

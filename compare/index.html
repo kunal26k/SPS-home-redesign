@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="sps-build" content="adb675b013376979205355c265186b015459013c">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Compare preview with live: new website (SPS-home-redesign)</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #0a0a0a; --muted: #737373; --line: #e5e5e5; --soft: #fafafa;
+    --hl: #fde68a; --del: #b91c1c; --radius: 6px;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--fg); font: 14px/1.45 var(--font); }
+  h1 { font-size: 15px; font-weight: 600; margin: 0; }
+  h2 { font-size: 13px; font-weight: 600; margin: 0; }
+  button { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
+           padding: 5px 10px; cursor: pointer; line-height: 1.3; }
+  button:hover:not(:disabled) { background: var(--soft); border-color: #d4d4d4; }
+  button:disabled { color: #a3a3a3; cursor: not-allowed; }
+  button[aria-pressed="true"] { background: var(--fg); color: #fff; border-color: var(--fg); }
+  button.primary { background: var(--fg); color: #fff; border-color: var(--fg); }
+  button.primary:hover:not(:disabled) { background: #262626; }
+  button.primary:disabled { background: #d4d4d4; border-color: #d4d4d4; color: #fff; }
+  :focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+  .muted { color: var(--muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .bar { border-bottom: 1px solid var(--line); padding: 10px 16px; display: grid; gap: 8px; }
+  .bar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .grow { flex: 1; }
+  .group { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+  .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #eab308; margin-left: 6px; vertical-align: middle; }
+  button[aria-pressed="true"] .dot { background: var(--hl); }
+
+  .wrap { padding: 12px 16px 0; display: grid; gap: 10px; }
+  .card { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; }
+  .card summary { cursor: pointer; font-weight: 600; }
+  .card ul, .card ol { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .commit { border-top: 1px solid var(--line); padding-top: 6px; }
+  .commit:first-child { border-top: 0; padding-top: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; font-size: 12px; background: var(--soft); }
+  .chip.hl { background: var(--hl); border-color: #eab308; }
+  .banner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; border: 1px solid #eab308; background: #fefce8;
+            border-radius: var(--radius); padding: 8px 12px; }
+  .banner[hidden], .card[hidden] { display: none; }
+  .change { width: 100%; text-align: left; display: grid; grid-template-columns: 70px 1fr; gap: 8px; align-items: start; }
+  .badge { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); padding-top: 1px; }
+  .badge.new, .badge.changed { color: #854d0e; }
+  .badge.removed { color: var(--del); }
+  .before { color: var(--del); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .arrow { color: var(--muted); padding: 0 4px; }
+
+  .panes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 16px 16px; }
+  .pane { min-width: 0; }
+  .pane-head { display: flex; align-items: baseline; gap: 10px; padding: 0 2px 6px; }
+  .stage { height: clamp(480px, 80vh, 1100px); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--soft); position: relative; }
+  .stage iframe { border: 0; background: #fff; display: block; position: absolute; top: 0; left: 0; }
+  @media (max-width: 899px) { .panes { grid-template-columns: 1fr; } .stage { height: 70vh; } }
+
+  dialog { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; max-width: 460px; color: var(--fg); }
+  dialog::backdrop { background: rgba(0, 0, 0, .35); }
+  dialog p { margin: 0 0 14px; }
+  dialog .actions { display: flex; justify-content: flex-end; gap: 8px; }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-row">
+    <h1>Before / after</h1>
+    <span class="muted">What changes when you apply the preview</span>
+    <span class="grow"></span>
+    <div class="group" role="group" aria-label="Device">
+      <button type="button" data-device="desktop" aria-pressed="true">Desktop</button>
+      <button type="button" data-device="mobile" aria-pressed="false">Mobile</button>
+    </div>
+    <button type="button" id="highlightBtn" aria-pressed="true">Highlight changes</button>
+    <button type="button" id="reloadBtn">Reload</button>
+    <button type="button" id="applyBtn" class="primary">Apply to live…</button>
+  </div>
+  <div class="bar-row">
+    <div class="group" role="group" aria-label="Page" id="pageGroup"></div>
+    <span class="grow"></span>
+    <span id="applyRun" class="muted" hidden></span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="banners" role="status" aria-live="polite" style="display:grid;gap:8px"></div>
+
+  <section class="card" id="pendingCard" aria-live="polite">
+    <div id="pendingHead" class="muted">Checking GitHub for saves waiting to go live…</div>
+    <div class="chips" id="pendingChips" hidden></div>
+    <details id="pendingDetails" hidden>
+      <summary class="muted" style="font-weight:400;margin-top:8px">Show the saves</summary>
+      <ul id="commitList"></ul>
+    </details>
+  </section>
+
+  <section class="card">
+    <details id="changesDetails" open>
+      <summary id="changesSummary" aria-live="polite">Comparing this page…</summary>
+      <ol id="changeList"></ol>
+    </details>
+  </section>
+</div>
+
+<main class="panes">
+  <section class="pane" aria-labelledby="liveTitle">
+    <div class="pane-head"><h2 id="liveTitle">Live now</h2><span class="muted" id="liveBuild"></span></div>
+    <div class="stage" id="liveStage"><iframe id="liveFrame" title="Live site, before"></iframe></div>
+  </section>
+  <section class="pane" aria-labelledby="previewTitle">
+    <div class="pane-head"><h2 id="previewTitle">Preview</h2><span class="muted" id="previewBuild"></span></div>
+    <div class="stage" id="previewStage"><iframe id="previewFrame" title="Preview, after"></iframe></div>
+  </section>
+</main>
+
+<dialog id="applyDialog" aria-labelledby="applyDialogTitle">
+  <h2 id="applyDialogTitle" style="font-size:15px;margin-bottom:8px">Apply preview to live</h2>
+  <p>Applying publishes everything in Preview to the live site. On the GitHub page, click 'Run workflow', then the green 'Run workflow' button. Only people with write access to the repository can do this. The live site updates about 3 minutes later.</p>
+  <div class="actions">
+    <button type="button" id="applyCancel">Cancel</button>
+    <button type="button" id="applyGo" class="primary">Open GitHub</button>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  'use strict';
+
+  // ---- Configuration -------------------------------------------------------------------------
+  // Page ids match the content file names. "file" is the published html file at the site root.
+  const PAGES = [
+    { id: 'home',           label: 'Home',             file: 'index.html' },
+    { id: 'about',          label: 'About',            file: 'about.html' },
+    { id: 'academics',      label: 'Academics',        file: 'academics.html' },
+    { id: 'admissions',     label: 'Admissions',       file: 'admissions.html' },
+    { id: 'events-gallery', label: 'Events & Gallery', file: 'events-gallery.html' },
+  ];
+  const DESKTOP_WIDTH = 1280, MOBILE_WIDTH = 390;
+  const MAX_LCS_CELLS = 25e6;           // above this the diff falls back to the structural compare
+  const HYDRATION_WAIT_MS = 500;        // let the site's scripts settle before reading its DOM
+
+  // The compare page lives at <site>/compare/, so the live site is "../" and the preview "../preview/".
+  const BASE = { live: new URL('../', location.href), preview: new URL('../preview/', location.href) };
+
+  // owner/name of the repository: from <owner>.github.io/<repo>/..., else the default.
+  const REPO = (() => {
+    const m = location.hostname.match(/^([^.]+)\.github\.io$/i);
+    const first = location.pathname.split('/').filter(Boolean)[0];
+    return m && first && first !== 'compare' ? `${m[1]}/${first}` : 'kunal26k/SPS-home-redesign';
+  })();
+
+  // ---- State and elements -----------------------------------------------------------------------
+  const $ = (id) => document.getElementById(id);
+  const sides = ['live', 'preview'];
+  const els = {
+    live:    { frame: $('liveFrame'),    stage: $('liveStage'),    build: $('liveBuild') },
+    preview: { frame: $('previewFrame'), stage: $('previewStage'), build: $('previewBuild') },
+  };
+  const state = {
+    page: PAGES[0].id,
+    device: 'desktop',
+    highlight: true,
+    stamp: Date.now(),                  // cache-busting value, renewed on every reload
+    loaded: { live: false, preview: false },
+    compareToken: 0,                    // cancels stale comparisons
+    changes: [],
+    heads: { main: null, preview: null },
+    pending: null,                      // { count, affected:Set<pageId>, label } once GitHub answered
+  };
+  const pageById = (id) => PAGES.find((p) => p.id === id);
+
+  const istFormat = new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true,
+  });
+  const istTime = (iso) => `${istFormat.format(new Date(iso))} IST`;
+  const truncate = (s, n = 90) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
+
+  // Small DOM helper: el('div', {class:'x'}, 'text', childNode)
+  function el(tag, attrs, ...kids) {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, v);
+    for (const kid of kids) node.append(kid);
+    return node;
+  }
+
+  // ---- Page picker, toggles -----------------------------------------------------------------------
+  function renderPicker() {
+    const group = $('pageGroup');
+    group.textContent = '';
+    for (const p of PAGES) {
+      const marked = state.pending && state.pending.affected.has(p.id);
+      const btn = el('button', { type: 'button', 'aria-pressed': String(p.id === state.page), 'data-page': p.id }, p.label);
+      if (marked) {
+        btn.append(el('span', { class: 'dot', 'aria-hidden': 'true' }), el('span', { class: 'sr-only' }, ' (has waiting changes)'));
+      }
+      btn.addEventListener('click', () => selectPage(p.id));
+      group.append(btn);
+    }
+  }
+
+  function selectPage(id) {
+    if (!pageById(id)) return;
+    state.page = id;
+    history.replaceState(null, '', `#${id}`);
+    renderPicker();
+    loadFrames();
+  }
+
+  document.querySelectorAll('[data-device]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.device = btn.dataset.device;
+      document.querySelectorAll('[data-device]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      layoutAll();
+    });
+  });
+
+  $('highlightBtn').addEventListener('click', (e) => {
+    state.highlight = !state.highlight;
+    e.currentTarget.setAttribute('aria-pressed', String(state.highlight));
+    applyHighlightFlag();
+  });
+
+  $('reloadBtn').addEventListener('click', reloadAll);
+
+  // ---- Iframe layout -----------------------------------------------------------------------------
+  // Desktop: render at 1280px and scale down to the pane so the desktop layout shows.
+  // Mobile: 390px wide, unscaled (only shrunk if the pane is narrower than that).
+  function layoutFrame(side) {
+    const { stage, frame } = els[side];
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    const base = state.device === 'desktop' ? DESKTOP_WIDTH : MOBILE_WIDTH;
+    const scale = Math.min(1, w / base);
+    frame.style.width = `${base}px`;
+    frame.style.height = `${h / scale}px`;
+    frame.style.transformOrigin = '0 0';
+    frame.style.transform = scale < 1 ? `scale(${scale})` : 'none';
+    frame.style.left = scale === 1 ? `${Math.max(0, (w - base) / 2)}px` : '0px';
+  }
+  function layoutAll() { sides.forEach(layoutFrame); }
+  const resizeObserver = new ResizeObserver(layoutAll);
+  sides.forEach((s) => resizeObserver.observe(els[s].stage));
+
+  // ---- Loading the two pages ------------------------------------------------------------------------
+  function pageUrl(side) {
+    const url = new URL(pageById(state.page).file, BASE[side]);
+    url.searchParams.set('v', String(state.stamp));
+    return url.href;
+  }
+
+  function loadFrames() {
+    state.loaded = { live: false, preview: false };
+    state.compareToken++;
+    setChangesSummary('Comparing this page…');
+    $('changeList').textContent = '';
+    sides.forEach((s) => { els[s].build.textContent = ''; els[s].frame.src = pageUrl(s); });
+    layoutAll();
+  }
+
+  function reloadAll() {
+    state.stamp = Date.now();
+    loadFrames();
+    loadGitHub();
+  }
+
+  sides.forEach((side) => {
+    els[side].frame.addEventListener('load', () => {
+      const doc = frameDoc(side);
+      if (!doc) { setChangesSummary('Cannot read the pages. Open this compare page from the site itself, not from a file.'); return; }
+      state.loaded[side] = true;
+      prepareFrame(side, doc);
+      showBuild(side, doc);
+      checkFreshness();
+      if (state.loaded.live && state.loaded.preview) {
+        const token = ++state.compareToken;
+        setTimeout(() => { if (token === state.compareToken) runCompare(); }, HYDRATION_WAIT_MS);
+      }
+    });
+  });
+
+  function frameDoc(side) {
+    try { return els[side].frame.contentDocument || null; } catch (e) { return null; }
+  }
+
+  // Everything a loaded page needs: highlight CSS, scroll sync, and link handling.
+  function prepareFrame(side, doc) {
+    if (!doc.getElementById('sps-cmp-style')) {
+      const style = doc.createElement('style');
+      style.id = 'sps-cmp-style';
+      style.textContent = `
+        html { scroll-behavior: auto !important; }
+        html[data-sps-cmp-on="1"] [data-sps-cmp="new"] { outline: 2px solid #eab308 !important; outline-offset: 2px; background-color: rgba(253,230,138,.55) !important; }
+        html[data-sps-cmp-on="1"] [data-sps-cmp="old"] { outline: 2px solid #dc2626 !important; outline-offset: 2px; background-color: rgba(254,202,202,.45) !important; text-decoration: line-through !important; text-decoration-color: #dc2626 !important; }
+        html[data-sps-cmp-on="1"] [data-sps-cmp-active] { outline-width: 5px !important; }`;
+      doc.head.append(style);
+    }
+    doc.documentElement.toggleAttribute('data-sps-cmp-on', false);
+    if (state.highlight) doc.documentElement.setAttribute('data-sps-cmp-on', '1');
+
+    const win = els[side].frame.contentWindow;
+    win.addEventListener('scroll', () => onFrameScroll(side));
+
+    // Links inside a pane: known pages switch both panes together; anything else opens in a new tab.
+    doc.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.getAttribute('href').startsWith('#')) return;
+      e.preventDefault();
+      const url = new URL(a.getAttribute('href'), doc.baseURI);
+      const rel = url.origin === location.origin && url.pathname.startsWith(BASE[side].pathname)
+        ? url.pathname.slice(BASE[side].pathname.length) : null;
+      const page = rel !== null && PAGES.find((p) => p.file === (rel || 'index.html') || `${p.file.replace(/\.html$/, '')}` === rel);
+      if (page) selectPage(page.id); else window.open(url.href, '_blank', 'noopener');
+    });
+  }
+
+  function applyHighlightFlag() {
+    for (const side of sides) {
+      const doc = frameDoc(side);
+      if (!doc) continue;
+      if (state.highlight) doc.documentElement.setAttribute('data-sps-cmp-on', '1');
+      else doc.documentElement.removeAttribute('data-sps-cmp-on');
+    }
+  }
+
+  // ---- Synchronised scrolling -------------------------------------------------------------------------
+  // Proportional: same fraction of the scrollable distance in both panes. Setting a scroll position fires a
+  // scroll event on the other pane; "expected" remembers the value we set so that echo is ignored.
+  const expected = { live: null, preview: null };
+  const other = (side) => (side === 'live' ? 'preview' : 'live');
+
+  function scrollInfo(side) {
+    const doc = frameDoc(side), win = els[side].frame.contentWindow;
+    if (!doc || !win) return null;
+    const root = doc.scrollingElement || doc.documentElement;
+    return { win, max: Math.max(0, root.scrollHeight - win.innerHeight), top: win.scrollY };
+  }
+
+  function setScroll(side, top) {
+    const info = scrollInfo(side);
+    if (!info) return;
+    expected[side] = Math.round(Math.min(Math.max(0, top), info.max));
+    info.win.scrollTo(0, expected[side]);
+    setTimeout(() => { expected[side] = null; }, 1500);   // generous: browsers may delay the echo event
+  }
+
+  function onFrameScroll(side) {
+    const mine = scrollInfo(side);
+    if (!mine) return;
+    if (expected[side] !== null && Math.abs(mine.top - expected[side]) <= 2) { expected[side] = null; return; }   // our own echo
+    const theirs = scrollInfo(other(side));
+    if (!theirs) return;
+    const ratio = mine.max > 0 ? mine.top / mine.max : 0;
+    setScroll(other(side), ratio * theirs.max);
+  }
+
+  // ---- Content tokens and diff ----------------------------------------------------------------------------
+  const SKIP_TAGS = new Set(['script', 'style', 'noscript', 'template', 'svg', 'iframe', 'head']);
+
+  // Ordered list of what a visitor reads: each element's own text, and each image (path + alt).
+  function extractTokens(doc, rootPath) {
+    const tokens = [];
+    const body = doc.body;
+    if (!body) return tokens;
+    const walker = doc.createTreeWalker(body, 1 /* SHOW_ELEMENT */, {
+      acceptNode: (node) => (SKIP_TAGS.has(node.localName) ? 2 /* REJECT */ : 1 /* ACCEPT */),
+    });
+    for (let node = walker.currentNode; node; node = walker.nextNode()) {
+      if (node.localName === 'img') {
+        const path = imagePath(node, doc, rootPath);
+        const alt = (node.getAttribute('alt') || '').replace(/\s+/g, ' ').trim();
+        tokens.push({ kind: 'img', key: `i:${path}\u0000${alt}`, label: alt ? `${path} (${alt})` : path, el: node, path: domPath(node) });
+        continue;
+      }
+      let text = '';
+      for (const child of node.childNodes) if (child.nodeType === 3) text += ` ${child.nodeValue}`;
+      text = text.replace(/\s+/g, ' ').trim();
+      // Compared on own text; shown with the full text of the element (including inline children like <em>).
+      if (text) tokens.push({ kind: 'text', key: `t:${text}`, label: (node.innerText || node.textContent).replace(/\s+/g, ' ').trim(), el: node, path: domPath(node) });
+    }
+    return tokens;
+  }
+
+  // "/SPS/preview/photos/a.jpg?v=1" -> "photos/a.jpg" (the pane's own root removed, so both sides compare equal).
+  function imagePath(img, doc, rootPath) {
+    const src = img.getAttribute('src') || '';
+    if (src.startsWith('data:')) return src.slice(0, 60);
+    const url = new URL(src, doc.baseURI);
+    const path = url.pathname.startsWith(rootPath) ? url.pathname.slice(rootPath.length) : url.pathname;
+    return path.replace(/^\/+/, '');
+  }
+
+  // Structural position, e.g. "main>section:2>h1:0" (used only by the large-page fallback).
+  function domPath(node) {
+    const parts = [];
+    for (let n = node; n && n.parentElement && parts.length < 12; n = n.parentElement) {
+      parts.push(`${n.localName}:${Array.prototype.indexOf.call(n.parentElement.children, n)}`);
+    }
+    return parts.reverse().join('>');
+  }
+
+  // Returns [{type:'changed'|'added'|'removed', a, b}] where a is the live token and b the preview token.
+  function computeChanges(a, b) {
+    // Common head and tail are skipped, so the expensive part only sees what actually moved.
+    let start = 0;
+    while (start < a.length && start < b.length && a[start].key === b[start].key) start++;
+    let endA = a.length, endB = b.length;
+    while (endA > start && endB > start && a[endA - 1].key === b[endB - 1].key) { endA--; endB--; }
+    const midA = a.slice(start, endA), midB = b.slice(start, endB);
+    if (!midA.length && !midB.length) return [];
+    if (midA.length * midB.length > MAX_LCS_CELLS) return structuralChanges(midA, midB);
+
+    // Longest common subsequence on integer ids.
+    const ids = new Map();
+    const id = (t) => { if (!ids.has(t.key)) ids.set(t.key, ids.size); return ids.get(t.key); };
+    const A = midA.map(id), B = midB.map(id);
+    const n = A.length, m = B.length, w = m + 1;
+    const dp = new Uint16Array((n + 1) * w);
+    for (let i = n - 1; i >= 0; i--) {
+      for (let j = m - 1; j >= 0; j--) {
+        dp[i * w + j] = A[i] === B[j] ? dp[(i + 1) * w + j + 1] + 1 : Math.max(dp[(i + 1) * w + j], dp[i * w + j + 1]);
+      }
+    }
+    const changes = [];
+    let dels = [], inss = [];
+    const flush = () => { pairRuns(dels, inss, changes); dels = []; inss = []; };
+    let i = 0, j = 0;
+    while (i < n || j < m) {
+      if (i < n && j < m && A[i] === B[j]) { flush(); i++; j++; }
+      else if (j >= m || (i < n && dp[(i + 1) * w + j] >= dp[i * w + j + 1])) dels.push(midA[i++]);
+      else inss.push(midB[j++]);
+    }
+    flush();
+    return changes;
+  }
+
+  // A run of removed and added tokens between two equal stretches: pair same-kind ones as "changed".
+  function pairRuns(dels, inss, out) {
+    for (const kind of ['text', 'img']) {
+      const d = dels.filter((t) => t.kind === kind), s = inss.filter((t) => t.kind === kind);
+      const pairs = Math.min(d.length, s.length);
+      for (let k = 0; k < pairs; k++) out.push({ type: 'changed', a: d[k], b: s[k] });
+      for (let k = pairs; k < d.length; k++) out.push({ type: 'removed', a: d[k], b: null });
+      for (let k = pairs; k < s.length; k++) out.push({ type: 'added', a: null, b: s[k] });
+    }
+  }
+
+  // Very large pages: match identical tokens by content first, then leftovers by DOM position.
+  function structuralChanges(a, b) {
+    const pool = new Map();
+    for (const t of a) { if (!pool.has(t.key)) pool.set(t.key, []); pool.get(t.key).push(t); }
+    const leftB = [];
+    for (const t of b) {
+      const list = pool.get(t.key);
+      if (list && list.length) list.shift(); else leftB.push(t);
+    }
+    const leftA = [...pool.values()].flat();
+    const byPath = new Map(leftA.map((t) => [`${t.kind}|${t.path}`, t]));
+    const changes = [], usedA = new Set();
+    for (const t of leftB) {
+      const hit = byPath.get(`${t.kind}|${t.path}`);
+      if (hit && !usedA.has(hit)) { usedA.add(hit); changes.push({ type: 'changed', a: hit, b: t }); }
+      else changes.push({ type: 'added', a: null, b: t });
+    }
+    for (const t of leftA) if (!usedA.has(t)) changes.push({ type: 'removed', a: t, b: null });
+    return changes;
+  }
+
+  // ---- Highlighting and the list of changes -------------------------------------------------------------------------
+  function runCompare() {
+    const liveDoc = frameDoc('live'), prevDoc = frameDoc('preview');
+    if (!liveDoc || !prevDoc) return;
+    const a = extractTokens(liveDoc, BASE.live.pathname);
+    const b = extractTokens(prevDoc, BASE.preview.pathname);
+    state.changes = computeChanges(a, b);
+
+    for (const doc of [liveDoc, prevDoc]) doc.querySelectorAll('[data-sps-cmp]').forEach((n) => n.removeAttribute('data-sps-cmp'));
+    for (const c of state.changes) {
+      if (c.a) c.a.el.setAttribute('data-sps-cmp', 'old');
+      if (c.b) c.b.el.setAttribute('data-sps-cmp', 'new');
+    }
+    applyHighlightFlag();
+    renderChanges();
+  }
+
+  function setChangesSummary(text) { $('changesSummary').textContent = text; }
+
+  function renderChanges() {
+    const n = state.changes.length;
+    setChangesSummary(`${n} ${n === 1 ? 'change' : 'changes'} on this page`);
+    const list = $('changeList');
+    list.textContent = '';
+    state.changes.forEach((c) => {
+      const row = el('button', { type: 'button', class: 'change' });
+      row.append(el('span', { class: `badge ${c.type === 'added' ? 'new' : c.type}` }, c.type === 'added' ? 'New' : c.type === 'removed' ? 'Removed' : 'Changed'));
+      const text = el('span');
+      if (c.a) text.append(el('span', { class: c.b ? 'before' : '' }, truncate(c.a.label)));
+      if (c.a && c.b) text.append(el('span', { class: 'arrow', 'aria-label': 'becomes' }, '→'));
+      if (c.b) text.append(el('span', {}, truncate(c.b.label)));
+      row.append(text);
+      row.addEventListener('click', () => goToChange(c));
+      list.append(el('li', {}, row));
+    });
+  }
+
+  let activeEls = [];
+  function goToChange(c) {
+    activeEls.forEach((n) => n.removeAttribute('data-sps-cmp-active'));
+    activeEls = [];
+    for (const [side, token] of [['live', c.a], ['preview', c.b]]) {
+      if (!token) continue;
+      const rect = token.el.getBoundingClientRect();
+      const info = scrollInfo(side);
+      if (info) setScroll(side, info.top + rect.top - 120);
+      token.el.setAttribute('data-sps-cmp-active', '');
+      activeEls.push(token.el);
+    }
+    // With only one side present (added or removed) the scroll sync moves the other pane proportionally.
+    setTimeout(() => { activeEls.forEach((n) => n.removeAttribute('data-sps-cmp-active')); activeEls = []; }, 2000);
+  }
+
+  // ---- GitHub (public API, no token) ----------------------------------------------------------------------------------
+  async function gh(path) {
+    const res = await fetch(`https://api.github.com/${path}`, { headers: { Accept: 'application/vnd.github+json' } });
+    if (!res.ok) {
+      const err = new Error(`GitHub answered ${res.status}`);
+      err.status = res.status;
+      err.rateLimited = (res.status === 403 || res.status === 429) && res.headers.get('x-ratelimit-remaining') === '0';
+      throw err;
+    }
+    return res.json();
+  }
+
+  // Which pages a list of changed files touches. Returns { pages:Set, labels:[...] }.
+  function affectedBy(files) {
+    const pages = new Set(), labels = new Set();
+    for (const f of files) {
+      let m;
+      if ((m = f.match(/^content\/pages\/([^/]+)\.json$/)) && pageById(m[1])) { pages.add(m[1]); labels.add(pageById(m[1]).label); }
+      else if (f === 'content/site.json') { PAGES.forEach((p) => pages.add(p.id)); labels.add('Menu & footer (all pages)'); }
+      else if (f === 'content/albums.json' || f.startsWith('photos/events/')) {
+        // Albums feed the Events & Gallery page and the news and photo collage on the home page.
+        pages.add('events-gallery'); pages.add('home'); labels.add('Events & Gallery'); labels.add('Home');
+      } else if (f === 'content/pages/404.json') labels.add('Page not found (404)');
+      else if (f.startsWith('photos/') || f.startsWith('uploads/') || f.startsWith('assets/')) labels.add('Photos');
+      else labels.add('Site code');
+    }
+    return { pages, labels: [...labels] };
+  }
+
+  async function loadGitHub() {
+    $('pendingHead').textContent = 'Checking GitHub for saves waiting to go live…';
+    const results = await Promise.allSettled([
+      gh(`repos/${REPO}/compare/main...preview`),
+      gh(`repos/${REPO}/branches/main`),
+      gh(`repos/${REPO}/branches/preview`),
+    ]);
+    const [cmp, main, prev] = results;
+    if (main.status === 'fulfilled') state.heads.main = main.value.commit.sha;
+    if (prev.status === 'fulfilled') state.heads.preview = prev.value.commit.sha;
+    if (cmp.status === 'fulfilled') renderPending(cmp.value);
+    else renderPendingError(cmp.reason);
+    checkFreshness();
+    loadApplyRun();
+  }
+
+  function renderPendingError(err) {
+    state.pending = null;
+    $('pendingChips').hidden = true;
+    $('pendingDetails').hidden = true;
+    $('applyBtn').disabled = false;
+    $('pendingHead').textContent = err && err.rateLimited
+      ? 'GitHub is limiting requests from this network right now, so the list of waiting saves is unavailable. Try again in a few minutes. The comparison below still works.'
+      : 'Could not read the list of waiting saves from GitHub. The comparison below still works.';
+    renderPicker();
+  }
+
+  function renderPending(data) {
+    // The automatic "sync preview with main" merge commits are bookkeeping, not editor saves.
+    const isSync = (c) => /^chore: sync preview with main/.test(c.commit.message);
+    const commits = (data.commits || []).filter((c) => !isSync(c));
+    const files = (data.files || []).map((f) => f.filename);
+    const same = data.ahead_by === 0 || (data.files && files.length === 0) || commits.length === 0;
+
+    const chips = $('pendingChips'), details = $('pendingDetails'), list = $('commitList');
+    list.textContent = '';
+    chips.textContent = '';
+
+    if (same) {
+      state.pending = { count: 0, affected: new Set() };
+      $('pendingHead').textContent = 'Live and preview are the same. Nothing to apply.';
+      chips.hidden = true;
+      details.hidden = true;
+      $('applyBtn').disabled = true;
+      renderPicker();
+      return;
+    }
+
+    const { pages, labels } = affectedBy(files);
+    state.pending = { count: commits.length, affected: pages };
+    $('pendingHead').textContent = `${commits.length} ${commits.length === 1 ? 'save' : 'saves'} waiting to go live`;
+    if (data.behind_by > 0) $('pendingHead').textContent += ` (live is also ${data.behind_by} ahead of preview; preview is being synced)`;
+    $('applyBtn').disabled = false;
+
+    chips.hidden = labels.length === 0;
+    if (labels.length) chips.append(el('span', { class: 'muted' }, 'Affects:'));
+    labels.forEach((l) => chips.append(el('span', { class: 'chip hl' }, l)));
+
+    commits.slice().reverse().forEach((c) => {
+      const first = c.commit.message.split('\n')[0];
+      list.append(el('li', { class: 'commit' },
+        el('div', {}, first),
+        el('div', { class: 'muted' }, `${c.commit.author.name} · ${istTime(c.commit.author.date)}`)));
+    });
+    details.hidden = false;
+    renderPicker();
+  }
+
+  // ---- Freshness: is the deployed site the latest commit? ------------------------------------------------------------------
+  function buildOf(side) {
+    const doc = frameDoc(side);
+    const meta = doc && doc.querySelector('meta[name="sps-build"]');
+    return meta ? meta.getAttribute('content') : null;
+  }
+
+  function showBuild(side, doc) {
+    const sha = buildOf(side);
+    els[side].build.textContent = sha ? `built from ${sha.slice(0, 7)}` : '';
+  }
+
+  function checkFreshness() {
+    const box = $('banners');
+    box.textContent = '';
+    const checks = [
+      { side: 'preview', head: state.heads.preview, text: 'The preview is still rebuilding after the latest save (usually 2–4 minutes). Reload in a moment.' },
+      { side: 'live', head: state.heads.main, text: 'The live site is still rebuilding after the latest change (usually 2–4 minutes). Reload in a moment.' },
+    ];
+    for (const c of checks) {
+      const built = state.loaded[c.side] ? buildOf(c.side) : null;
+      if (built && c.head && built !== c.head) {
+        const reload = el('button', { type: 'button' }, 'Reload');
+        reload.addEventListener('click', reloadAll);
+        box.append(el('div', { class: 'banner' }, el('span', {}, c.text), reload));
+      }
+    }
+  }
+
+  // ---- Apply -----------------------------------------------------------------------------------------------------------------
+  const applyUrl = () => `https://github.com/${REPO}/actions/workflows/apply.yml`;
+  const dialog = $('applyDialog');
+  // Inside the admin portal (embedded as its Before / after view) the portal's own Publish page
+  // applies directly, so send the click there instead of to GitHub.
+  const portal = (() => { try { return window.top !== window && /\/admin\//.test(window.top.location.pathname) ? window.top : null; } catch (e) { return null; } })();
+  if (portal) $('applyBtn').textContent = 'Go to Publish…';
+  $('applyBtn').addEventListener('click', () => { if (portal) portal.location.hash = '#/publish'; else dialog.showModal(); });
+  $('applyCancel').addEventListener('click', () => dialog.close());
+  $('applyGo').addEventListener('click', () => { window.open(applyUrl(), '_blank', 'noopener'); dialog.close(); });
+
+  let runTimer = null;
+  async function loadApplyRun() {
+    const box = $('applyRun');
+    clearTimeout(runTimer);
+    try {
+      const data = await gh(`repos/${REPO}/actions/workflows/apply.yml/runs?per_page=1`);
+      const run = data.workflow_runs && data.workflow_runs[0];
+      if (!run) { box.hidden = true; return; }
+      let status = 'Queued';
+      if (run.status === 'in_progress') status = 'In progress';
+      else if (run.status === 'completed') status = run.conclusion === 'success' ? 'Succeeded' : run.conclusion === 'cancelled' ? 'Cancelled' : 'Failed';
+      box.textContent = '';
+      box.append(`Last apply: ${status}, ${istTime(run.created_at)} · `, el('a', { href: run.html_url, target: '_blank', rel: 'noopener' }, 'view'));
+      box.hidden = false;
+      // While a run is going, look again every minute (the unauthenticated API allows 60 calls an hour).
+      if (run.status !== 'completed') runTimer = setTimeout(loadApplyRun, 60000);
+    } catch (e) {
+      box.hidden = true;     // workflow not on GitHub yet, or the API is unavailable: show nothing
+    }
+  }
+
+  // ---- Start ---------------------------------------------------------------------------------------------------------------------------
+  const fromHash = location.hash.slice(1);
+  if (pageById(fromHash)) state.page = fromHash;
+  renderPicker();
+  loadFrames();
+  loadGitHub();
+})();
+</script>
+</body>
+</html>

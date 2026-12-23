@@ -8,8 +8,8 @@
 /* Hallmark · dismissed 42 · a statement footer, one closing sentence set large with the owner's three existing link groups beneath it, not the default four link columns with a social row */
 /* Hallmark · answered scroll motion · the academic stages are stacking cards (sticky, scale only, transform-only, reduced-motion off) at the owner's request, ported from the 21st.dev Stacking Cards component to plain CSS and JS */
 /* Hallmark · answered spacing · vertical spacing tightened about 15% across the site at the owner's request to cut scrolling; type and photo sizes unchanged */
-@import url("./tokens.css");
-@import url("./base.css");
+@import url("./tokens.css?v=20261223");
+@import url("./base.css?v=20261223");
 
 /* ---------- Page ---------- */
 body { font-feature-settings: "kern", "liga"; }

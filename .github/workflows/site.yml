@@ -1,0 +1,68 @@
+# Builds and publishes the site on every push to main (live) or preview (staging).
+#
+#   main    -> https://kunal26k.github.io/SPS-home-redesign/            (root of the gh-pages branch)
+#   preview -> https://kunal26k.github.io/SPS-home-redesign/preview/    (gh-pages/preview/)
+#
+# Steps: prepare content (photos + restore empty CMS fields), build, deploy (main also re-syncs and redeploys preview). Admins edit on `preview` in the content portal (/admin/); applying
+# their changes is merging preview into main.
+#
+# The build needs Node 20 only; there is nothing to install for the site itself.
+name: site
+
+on:
+  push:
+    branches: [main, preview]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: ${{ github.ref_name }}
+    steps:
+      - name: Only main and preview can be deployed
+        run: |
+          case "$BRANCH" in main | preview) ;; *) echo "::error::Run this workflow on main or preview, not '$BRANCH'"; exit 1 ;; esac
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # sharp lives outside the repo so package.json and package-lock.json stay untouched.
+      - name: Install sharp for photo processing
+        run: |
+          npm install --prefix "$RUNNER_TEMP/sharp" sharp@0.35.5
+          echo "SHARP_DIR=$RUNNER_TEMP/sharp" >> "$GITHUB_ENV"
+
+      # Processes uploaded photos, restores keys Pages CMS deleted (it drops empty strings on save),
+      # commits and pushes any change to this branch, then checks the CMS config is up to date.
+      - name: Prepare content
+        run: scripts/prepare-content.sh "$BRANCH"
+
+      # Builds, stamps with the commit sha, and publishes (main -> live + compare page, preview -> /preview/).
+      - name: Build and deploy
+        run: scripts/build-and-deploy.sh "$BRANCH"
+
+      # Pushes made with GITHUB_TOKEN do not start other workflow runs, so this job syncs preview AND
+      # rebuilds it itself. Only after a successful main deploy.
+      - name: Sync preview with main
+        id: sync
+        if: env.BRANCH == 'main'
+        run: scripts/sync-preview.sh "$(git rev-parse HEAD)"
+
+      - name: Rebuild preview
+        if: env.BRANCH == 'main' && steps.sync.outputs.changed == 'true'
+        run: |
+          scripts/prepare-content.sh preview
+          scripts/build-and-deploy.sh preview

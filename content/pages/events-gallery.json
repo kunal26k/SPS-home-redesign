@@ -1,0 +1,39 @@
+{
+  "seo": {
+    "title": "Events & Gallery: Sharda Public School",
+    "description": "Sharda Public School, Almora, a school of excellence in the Deodar forests of Uttarakhand."
+  },
+  "schoolYear": {
+    "year": ""
+  },
+  "header": {
+    "title": "A year of moments at SPS",
+    "intro": "Assemblies, matches, lab sessions and everyday school life, organised by month.",
+    "albumsLabel": "Albums",
+    "photosLabel": "Photos",
+    "photo": "/photos/events/kavya-path/04.jpg",
+    "photoAlt": "A student at the SPS lectern on a stage hung with orange flower garlands and a Hindi banner"
+  },
+  "upcoming": {
+    "visible": true,
+    "title": "Coming up",
+    "items": [
+      {
+        "date": "2026-11-08",
+        "name": "Diwali"
+      },
+      {
+        "date": "2026-11-14",
+        "name": "Children's Day"
+      },
+      {
+        "date": "2026-12-25",
+        "name": "Christmas"
+      },
+      {
+        "date": "2027-01-26",
+        "name": "Republic Day"
+      }
+    ]
+  }
+}

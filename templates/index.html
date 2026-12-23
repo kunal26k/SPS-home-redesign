@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{seo.title}}</title>
+<meta name="description" content="{{seo.description}}">
+<meta name="theme-color" content="#1b4d30">
+<link rel="icon" href="{{site.crest|src}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;600&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261223">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+{{> header}}
+
+<main id="main">
+
+<!-- Hero: Poster. The campus photograph, full bleed, with the headline on a paper plate at its base. -->
+<section class="hero" id="home" aria-labelledby="hero-title">
+  <video class="hero__img hero__video" muted loop playsinline preload="auto" poster="{{hero.videoPoster|src}}" width="1920" height="1080" aria-label="{{hero.videoLabel}}">
+    {{#if hero.videoSmall}}<source src="{{hero.videoSmall|src}}" type="video/mp4" media="(max-width: 60rem)">{{/if}}
+    {{#if hero.videoLarge}}<source src="{{hero.videoLarge|src}}" type="video/mp4">{{/if}}
+  </video>
+  <button class="hero__pause" type="button" aria-pressed="false" hidden>Pause video</button>
+  <div class="container hero__inner">
+    <div class="plate">
+      <h1 id="hero-title">{{hero.title}}</h1>
+      <p class="lead">{{hero.intro}}<span class="plate__place">{{hero.place}}</span></p>
+      <div class="plate__actions">
+        {{#if hero.primaryLabel}}<a class="btn" href="{{hero.primaryLink|href}}">{{hero.primaryLabel}}</a>{{/if}}
+        {{#if hero.secondaryLabel}}<a class="textlink" href="{{hero.secondaryLink|href}}">{{hero.secondaryLabel}}</a>{{/if}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About: the story, the pillars as rows, the numbers as a table. -->
+{{#if about.visible}}<section class="about" id="about" aria-labelledby="about-title">
+  <div class="container">
+    <div class="about__split">
+      <figure class="about__photo">
+        {{#if about.photo}}<img src="{{about.photo|src}}" width="{{about.photo|w}}" height="{{about.photo|h}}" alt="{{about.photoAlt}}" loading="lazy" decoding="async">{{/if}}
+        <figcaption>{{about.caption|rich}}</figcaption>
+      </figure>
+      <div class="about__text">
+        <h2 id="about-title">{{about.title}}</h2>
+        {{#each about.paragraphs}}<p>{{this}}</p>{{|}}
+        {{/each}}
+      </div>
+    </div>
+
+    <div class="about__rows">
+      <ul class="rows">
+        {{#each about.pillars}}<li>
+          <h3>{{this.title}}</h3>
+          <p>{{this.text}}</p>{{#if this.label}}
+          {{#if this.label}}<a class="textlink" href="{{this.link|href}}">{{this.label}}</a>{{/if}}{{/if}}
+        </li>{{|}}
+        {{/each}}
+      </ul>
+    </div>
+
+    <div class="facts">
+      <div class="facts__head">
+        <h2>{{about.numbersTitle}}</h2>
+        <p class="lead">{{about.numbersIntro}}</p>
+      </div>
+      <ul class="facts__figs">
+        {{#each about.figures}}<li><span class="figure num">{{this.number}}</span><span class="figure__label">{{this.label}}</span></li>{{|}}
+        {{/each}}
+      </ul>
+      <table class="facts__table">
+        <caption class="visually-hidden">{{about.tableCaption}}</caption>
+        <tbody>
+          {{#each about.facts}}<tr><th scope="row" class="num">{{this.number}}</th><td>{{this.text}}</td></tr>{{|}}
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>{{/if}}
+
+<!-- Academics: the six programs as stacking cards with their photographs. -->
+{{#if academics.visible}}<section class="academics" id="academics" aria-labelledby="academics-title">
+  <div class="container">
+    <h2 id="academics-title">{{academics.title}}</h2>
+    <ul class="stack" role="list">
+      {{#each academics.programs}}<li class="stack__item" style="--i: {{@i}}">
+        <article class="stack__card stack__card--{{@cycle:forest,cream,green,sand,pine,paper}}" aria-labelledby="pg-t-{{@id:primary,middle,secondary,senior,sports,himalayan}}">
+          <div class="stack__text">
+            <p class="stack__num" aria-hidden="true">{{@n2}}</p>
+            <h3 id="pg-t-{{@id:primary,middle,secondary,senior,sports,himalayan}}">{{this.title}}</h3>
+            <p class="meta">{{this.grades}}</p>
+            <p class="stack__detail">{{this.text}}</p>
+          </div>
+          {{#if this.photo}}<img src="{{this.photo|src}}" width="{{this.photo|w}}" height="{{this.photo|h}}" alt="{{this.photoAlt}}" loading="lazy" decoding="async">{{/if}}
+        </article>
+      </li>{{|}}
+      {{/each}}
+    </ul>
+    <div class="academics__foot">
+      <p class="statement">{{academics.statement}}</p>
+      <div class="academics__side">
+        <ul class="subjects">
+          {{#each academics.subjects}}<li>{{this}}</li>{{|}}
+          {{/each}}
+        </ul>
+        {{#if academics.moreLabel}}<a class="textlink" href="{{academics.moreLink|href}}">{{academics.moreLabel}}</a>{{/if}}
+      </div>
+    </div>
+  </div>
+</section>{{/if}}
+
+<!-- Voices: the principal, the community, the testimonials. -->
+<section class="voices" aria-labelledby="principal-title">
+  <div class="container">
+    {{#if principal.visible}}<div class="principal" id="principal">
+      <h2 id="principal-title">{{principal.title}}</h2>
+      <blockquote class="principal__quote">
+        <p>{{principal.quote}}</p>
+      </blockquote>
+      <div class="principal__body">
+        {{#each principal.paragraphs}}<p>{{this}}</p>{{|}}
+        {{/each}}
+        <div class="principal__sig">
+          <h3>{{principal.name}}</h3>
+          <p class="meta">{{principal.role}}</p>
+        </div>
+      </div>
+    </div>{{/if}}
+
+    {{#if community.visible}}<div class="community" id="community-voices">
+      <div class="community__head">
+        <h2 class="blockhead">{{community.title}}</h2>
+        {{#if community.moreLabel}}<a class="textlink" href="{{community.moreLink|href}}">{{community.moreLabel}}</a>{{/if}}
+      </div>
+      <div class="community__grid">
+        {{#each community.voices}}<article class="voice">
+          <blockquote><p>{{this.quote}}</p></blockquote>
+          <h3>{{this.name}}</h3>
+          <p class="meta">{{this.details|rich}}</p>
+          {{#if this.label}}<a class="textlink" href="{{this.link|href}}">{{this.label}}</a>{{/if}}
+        </article>{{|}}
+        {{/each}}
+      </div>
+    </div>{{/if}}
+
+    {{#if testimonials.visible}}<div class="testimonials" id="testimonials">
+      <h2 class="blockhead">{{testimonials.title}}</h2>
+      <ul class="quotes">
+        {{#each testimonials.quotes}}<li>
+          <blockquote><p>{{this.quote}}</p></blockquote>
+          <p class="quotes__by"><strong>{{this.name}}</strong><br>{{this.details|rich}}</p>
+        </li>{{|}}
+        {{/each}}
+      </ul>
+    </div>{{/if}}
+  </div>
+</section>
+
+<!-- Life at Sharda: a photograph band on the forest field. -->
+{{#if gallery.visible}}<section class="life" id="gallery" aria-labelledby="life-title">
+  <div class="container">
+    <div class="life__head">
+      <h2 id="life-title">{{gallery.title}}</h2>
+      {{#if gallery.moreLabel}}<a class="textlink" href="{{gallery.moreLink|href}}">{{gallery.moreLabel}}</a>{{/if}}
+    </div>
+    <div class="life__grid">
+      <figure class="life__a">
+        {{#if gallery.photo1}}<img src="{{gallery.photo1|src}}" width="{{gallery.photo1|w}}" height="{{gallery.photo1|h}}" alt="{{gallery.photo1Alt}}" loading="lazy" decoding="async">{{/if}}
+        <figcaption>{{gallery.caption1}}</figcaption>
+      </figure>
+      <p class="life__text">{{gallery.note}}</p>
+      <figure class="life__b">
+        {{#if gallery.photo2}}<img src="{{gallery.photo2|src}}" width="{{gallery.photo2|w}}" height="{{gallery.photo2|h}}" alt="{{gallery.photo2Alt}}" loading="lazy" decoding="async">{{/if}}
+        <figcaption>{{gallery.caption2}}</figcaption>
+      </figure>
+      <figure class="life__c">
+        {{#if gallery.photo3}}<img src="{{gallery.photo3|src}}" width="{{gallery.photo3|w}}" height="{{gallery.photo3|h}}" alt="{{gallery.photo3Alt}}" loading="lazy" decoding="async">{{/if}}
+        <figcaption>{{gallery.caption3}}</figcaption>
+      </figure>
+      <figure class="life__d">
+        {{#if gallery.photo4}}<img src="{{gallery.photo4|src}}" width="{{gallery.photo4|w}}" height="{{gallery.photo4|h}}" alt="{{gallery.photo4Alt}}" loading="lazy" decoding="async">{{/if}}
+        <figcaption>{{gallery.caption4}}</figcaption>
+      </figure>
+      <figure class="life__e">
+        {{#if gallery.photo5}}<img src="{{gallery.photo5|src}}" width="{{gallery.photo5|w}}" height="{{gallery.photo5|h}}" alt="{{gallery.photo5Alt}}" loading="lazy" decoding="async">{{/if}}
+        <figcaption>{{gallery.caption5}}</figcaption>
+      </figure>
+      <figure class="life__f">
+        {{#if gallery.photo6}}<img src="{{gallery.photo6|src}}" width="{{gallery.photo6|w}}" height="{{gallery.photo6|h}}" alt="{{gallery.photo6Alt}}" loading="lazy" decoding="async">{{/if}}
+        <figcaption>{{gallery.caption6}}</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>{{/if}}
+
+<!-- News and events: the open story, the gallery card, the dated rows. -->
+<section class="news" id="news" aria-labelledby="news-title">
+  <div class="container">
+    {{#if news.visible}}<h2 id="news-title">{{news.title}}</h2>{{/if}}
+    {{#if news.visible}}<div class="news__layout">
+      <div class="news-faq">
+        {{#each @news}}<details class="nf-item" name="news-events"{{@openfirst}}>
+          <summary>
+            <img class="nf-thumb" src="{{this.thumb|src}}" alt="" loading="lazy" decoding="async" width="56" height="56">
+            <span class="nf-sum"><span class="nf-title">{{this.title}}</span><span class="nf-meta"><time datetime="{{this.date}}">{{this.date|date:D MMM YYYY}}</time> <span>{{this.cat}}</span></span></span>
+            <svg class="nf-chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="nf-body">
+            <img class="nf-photo" src="{{this.photo|src}}" alt="{{this.photoAlt}}" loading="lazy" decoding="async" width="{{this.photo|w}}" height="{{this.photo|h}}">
+            <div class="nf-text">
+              <p>{{this.text}}</p>
+              <a class="textlink" href="events-gallery.html{{#if this.anchor}}#{{this.anchor}}{{/if}}" aria-label="View the {{this.title}} album">{{news.linkLabel}}</a>
+            </div>
+          </div>
+        </details>{{|}}
+        {{/each}}
+      </div>
+
+      <aside class="moments">
+        <div class="moments__collage" aria-hidden="true">
+          {{#each @collage}}<img src="{{this.thumb|src}}" alt="" width="480" height="320" loading="lazy" decoding="async">{{|}}
+          {{/each}}
+        </div>
+        <h3>{{news.momentsTitle}}</h3>
+        <p>{{news.momentsText}}</p>
+        {{#if news.momentsLabel}}<a class="btn btn--on-field" href="{{news.momentsLink|href}}">{{news.momentsLabel}}</a>{{/if}}
+      </aside>
+    </div>{{/if}}
+
+    {{#if events.visible}}<div class="events" id="events">
+      <div class="events__head">
+        <h2 class="blockhead">{{events.title}}</h2>
+        {{#if events.moreLabel}}<a class="textlink" href="{{events.moreLink|href}}">{{events.moreLabel}}</a>{{/if}}
+      </div>
+      <ul class="dates">
+        {{#each events.items}}<li>
+          <time datetime="{{this.date}}"><span class="mo">{{this.date|date:MMM}}</span> <span class="dy">{{this.date|date:D}}</span><span class="visually-hidden">,</span> <span class="yr">{{this.date|date:YYYY}}</span></time>
+          <h3>{{this.title}}</h3>
+          <p>{{this.details|rich}}</p>
+        </li>{{|}}
+        {{/each}}
+      </ul>
+    </div>{{/if}}
+  </div>
+</section>
+
+<!-- Admissions: the first visit, with the lockers beside the steps. -->
+{{#if admissions.visible}}<section class="admissions" id="admissions" aria-labelledby="admissions-title">
+  <div class="container">
+    <div class="admissions__head">
+      <h2 id="admissions-title">{{admissions.title}}</h2>
+      <p class="lead">{{admissions.intro}}</p>
+    </div>
+
+    <div class="admissions__steps">
+      <ol class="steps">
+        {{#each admissions.steps}}<li>
+          <h3>{{this.title}}</h3>
+          <p>{{this.text}}</p>
+        </li>{{|}}
+        {{/each}}
+      </ol>
+      <div class="lockers" data-lockers></div>
+    </div>
+
+    <div class="admissions__foot">
+      <div class="glance">
+        <h2 class="blockhead">{{admissions.glanceTitle}}</h2>
+        <table class="glance__table">
+          <caption class="visually-hidden">{{admissions.glanceCaption}}</caption>
+          <tbody>
+            {{#each admissions.glance}}<tr><th scope="row">{{this.name}}</th><td>{{this.value}}</td></tr>{{|}}
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+      <div class="ready">
+        <h2 class="blockhead">{{admissions.readyTitle}}</h2>
+        <p>{{admissions.readyText}}</p>
+        <div class="ready__actions">
+          {{#if admissions.visitLabel}}<a class="btn" href="{{admissions.visitLink|href}}">{{admissions.visitLabel}}</a>{{/if}}
+          {{#if admissions.guideLabel}}<a class="textlink" href="{{admissions.guideLink|href}}">{{admissions.guideLabel}}</a>{{/if}}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>{{/if}}
+
+<!-- Visit: the address, the phone, the email. -->
+{{#if contact.visible}}<section class="visit" id="contact" aria-labelledby="visit-title">
+  <div class="container">
+    <h2 id="visit-title">{{contact.title}}</h2>
+    <div class="visit__layout">
+      <div class="contact">
+        {{#each contact.rows}}<div class="contact__row">
+          <h3>{{this.title}}</h3>
+          <div>
+            {{#each this.lines}}<p>{{this|rich}}</p>{{|}}
+            {{/each}}{{#if this.label}}
+            <p>{{#if this.label}}<a class="textlink" href="{{this.link|href}}">{{this.label}}</a>{{/if}}</p>{{/if}}
+          </div>
+        </div>{{|}}
+        {{/each}}
+      </div>
+      <div class="place">
+        <p class="place__name">{{contact.place}}</p>
+        <p>{{contact.placeText}}</p>
+        {{#if contact.directionsLabel}}<a class="textlink" href="{{contact.directionsLink|href}}">{{contact.directionsLabel}}</a>{{/if}}
+      </div>
+    </div>
+  </div>
+</section>{{/if}}
+
+</main>
+
+{{> footer}}
+
+<script src="main.js?v=20261223" defer></script>
+<script type="module">
+import { lockers } from './vendor/hairline.js';
+const slot = document.querySelector('[data-lockers]');
+if (slot) lockers(slot, { intensity: 0.5, theme: 'light', label: 'A bank of school lockers that open as the pointer passes' });
+</script>
+</body>
+</html>

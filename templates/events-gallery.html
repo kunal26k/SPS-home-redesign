@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{seo.title}}</title>
+<meta name="description" content="{{seo.description}}">
+<meta name="theme-color" content="#1b4d30">
+<link rel="icon" href="{{site.crest|src}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;600&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261223">
+<link rel="stylesheet" href="events-gallery.css?v=20261223">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+{{> header}}
+
+<main id="main">
+
+<!-- Page head: the shared inner-page head, with the year in numbers beside the lead. -->
+<section class="pagehead" aria-labelledby="page-title">
+  <div class="container pagehead__inner">
+    <div class="pagehead__text">
+      <h1 id="page-title">{{header.title}}</h1>
+      <p class="lead">{{header.intro}}</p>
+      <ul class="eg-stats">
+        <li><span class="figure num">{{@eg.albumCount}}</span><span class="eg-stats__label">{{header.albumsLabel}}</span><span class="eg-stats__sub">{{@eg.year}}</span></li>
+        <li><span class="figure num">{{@eg.photoCount}}</span><span class="eg-stats__label">{{header.photosLabel}}</span></li>
+      </ul>
+    </div>
+    <figure class="pagehead__photo">{{#if header.photo}}<img src="{{header.photo|src}}" alt="{{header.photoAlt}}" width="{{header.photo|w}}" height="{{header.photo|h}}" fetchpriority="high">{{/if}}</figure>
+  </div>
+</section>
+
+<!-- Albums: a month filter over a collage of album covers; a card opens its photos in a viewer. -->
+<section class="eg" id="albums" aria-labelledby="eg-month-title">
+  <div class="container">
+    {{#if upcoming.visible}}<div class="eg-upcoming" hidden>
+      <p class="eg-upcoming__label">{{upcoming.title}}</p>
+      <ul class="eg-upcoming__list">
+          {{#each upcoming.items}}<li data-date="{{this.date}}" hidden><time datetime="{{this.date}}"><span class="eg-upcoming__d num">{{this.date|date:D}}</span><span class="eg-upcoming__m">{{this.date|date:MMM}}</span></time><span class="eg-upcoming__name">{{this.name}}</span></li>{{|}}
+          {{/each}}
+      </ul>
+    </div>{{/if}}
+    <p class="eg-note" role="status" hidden></p>
+    <div class="eg-filter">
+      <p class="eg-year">{{@eg.year}}</p>
+      <div class="eg-tabs" role="tablist" aria-label="Months">
+          {{#each @eg.tabs}}<button class="eg-tab{{#if this.empty}} is-empty{{/if}}" type="button" role="tab" id="eg-tab-{{this.month}}" data-month="{{this.month}}" aria-selected="{{this.selected}}" aria-controls="eg-panel" tabindex="{{this.tabindex}}"{{#if this.empty}} aria-disabled="true">{{this.name}}<span class="visually-hidden">, no albums</span>{{else}}>{{this.name}}<span class="eg-tab__n num">{{this.count}}</span><span class="visually-hidden"> {{this.word}}</span>{{/if}}</button>{{|}}
+          {{/each}}
+      </div>
+    </div>
+    <div class="eg-panel" id="eg-panel" role="tabpanel" aria-labelledby="eg-tab-{{@eg.month}}" tabindex="0">
+      <div class="eg-panelhead">
+        <h2 id="eg-month-title">{{@eg.monthTitle}}</h2>
+        <p class="eg-panelmeta"{{#if @eg.none}} hidden{{/if}}><span class="num">{{@eg.monthAlbums}}</span><span class="num">{{@eg.monthPhotos}}</span></p>
+      </div>
+      <ul class="eg-grid"{{#if @eg.none}} hidden{{/if}}>
+        {{#each @eg.cards}}<li class="eg-card" id="{{this.id}}" data-month="{{this.month}}" data-date="{{this.date}}">
+          <div class="eg-card__media">
+            <img src="{{this.thumb|src}}"{{#if this.wide}} srcset="{{this.thumb|src}} 480w, {{this.full|src}} {{this.fullWidth}}w" sizes="(min-width: 60.0625rem) 52vw, (min-width: 40.0625rem) 50vw, 100vw"{{/if}} alt="" width="480" height="320" loading="lazy" decoding="async">
+            <span class="eg-card__cat">{{this.cat}}</span>
+          </div>
+          <div class="eg-card__body">
+            <h3 class="eg-card__title"><a class="eg-card__link" href="{{this.full|src}}">{{this.title}}</a></h3>
+            <p class="eg-card__meta"><time datetime="{{this.date}}">{{this.date|date:D MMM YYYY}}</time><span class="eg-card__count num">{{this.countText}}</span></p>
+          </div>
+        </li>{{|}}
+        {{/each}}
+      </ul>
+      <div class="eg-empty"{{#if @eg.none}}{{else}} hidden{{/if}}>
+        <p class="eg-empty__title">{{#if @eg.none}}No albums yet{{/if}}</p>
+        <p class="eg-empty__text"></p>
+        <button class="textlink eg-empty__back" type="button"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+{{> footer}}
+
+<dialog class="eg-viewer" id="eg-viewer" aria-labelledby="eg-viewer-title" aria-describedby="eg-viewer-desc">
+  <div class="eg-viewer__inner">
+    <div class="eg-viewer__bar">
+      <div class="eg-viewer__head">
+        <p class="eg-viewer__title" id="eg-viewer-title"></p>
+        <p class="eg-viewer__desc" id="eg-viewer-desc"></p>
+        <p class="eg-viewer__meta"><time class="eg-viewer__date"></time><span class="eg-viewer__cat"></span></p>
+      </div>
+      <p class="eg-viewer__count num" role="status" aria-live="polite"></p>
+      <button class="eg-vbtn eg-viewer__close" type="button">Close<span class="visually-hidden"> album</span></button>
+    </div>
+    <div class="eg-viewer__stage">
+      <button class="eg-vbtn eg-vbtn--icon eg-viewer__prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+      <figure class="eg-viewer__fig"></figure>
+      <button class="eg-vbtn eg-vbtn--icon eg-viewer__next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+    <div class="eg-viewer__foot">
+      <ul class="eg-viewer__strip" aria-label="All photos in this album"></ul>
+      <a class="eg-viewer__dl" href="{{@eg.firstFull|src}}" download>Download</a>
+    </div>
+  </div>
+</dialog>
+
+<script type="application/json" id="eg-data">{{@raw:@eg.data}}</script>
+<script src="main.js?v=20261223" defer></script>
+<script src="events-gallery.js?v=20261223" defer></script>
+</body>
+</html>

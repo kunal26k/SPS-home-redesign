@@ -1,0 +1,500 @@
+{
+  "seo": {
+    "title": "Sharda Public School, Almora: Learn, Excel, Perform",
+    "description": "Sharda Public School, Almora, a school of excellence in the Deodar forests of Uttarakhand."
+  },
+  "hero": {
+    "videoPoster": "/video/hero-faces-poster.jpg",
+    "videoLabel": "Sharda Public School students smiling at the camera, one after another",
+    "videoSmall": "/video/hero-faces-1280.mp4",
+    "videoLarge": "/video/hero-faces-1920.mp4",
+    "title": "Where the Himalayas Shape Young Minds",
+    "intro": "Nestled in the Deodar forests of Almora, Sharda Public School brings together world-class educators and a singular natural setting to offer an education unlike any other in India.",
+    "place": "Almora, Uttarakhand, CBSE affiliated, Nursery to XII",
+    "primaryLink": "admissions.html",
+    "primaryLabel": "Apply for 2025-26",
+    "secondaryLink": "#about",
+    "secondaryLabel": "Discover SPS"
+  },
+  "about": {
+    "visible": true,
+    "photo": "/photos/campus-deodar.jpg",
+    "photoAlt": "The senior block framed by Deodar trees and Kumaon sky",
+    "caption": "“Set among the Deodars, where every morning begins with the sight of snow-capped Himalayan peaks”<br>Est. 2001, Almora",
+    "title": "A School Unlike Any Other",
+    "paragraphs": [
+      "Sharda Public School stands in the foothills of Almora, Uttarakhand, at the edge of the Kumaon Himalaya, where ancient Deodar forests meet some of the world’s most spectacular mountain views.",
+      "We offer a complete education from Nursery through Class XII under the CBSE curriculum, across two campuses in Almora, supported by a faculty of dedicated educators. Our students leave as scholars, athletes, artists, and above all, thoughtful human beings.",
+      "Many of our alumni have gone on to the IITs and the nation’s most prestigious universities, carrying the spirit of the mountains into every endeavour."
+    ],
+    "pillars": [
+      {
+        "title": "Academic Excellence",
+        "text": "A rigorous CBSE curriculum from Nursery through Class XII, enriched by faculty drawn from India and across the world.",
+        "link": "academics.html",
+        "label": "Explore Academics"
+      },
+      {
+        "title": "Character Development",
+        "text": "Beyond academics: leadership, resilience, integrity, and a service ethic forged through mountain living and community engagement.",
+        "link": "#about",
+        "label": "Our Values"
+      },
+      {
+        "title": "Himalayan Perspective",
+        "text": "A unique educational setting where snow-capped peaks, ancient Deodar forests, and the culture of Kumaon are part of the curriculum.",
+        "link": "academics.html#signature",
+        "label": "Himalayan Education"
+      },
+      {
+        "title": "Himalayan Campus",
+        "text": "Deodar forests, snow-capped peaks, and the Kumaon sky: nature itself is part of the education at SPS.",
+        "link": "",
+        "label": ""
+      },
+      {
+        "title": "International Faculty",
+        "text": "Educators who bring global methods and world perspectives into every classroom.",
+        "link": "",
+        "label": ""
+      },
+      {
+        "title": "Proven Alumni Excellence",
+        "text": "Two decades of graduates at India’s finest institutions: IIT, NIT, AIIMS, and beyond.",
+        "link": "",
+        "label": ""
+      }
+    ],
+    "numbersTitle": "By the Numbers",
+    "numbersIntro": "A thriving school community set against one of the most spectacular backdrops in all of India.",
+    "figures": [
+      {
+        "number": "1300+",
+        "label": "Students enrolled across both campuses"
+      },
+      {
+        "number": "23+",
+        "label": "Years of excellence, established 2001"
+      },
+      {
+        "number": "1:20",
+        "label": "Teacher-student ratio"
+      },
+      {
+        "number": "N to XII",
+        "label": "Complete schooling from Nursery to Class XII"
+      }
+    ],
+    "tableCaption": "SPS at a glance",
+    "facts": [
+      {
+        "number": "50+",
+        "text": "Faculty members"
+      },
+      {
+        "number": "15",
+        "text": "Sports programs, including swimming"
+      },
+      {
+        "number": "2",
+        "text": "Campuses in Almora: Khatyari & Dugalkhola"
+      },
+      {
+        "number": "6",
+        "text": "Acres of campus"
+      }
+    ]
+  },
+  "academics": {
+    "visible": true,
+    "title": "An education for every stage",
+    "programs": [
+      {
+        "title": "Primary Wing",
+        "grades": "Nursery to V",
+        "text": "Nursery to Class V at our Junior Branch, Khatyari. Play-led foundations building curiosity, language, numeracy, and love of discovery. Bilingual foundation in Hindi and English.",
+        "photo": "/photos/program-primary.jpg",
+        "photoAlt": "A teacher helps young children with their work in a bright Primary Wing classroom"
+      },
+      {
+        "title": "Middle School",
+        "grades": "Grades VI to VIII",
+        "text": "Classes VI to VIII. Structured subject specialization with dedicated science labs, mathematics enrichment, and social science foundation.",
+        "photo": "/photos/program-middle.jpg",
+        "photoAlt": "Middle school students in a classroom, hands raised, smiling at the camera"
+      },
+      {
+        "title": "Secondary School",
+        "grades": "Grades IX to X",
+        "text": "Classes IX to X. Comprehensive CBSE board preparation, skill development, and holistic examination training.",
+        "photo": "/photos/program-secondary.jpg",
+        "photoAlt": "Secondary students working side by side at computers in the lab"
+      },
+      {
+        "title": "Senior Secondary",
+        "grades": "Grades XI to XII",
+        "text": "Classes XI to XII in Science, Commerce and Humanities streams, with one-on-one career counselling and college preparation support.",
+        "photo": "/photos/program-senior.jpg",
+        "photoAlt": "Senior students in lab coats and gloves gather around a teacher at the science lab bench"
+      },
+      {
+        "title": "Sports & Arts",
+        "grades": "All Grades",
+        "text": "Cricket, football, athletics, yoga, trekking. Music, drama, visual arts, debate: every student finds their calling beyond the classroom.",
+        "photo": "/photos/program-sports.jpg",
+        "photoAlt": "Two students in protective gear practise a high kick in the taekwondo hall"
+      },
+      {
+        "title": "Himalayan Education",
+        "grades": "Signature Program",
+        "text": "SPS’s signature program: field ecology, geology, forest walks, astronomy sessions under Kumaon’s extraordinary night sky.",
+        "photo": "/photos/program-himalayan.jpg",
+        "photoAlt": "Students playing on the school ground below the campus buildings and the Kumaon hills"
+      }
+    ],
+    "statement": "From the first crayon-drawn sun in Nursery to the last viva-voce in Class XII, every stage at SPS is taught by specialists trained for that age, never as a junior version of the next.",
+    "subjects": [
+      "Mathematics",
+      "Science",
+      "Computer Lab",
+      "Library",
+      "Swimming",
+      "Taekwondo",
+      "Yoga",
+      "Art & Craft"
+    ],
+    "moreLink": "academics.html#programs",
+    "moreLabel": "View all programs"
+  },
+  "principal": {
+    "visible": true,
+    "title": "Principal’s Message",
+    "quote": "I assure that the doors of our Institution will always be open to both students and their parents.",
+    "paragraphs": [
+      "It is both an honour and a privilege to serve as the Principal of Sharda Public School, an esteemed institution renowned for its commitment to excellence and its continuous efforts to establish the highest standards of education in Almora.",
+      "Our students have brought us immense pride by reaching exceptional milestones and achieving remarkable success at the state, national, and international levels in academics, sports, and co-curricular activities."
+    ],
+    "name": "Mrs. Vinita Shekhar",
+    "role": "Principal, Sharda Public School"
+  },
+  "community": {
+    "visible": true,
+    "title": "Meet the SPS Community",
+    "moreLink": "#testimonials",
+    "moreLabel": "More Voices",
+    "voices": [
+      {
+        "quote": "Growing up at SPS meant growing up with the mountains. The school gave me not just a top-tier science education, but a perspective: about what matters, what endures.",
+        "name": "Aryan Bisht",
+        "details": "Class of 2023<br>IIT Roorkee",
+        "link": "#testimonials",
+        "label": "Voices of SPS"
+      },
+      {
+        "quote": "I came from Delhi and was nervous about a school in the mountains. Now I cannot imagine a better place to learn, or a better view from a classroom window.",
+        "name": "Priya Pant",
+        "details": "Class IX<br>Current Student",
+        "link": "#testimonials",
+        "label": "Voices of SPS"
+      },
+      {
+        "quote": "I have taught in schools across three continents. The hunger to learn that SPS students carry, in these extraordinary surroundings, is unlike anything I have encountered.",
+        "name": "Mr. Alistair Reid",
+        "details": "Physics Faculty<br>From Scotland",
+        "link": "#testimonials",
+        "label": "Voices of SPS"
+      }
+    ]
+  },
+  "testimonials": {
+    "visible": true,
+    "title": "What Our Community Says",
+    "quotes": [
+      {
+        "quote": "“Sharda Public School didn’t just prepare me for IIT. It taught me how to think. The faculty, the environment, the mountains… there is no place quite like it.”",
+        "name": "Rahul Joshi",
+        "details": "IIT Bombay<br>Class of 2022"
+      },
+      {
+        "quote": "“As a parent, I could not have chosen better. My daughter has blossomed, academically and as a person. The values SPS instills are for life.”",
+        "name": "Priya Mehta",
+        "details": "Parent<br>Class VII student"
+      },
+      {
+        "quote": "“Teaching at SPS has been the most rewarding experience of my career. The children here have a hunger to learn that is absolutely infectious.”",
+        "name": "Ms. Margaret Davies",
+        "details": "English Faculty<br>from Wales"
+      }
+    ]
+  },
+  "gallery": {
+    "visible": true,
+    "title": "Life at Sharda",
+    "moreLink": "events-gallery.html",
+    "moreLabel": "View Gallery",
+    "photo1": "/photos/gallery-panorama.jpg",
+    "photo1Alt": "The school buildings with the Kumaon hills behind",
+    "caption1": "Himalayan panorama from the SPS campus",
+    "note": "Himalayan trekking, our outdoor classroom",
+    "photo2": "/photos/gallery-classroom.jpg",
+    "photo2Alt": "A middle-school classroom during a lesson",
+    "caption2": "Smart classrooms with mountain views",
+    "photo3": "/photos/gallery-theatre.jpg",
+    "photo3Alt": "A student reciting on stage at the Hindi Kavya Path",
+    "caption3": "Cultural performance & school theatre",
+    "photo4": "/photos/gallery-science.jpg",
+    "photo4Alt": "Senior students at the lab bench with their teacher",
+    "caption4": "Science labs & hands-on experiments",
+    "photo5": "/photos/gallery-football.jpg",
+    "photo5Alt": "An inter-house football match on the school ground",
+    "caption5": "Inter-house football on the school ground",
+    "photo6": "/photos/gallery-assembly.jpg",
+    "photo6Alt": "Students seated in the school auditorium",
+    "caption6": "Assembly in the school hall"
+  },
+  "news": {
+    "visible": true,
+    "title": "News & Events",
+    "items": [
+      {
+        "album": "swimming"
+      },
+      {
+        "album": "taekwondo"
+      },
+      {
+        "album": "road-safety"
+      },
+      {
+        "album": "chemistry"
+      },
+      {
+        "album": "kavya-path"
+      }
+    ],
+    "linkLabel": "View album",
+    "collage": [
+      {
+        "album": "swimming",
+        "photo": 1
+      },
+      {
+        "album": "football-hockey",
+        "photo": 1
+      },
+      {
+        "album": "chemistry",
+        "photo": 1
+      },
+      {
+        "album": "art-craft",
+        "photo": 1
+      },
+      {
+        "album": "campus",
+        "photo": 3
+      },
+      {
+        "album": "kavya-path",
+        "photo": 1
+      },
+      {
+        "album": "taekwondo",
+        "photo": 1
+      },
+      {
+        "album": "dining",
+        "photo": 3
+      },
+      {
+        "album": "yoga",
+        "photo": 1
+      },
+      {
+        "album": "road-safety",
+        "photo": 1
+      },
+      {
+        "album": "hall-activity",
+        "photo": 3
+      },
+      {
+        "album": "pre-primary",
+        "photo": 1
+      },
+      {
+        "album": "library-computers",
+        "photo": 3
+      },
+      {
+        "album": "campus",
+        "photo": 1
+      },
+      {
+        "album": "middle-senior",
+        "photo": 3
+      },
+      {
+        "album": "primary",
+        "photo": 3
+      },
+      {
+        "album": "dining",
+        "photo": 1
+      },
+      {
+        "album": "swimming",
+        "photo": 3
+      },
+      {
+        "album": "hall-activity",
+        "photo": 1
+      },
+      {
+        "album": "chemistry",
+        "photo": 3
+      },
+      {
+        "album": "library-computers",
+        "photo": 1
+      },
+      {
+        "album": "taekwondo",
+        "photo": 3
+      },
+      {
+        "album": "middle-senior",
+        "photo": 1
+      },
+      {
+        "album": "primary",
+        "photo": 1
+      }
+    ],
+    "momentsTitle": "A year of moments at SPS",
+    "momentsText": "Assemblies, matches, lab sessions and everyday school life, in photos.",
+    "momentsLink": "events-gallery.html",
+    "momentsLabel": "See the gallery"
+  },
+  "events": {
+    "visible": true,
+    "title": "Upcoming Events",
+    "moreLink": "academics.html#events",
+    "moreLabel": "Full Calendar",
+    "items": [
+      {
+        "date": "2025-05-12",
+        "title": "Annual Science & Nature Fest",
+        "details": "All day<br>Main Campus"
+      },
+      {
+        "date": "2025-05-20",
+        "title": "Class X Board Results Day",
+        "details": "11:00 AM<br>Assembly Hall"
+      },
+      {
+        "date": "2025-06-03",
+        "title": "Admissions Open Day",
+        "details": "10:00 AM to 3:00 PM"
+      },
+      {
+        "date": "2025-06-16",
+        "title": "Summer Trek: Pindari Glacier",
+        "details": "Grades VII to X"
+      }
+    ]
+  },
+  "admissions": {
+    "visible": true,
+    "title": "Join the Sharda Family",
+    "intro": "Admissions for Session 2025-26 are open from Nursery to Class XI. Every admission begins with a conversation: visit us, walk through the classrooms, meet a teacher, then decide.",
+    "steps": [
+      {
+        "title": "Enquiry & School Visit",
+        "text": "Visit our campus or connect with us to understand our programs and environment."
+      },
+      {
+        "title": "Registration",
+        "text": "Collect the admission form and submit it with the required documents."
+      },
+      {
+        "title": "Interaction / Assessment",
+        "text": "A brief, age-appropriate interaction or assessment to understand class readiness."
+      },
+      {
+        "title": "Verification & Confirmation",
+        "text": "Admission is finalised after document verification and fee submission."
+      }
+    ],
+    "glanceTitle": "At a Glance",
+    "glanceCaption": "Admissions at a glance",
+    "glance": [
+      {
+        "name": "Session",
+        "value": "2025-26"
+      },
+      {
+        "name": "Classes open",
+        "value": "Nursery to Class XI"
+      },
+      {
+        "name": "Admissions office",
+        "value": "Mon to Sat, 8:30 AM to 2:30 PM"
+      },
+      {
+        "name": "Where",
+        "value": "Senior Branch, Dugalkhola"
+      }
+    ],
+    "readyTitle": "Ready to Apply?",
+    "readyText": "Age criteria, what happens on assessment day, fees and FAQs: everything is on the admissions page.",
+    "visitLink": "admissions.html#visit",
+    "visitLabel": "Plan a Campus Visit",
+    "guideLink": "admissions.html",
+    "guideLabel": "Admissions Guide"
+  },
+  "contact": {
+    "visible": true,
+    "title": "Visit Us in Almora",
+    "rows": [
+      {
+        "title": "Address",
+        "lines": [
+          "<strong>Junior Branch</strong> (Nursery to V)<br>Khatyari, Khagmara Kote, Almora 263601",
+          "<strong>Senior Branch</strong> (VI to XII)<br>Near Circuit House, Dugalkhola, Almora 263601"
+        ],
+        "link": "",
+        "label": ""
+      },
+      {
+        "title": "Phone",
+        "lines": [
+          "<a href=\"tel:+917300502640\">+91 73005 02640</a>, <a href=\"tel:+915962236611\">05962 236611</a>",
+          "Admissions office: Mon to Sat, 8:30 AM to 2:30 PM"
+        ],
+        "link": "",
+        "label": ""
+      },
+      {
+        "title": "Email",
+        "lines": [
+          "<a href=\"mailto:admission@shardapublicschool.com\">admission@shardapublicschool.com</a><br><a href=\"mailto:contact@shardapublicschool.com\">contact@shardapublicschool.com</a>"
+        ],
+        "link": "",
+        "label": ""
+      },
+      {
+        "title": "More on the About page",
+        "lines": [
+          "Principal’s office, help desk, feedback & testimonials, all on one page."
+        ],
+        "link": "about.html",
+        "label": "Visit About"
+      }
+    ],
+    "place": "Almora, Uttarakhand",
+    "placeText": "Nestled in the foothills of the Kumaon Himalaya, surrounded by ancient Deodar forests.",
+    "directionsLink": "about.html#contact",
+    "directionsLabel": "Full contact & directions"
+  }
+}

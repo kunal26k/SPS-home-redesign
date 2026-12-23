@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{seo.title}}</title>
+<meta name="description" content="{{seo.description}}">
+<meta name="theme-color" content="#1b4d30">
+<link rel="icon" href="{{site.crest|src}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;600&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261223">
+<link rel="stylesheet" href="about.css?v=20261223">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+{{> header}}
+
+<main id="main">
+
+<!-- Page head: the headline, the intro, the campus photograph. -->
+<section class="pagehead" aria-labelledby="page-title">
+  <div class="container pagehead__inner">
+    <div class="pagehead__text">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">{{header.homeCrumb}}</a></li>
+          <li><a href="about.html" aria-current="page">{{header.pageCrumb}}</a></li>
+        </ol>
+      </nav>
+      <h1 id="page-title">{{header.title}}</h1>
+      <p class="lead">{{header.intro}}</p>
+    </div>
+    <figure class="pagehead__photo">{{#if header.photo}}<img src="{{header.photo|src}}" alt="{{header.photoAlt}}" width="{{header.photo|w}}" height="{{header.photo|h}}" fetchpriority="high">{{/if}}</figure>
+  </div>
+</section>
+
+<!-- The five panels: a tablist when scripting is on, one after another when it is off. -->
+<section class="tabsec" id="grid" aria-label="More about the school">
+  <div class="container">
+    <div class="tabs__list" role="tablist" aria-label="About sections">
+      <button class="tabs__tab" type="button" role="tab" id="tab-contact" aria-controls="contact-panel" aria-selected="true">{{tabs.contact}}</button>
+      <button class="tabs__tab" type="button" role="tab" id="tab-principal" aria-controls="principal-panel" aria-selected="false" tabindex="-1">{{tabs.principal}}</button>
+      <button class="tabs__tab" type="button" role="tab" id="tab-admissions" aria-controls="admissions-panel" aria-selected="false" tabindex="-1">{{tabs.admissions}}</button>
+      <button class="tabs__tab" type="button" role="tab" id="tab-help" aria-controls="help-panel" aria-selected="false" tabindex="-1">{{tabs.help}}</button>
+      <button class="tabs__tab" type="button" role="tab" id="tab-testimonials" aria-controls="testimonials-panel" aria-selected="false" tabindex="-1">{{tabs.testimonials}}</button>
+    </div>
+
+    <!-- Contact -->
+    <div class="panel is-active" id="contact" data-tab="contact">
+      <div class="panel__body" id="contact-panel" role="tabpanel" aria-labelledby="tab-contact" tabindex="0">
+        <div class="panel__head">
+          <h2 id="contact-title">{{contact.title}}</h2>
+          <p class="lead">{{contact.intro}}</p>
+        </div>
+        <div class="contact-layout">
+          <div class="contact-card">
+            <h3>{{contact.cardTitle}}</h3>
+            <p class="meta">{{contact.cardSub}}</p>
+            <dl class="crows">
+              {{#each contact.details}}<div class="crow">
+                <dt>{{this.name}}</dt>
+                <dd>{{this.value|rich}}</dd>
+              </div>{{|}}
+              {{/each}}
+            </dl>
+          </div>
+          <aside class="place">
+            <figure>{{#if contact.photo}}<img src="{{contact.photo|src}}" width="{{contact.photo|w}}" height="{{contact.photo|h}}" alt="{{contact.photoAlt}}" loading="lazy" decoding="async">{{/if}}<figcaption class="meta">{{contact.photoCaption}}</figcaption></figure>
+            <h3>{{contact.placeTitle}}</h3>
+            <p>{{contact.placeText}}</p>
+            <dl class="place__meta">
+              {{#each contact.branches}}<div><dt>{{this.name}}</dt><dd>{{this.place}}</dd><dd>{{this.classes}}</dd></div>{{|}}
+              {{/each}}
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <!-- Principal -->
+    <div class="panel" id="principal" data-tab="principal">
+      <div class="panel__body" id="principal-panel" role="tabpanel" aria-labelledby="tab-principal" tabindex="0">
+        <div class="panel__head">
+          <h2 id="principal-title">{{principal.title}}</h2>
+        </div>
+        <div class="pp-layout">
+          <div class="pp-name">
+            <h3>{{principal.name}}</h3>
+            <p class="meta">{{principal.role}}</p>
+          </div>
+          <div class="pp-body">
+            <blockquote class="pp-quote"><p>{{principal.quote}}</p></blockquote>
+            {{#each principal.paragraphs}}<p>{{this}}</p>{{|}}
+            {{/each}}
+            <dl class="pp-contact">
+              {{#each principal.details}}<div><dt>{{this.name}}</dt><dd>{{this.value|rich}}</dd></div>{{|}}
+              {{/each}}
+            </dl>
+            {{#if principal.appointmentLabel}}<a class="textlink" href="{{principal.appointmentLink|href}}">{{principal.appointmentLabel}}</a>{{/if}}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admissions -->
+    <div class="panel" id="admissions" data-tab="admissions">
+      <div class="panel__body" id="admissions-panel" role="tabpanel" aria-labelledby="tab-admissions" tabindex="0">
+        <div class="panel__head">
+          <h2 id="admissions-title">{{admissions.title}}</h2>
+          <p class="lead">{{admissions.intro}}</p>
+        </div>
+        <div class="adm-layout">
+          <aside class="adm-glance">
+            <h3>{{admissions.glanceTitle}}</h3>
+            <p>{{admissions.glanceText}}</p>
+            <table class="adm-key">
+              <caption class="visually-hidden">{{admissions.glanceCaption}}</caption>
+              <tbody>
+                {{#each admissions.glance}}<tr><th scope="row">{{this.name}}</th><td>{{this.value}}</td></tr>{{|}}
+                {{/each}}
+              </tbody>
+            </table>
+            {{#if admissions.guideLabel}}<a class="btn btn--outline" href="{{admissions.guideLink|href}}">{{admissions.guideLabel}}</a>{{/if}}
+          </aside>
+          <ol class="adm-steps">
+            {{#each admissions.steps}}<li>
+              <p class="meta">{{this.step}}</p>
+              <h3>{{this.title}}</h3>
+              <p>{{this.text}}</p>
+            </li>{{|}}
+            {{/each}}
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- Help and feedback -->
+    <div class="panel" id="help" data-tab="help">
+      <div class="panel__body" id="help-panel" role="tabpanel" aria-labelledby="tab-help" tabindex="0">
+        <div class="help-layout">
+          <div class="help-card">
+            <h2 id="help-title">{{help.title}}</h2>
+            <p>{{help.text}}</p>
+            <ul class="help-list">
+              {{#each help.lines}}<li><span class="help-name">{{this.name}}<small>{{this.note}}</small></span>{{#if this.phoneLabel}}<a class="num" href="{{this.phoneLink|href}}">{{this.phoneLabel}}</a>{{/if}}</li>{{|}}
+              {{/each}}
+            </ul>
+            <div class="help-extra">
+              <h3>{{help.moreTitle}}</h3>
+              <p>{{help.moreText|rich}}</p>
+            </div>
+          </div>
+
+          <div class="fb-card">
+            <h2 id="feedback-title">{{help.formTitle}}</h2>
+            <p>{{help.formText}}</p>
+            <form class="fb-form" id="feedback" aria-label="Give Feedback" action="mailto:{{help.formEmail}}" method="post" enctype="text/plain">
+              <div class="fb-row">
+                <div class="fb-field">
+                  <label for="fbName">{{help.nameLabel}}</label>
+                  <input id="fbName" type="text" name="name" required autocomplete="name" placeholder="{{help.namePlaceholder}}" aria-describedby="fbName-err">
+                  <p class="fb-err" id="fbName-err" hidden></p>
+                </div>
+                <div class="fb-field">
+                  <label for="fbRole">{{help.roleLabel}}</label>
+                  <select id="fbRole" name="role" required aria-describedby="fbRole-err">
+                    <option value="" selected>{{help.rolePrompt}}</option>
+                    {{#each help.roles}}<option>{{this}}</option>{{|}}
+                    {{/each}}
+                  </select>
+                  <p class="fb-err" id="fbRole-err" hidden></p>
+                </div>
+              </div>
+              <div class="fb-row">
+                <div class="fb-field">
+                  <label for="fbEmail">{{help.emailLabel}}</label>
+                  <input id="fbEmail" type="email" name="email" required autocomplete="email" placeholder="{{help.emailPlaceholder}}" aria-describedby="fbEmail-err">
+                  <p class="fb-err" id="fbEmail-err" hidden></p>
+                </div>
+                <div class="fb-field">
+                  <label for="fbTopic">{{help.topicLabel}}</label>
+                  <select id="fbTopic" name="topic" required aria-describedby="fbTopic-err">
+                    <option value="" selected>{{help.topicPrompt}}</option>
+                    {{#each help.topics}}<option>{{this}}</option>{{|}}
+                    {{/each}}
+                  </select>
+                  <p class="fb-err" id="fbTopic-err" hidden></p>
+                </div>
+              </div>
+              <fieldset class="fb-field fb-rating">
+                <legend id="fbRateLabel">{{help.ratingLabel}}</legend>
+                <div class="fb-rate">
+                  <label><input type="radio" name="rating" value="1"><span>1</span></label>
+                  <label><input type="radio" name="rating" value="2"><span>2</span></label>
+                  <label><input type="radio" name="rating" value="3"><span>3</span></label>
+                  <label><input type="radio" name="rating" value="4"><span>4</span></label>
+                  <label><input type="radio" name="rating" value="5"><span>5</span></label>
+                </div>
+              </fieldset>
+              <div class="fb-field">
+                <label for="fbMsg">{{help.messageLabel}}</label>
+                <textarea id="fbMsg" name="message" required rows="5" placeholder="{{help.messagePlaceholder}}" aria-describedby="fbMsg-err"></textarea>
+                <p class="fb-err" id="fbMsg-err" hidden></p>
+              </div>
+              <div class="fb-actions">
+                <button type="submit" class="btn fb-submit">{{help.send}}</button>
+                <p class="meta fb-note" id="fb-note">{{help.formNote}}</p>
+              </div>
+              <p class="fb-status" id="fb-status" role="status" aria-live="polite" hidden></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="panel" id="testimonials" data-tab="testimonials">
+      <div class="panel__body" id="testimonials-panel" role="tabpanel" aria-labelledby="tab-testimonials" tabindex="0">
+        <div class="panel__head">
+          <h2 id="testimonials-title">{{testimonials.title}}</h2>
+          <p class="lead">{{testimonials.intro}}</p>
+        </div>
+        <ul class="tquotes">
+          {{#each testimonials.quotes}}<li>
+            <blockquote><p>{{this.quote}}</p></blockquote>
+            <p class="tq__by"><strong>{{this.name}}</strong><br>{{this.details|rich}}</p>
+          </li>{{|}}
+          {{/each}}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Still have questions -->
+{{#if ask.visible}}<section class="ask" aria-labelledby="ask-title">
+  <div class="container ask__inner">
+    <h2 id="ask-title">{{ask.title}}</h2>
+    {{#if ask.buttonLabel}}<a class="btn" href="{{ask.buttonLink|href}}">{{ask.buttonLabel}}</a>{{/if}}
+  </div>
+</section>{{/if}}
+
+</main>
+
+
+{{> footer}}
+
+<script src="main.js?v=20261223" defer></script>
+<script src="about.js?v=20261223" defer></script>
+</body>
+</html>

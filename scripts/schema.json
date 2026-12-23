@@ -1,0 +1,4289 @@
+[
+ {
+  "name": "pages",
+  "label": "Pages",
+  "type": "group",
+  "icon": "News01",
+  "items": [
+   {
+    "name": "home",
+    "label": "Home",
+    "type": "file",
+    "path": "content/pages/home.json",
+    "fields": [
+     {
+      "name": "seo",
+      "label": "Page title and search description",
+      "type": "object",
+      "fields": [
+       {
+        "name": "title",
+        "label": "Page title (browser tab)",
+        "type": "string"
+       },
+       {
+        "name": "description",
+        "label": "Search description",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "hero",
+      "label": "Top banner",
+      "type": "object",
+      "fields": [
+       {
+        "name": "videoPoster",
+        "label": "Banner video still picture",
+        "type": "image",
+        "options": {
+         "media": "video"
+        }
+       },
+       {
+        "name": "videoLabel",
+        "label": "Banner video description",
+        "type": "string"
+       },
+       {
+        "name": "videoSmall",
+        "label": "Banner video file for phones",
+        "type": "string",
+        "description": "Location of the video file in the website's video folder, for example /video/hero-faces-1280.mp4. New video files are added by a developer."
+       },
+       {
+        "name": "videoLarge",
+        "label": "Banner video file for computers",
+        "type": "string",
+        "description": "Location of the video file in the website's video folder, for example /video/hero-faces-1280.mp4. New video files are added by a developer."
+       },
+       {
+        "name": "title",
+        "label": "Main heading",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "place",
+        "label": "Place line",
+        "type": "string"
+       },
+       {
+        "name": "primaryLink",
+        "label": "Main button link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "primaryLabel",
+        "label": "Main button label",
+        "type": "string"
+       },
+       {
+        "name": "secondaryLink",
+        "label": "Second link link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "secondaryLabel",
+        "label": "Second link label",
+        "type": "string"
+       }
+      ]
+     },
+     {
+      "name": "about",
+      "label": "About the school",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "photo",
+        "label": "Photo",
+        "type": "image",
+        "options": {
+         "media": "photos"
+        }
+       },
+       {
+        "name": "photoAlt",
+        "label": "Photo alt text",
+        "type": "string",
+        "description": "Describe the photo for people using screen readers. Leave blank only for decoration."
+       },
+       {
+        "name": "caption",
+        "label": "Photo caption",
+        "type": "text",
+        "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "paragraphs",
+        "label": "Paragraph",
+        "type": "text",
+        "list": true
+       },
+       {
+        "name": "pillars",
+        "label": "Highlights",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}"
+         }
+        },
+        "fields": [
+         {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+         },
+         {
+          "name": "text",
+          "label": "Text",
+          "type": "text"
+         },
+         {
+          "name": "link",
+          "label": "Link link",
+          "type": "string",
+          "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+         },
+         {
+          "name": "label",
+          "label": "Link label",
+          "type": "string"
+         }
+        ]
+       },
+       {
+        "name": "numbersTitle",
+        "label": "Numbers heading",
+        "type": "string"
+       },
+       {
+        "name": "numbersIntro",
+        "label": "Numbers intro",
+        "type": "text"
+       },
+       {
+        "name": "figures",
+        "label": "Big numbers",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}"
+         }
+        },
+        "fields": [
+         {
+          "name": "number",
+          "label": "Number",
+          "type": "string"
+         },
+         {
+          "name": "label",
+          "label": "Label",
+          "type": "string"
+         }
+        ]
+       },
+       {
+        "name": "tableCaption",
+        "label": "Table title (screen readers)",
+        "type": "string"
+       },
+       {
+        "name": "facts",
+        "label": "Facts table",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}"
+         }
+        },
+        "fields": [
+         {
+          "name": "number",
+          "label": "Number",
+          "type": "string"
+         },
+         {
+          "name": "text",
+          "label": "Text",
+          "type": "string"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "academics",
+      "label": "Programs",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "programs",
+        "label": "Program cards",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {title}"
+         }
+        },
+        "fields": [
+         {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+         },
+         {
+          "name": "grades",
+          "label": "Grades",
+          "type": "string"
+         },
+         {
+          "name": "text",
+          "label": "Text",
+          "type": "text"
+         },
+         {
+          "name": "photo",
+          "label": "Photo",
+          "type": "image",
+          "options": {
+           "media": "photos"
+          }
+         },
+         {
+          "name": "photoAlt",
+          "label": "Photo alt text",
+          "type": "string",
+          "description": "Describe the photo for people using screen readers. Leave blank only for decoration."
+         }
+        ]
+       },
+       {
+        "name": "statement",
+        "label": "Statement",
+        "type": "text"
+       },
+       {
+        "name": "subjects",
+        "label": "Subject",
+        "type": "string",
+        "list": true
+       },
+       {
+        "name": "moreLink",
+        "label": "Link link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "moreLabel",
+        "label": "Link label",
+        "type": "string"
+       }
+      ]
+     },
+     {
+      "name": "principal",
+      "label": "Principal's message",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "quote",
+        "label": "Quote",
+        "type": "text"
+       },
+       {
+        "name": "paragraphs",
+        "label": "Paragraph",
+        "type": "text",
+        "list": true
+       },
+       {
+        "name": "name",
+        "label": "Name",
+        "type": "string"
+       },
+       {
+        "name": "role",
+        "label": "Role",
+        "type": "string"
+       }
+      ]
+     },
+     {
+      "name": "community",
+      "label": "Community voices",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "moreLink",
+        "label": "Link link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "moreLabel",
+        "label": "Link label",
+        "type": "string"
+       },
+       {
+        "name": "voices",
+        "label": "Voices",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {name}"
+         }
+        },
+        "fields": [
+         {
+          "name": "quote",
+          "label": "Quote",
+          "type": "text"
+         },
+         {
+          "name": "name",
+          "label": "Name",
+          "type": "string"
+         },
+         {
+          "name": "details",
+          "label": "Class or role",
+          "type": "text",
+          "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+         },
+         {
+          "name": "link",
+          "label": "Link link",
+          "type": "string",
+          "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+         },
+         {
+          "name": "label",
+          "label": "Link label",
+          "type": "string"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "testimonials",
+      "label": "Testimonials",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "quotes",
+        "label": "Quotes",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {name}"
+         }
+        },
+        "fields": [
+         {
+          "name": "quote",
+          "label": "Quote",
+          "type": "text"
+         },
+         {
+          "name": "name",
+          "label": "Name",
+          "type": "string"
+         },
+         {
+          "name": "details",
+          "label": "Details",
+          "type": "text",
+          "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "gallery",
+      "label": "Life at Sharda photos",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "moreLink",
+        "label": "Link link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "moreLabel",
+        "label": "Link label",
+        "type": "string"
+       },
+       {
+        "name": "photo1",
+        "label": "Photo 1 (large)",
+        "type": "image",
+        "options": {
+         "media": "photos"
+        }
+       },
+       {
+        "name": "photo1Alt",
+        "label": "Photo 1 (large) alt text",
+        "type": "string",
+        "description": "Describe the photo for people using screen readers. Leave blank only for decoration."
+       },
+       {
+        "name": "caption1",
+        "label": "Photo 1 caption",
+        "type": "string"
+       },
+       {
+        "name": "note",
+        "label": "Text between photos",
+        "type": "string"
+       },
+       {
+        "name": "photo2",
+        "label": "Photo 2",
+        "type": "image",
+        "options": {
+         "media": "photos"
+        }
+       },
+       {
+        "name": "photo2Alt",
+        "label": "Photo 2 alt text",
+        "type": "string",
+        "description": "Describe the photo for people using screen readers. Leave blank only for decoration."
+       },
+       {
+        "name": "caption2",
+        "label": "Photo 2 caption",
+        "type": "string"
+       },
+       {
+        "name": "photo3",
+        "label": "Photo 3",
+        "type": "image",
+        "options": {
+         "media": "photos"
+        }
+       },
+       {
+        "name": "photo3Alt",
+        "label": "Photo 3 alt text",
+        "type": "string",
+        "description": "Describe the photo for people using screen readers. Leave blank only for decoration."
+       },
+       {
+        "name": "caption3",
+        "label": "Photo 3 caption",
+        "type": "string"
+       },
+       {
+        "name": "photo4",
+        "label": "Photo 4",
+        "type": "image",
+        "options": {
+         "media": "photos"
+        }
+       },
+       {
+        "name": "photo4Alt",
+        "label": "Photo 4 alt text",
+        "type": "string",
+        "description": "Describe the photo for people using screen readers. Leave blank only for decoration."
+       },
+       {
+        "name": "caption4",
+        "label": "Photo 4 caption",
+        "type": "string"
+       },
+       {
+        "name": "photo5",
+        "label": "Photo 5",
+        "type": "image",
+        "options": {
+         "media": "photos"
+        }
+       },
+       {
+        "name": "photo5Alt",
+        "label": "Photo 5 alt text",
+        "type": "string",
+        "description": "Describe the photo for people using screen readers. Leave blank only for decoration."
+       },
+       {
+        "name": "caption5",
+        "label": "Photo 5 caption",
+        "type": "string"
+       },
+       {
+        "name": "photo6",
+        "label": "Photo 6",
+        "type": "image",
+        "options": {
+         "media": "photos"
+        }
+       },
+       {
+        "name": "photo6Alt",
+        "label": "Photo 6 alt text",
+        "type": "string",
+        "description": "Describe the photo for people using screen readers. Leave blank only for decoration."
+       },
+       {
+        "name": "caption6",
+        "label": "Photo 6 caption",
+        "type": "string"
+       }
+      ]
+     },
+     {
+      "name": "news",
+      "label": "News and moments",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "items",
+        "label": "News stories",
+        "type": "object",
+        "description": "Each story takes its title, date, category, photos and text from the chosen album.",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {album}"
+         }
+        },
+        "fields": [
+         {
+          "name": "album",
+          "label": "Event album",
+          "type": "string",
+          "description": "Which event album to use. Albums are managed under Event albums.",
+          "options": {
+           "source": "albums"
+          }
+         }
+        ]
+       },
+       {
+        "name": "linkLabel",
+        "label": "Story link label",
+        "type": "string"
+       },
+       {
+        "name": "collage",
+        "label": "Moments photo collage",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {album}"
+         }
+        },
+        "fields": [
+         {
+          "name": "album",
+          "label": "Event album",
+          "type": "string",
+          "description": "Which event album to use. Albums are managed under Event albums.",
+          "options": {
+           "source": "albums"
+          }
+         },
+         {
+          "name": "photo",
+          "label": "Photo number in that album",
+          "type": "number"
+         }
+        ]
+       },
+       {
+        "name": "momentsTitle",
+        "label": "Gallery box heading",
+        "type": "string"
+       },
+       {
+        "name": "momentsText",
+        "label": "Gallery box text",
+        "type": "string"
+       },
+       {
+        "name": "momentsLink",
+        "label": "Gallery box button link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "momentsLabel",
+        "label": "Gallery box button label",
+        "type": "string"
+       }
+      ]
+     },
+     {
+      "name": "events",
+      "label": "Upcoming events",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "moreLink",
+        "label": "Link link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "moreLabel",
+        "label": "Link label",
+        "type": "string"
+       },
+       {
+        "name": "items",
+        "label": "Events",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {title}"
+         }
+        },
+        "fields": [
+         {
+          "name": "date",
+          "label": "Date",
+          "type": "date",
+          "options": {
+           "format": "yyyy-MM-dd"
+          }
+         },
+         {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+         },
+         {
+          "name": "details",
+          "label": "Time and place",
+          "type": "text",
+          "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "admissions",
+      "label": "Admissions",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "steps",
+        "label": "Steps",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {title}"
+         }
+        },
+        "fields": [
+         {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+         },
+         {
+          "name": "text",
+          "label": "Text",
+          "type": "text"
+         }
+        ]
+       },
+       {
+        "name": "glanceTitle",
+        "label": "At a glance heading",
+        "type": "string"
+       },
+       {
+        "name": "glanceCaption",
+        "label": "Table title (screen readers)",
+        "type": "string"
+       },
+       {
+        "name": "glance",
+        "label": "At a glance rows",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}"
+         }
+        },
+        "fields": [
+         {
+          "name": "name",
+          "label": "Name",
+          "type": "string"
+         },
+         {
+          "name": "value",
+          "label": "Value",
+          "type": "string"
+         }
+        ]
+       },
+       {
+        "name": "readyTitle",
+        "label": "Ready to apply heading",
+        "type": "string"
+       },
+       {
+        "name": "readyText",
+        "label": "Ready to apply text",
+        "type": "text"
+       },
+       {
+        "name": "visitLink",
+        "label": "Button link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "visitLabel",
+        "label": "Button label",
+        "type": "string"
+       },
+       {
+        "name": "guideLink",
+        "label": "Link link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "guideLabel",
+        "label": "Link label",
+        "type": "string"
+       }
+      ]
+     },
+     {
+      "name": "contact",
+      "label": "Visit us",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "rows",
+        "label": "Contact details",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {title}"
+         }
+        },
+        "fields": [
+         {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+         },
+         {
+          "name": "lines",
+          "label": "Line",
+          "type": "text",
+          "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there.",
+          "list": true
+         },
+         {
+          "name": "link",
+          "label": "Link link",
+          "type": "string",
+          "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+         },
+         {
+          "name": "label",
+          "label": "Link label",
+          "type": "string"
+         }
+        ]
+       },
+       {
+        "name": "place",
+        "label": "Place name",
+        "type": "string"
+       },
+       {
+        "name": "placeText",
+        "label": "Place text",
+        "type": "text"
+       },
+       {
+        "name": "directionsLink",
+        "label": "Link link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "directionsLabel",
+        "label": "Link label",
+        "type": "string"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "about",
+    "label": "About",
+    "type": "file",
+    "path": "content/pages/about.json",
+    "fields": [
+     {
+      "name": "seo",
+      "label": "Page title and search description",
+      "type": "object",
+      "fields": [
+       {
+        "name": "title",
+        "label": "Page title (browser tab)",
+        "type": "string"
+       },
+       {
+        "name": "description",
+        "label": "Search description",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "header",
+      "label": "Page banner",
+      "type": "object",
+      "fields": [
+       {
+        "name": "homeCrumb",
+        "label": "Breadcrumb: home",
+        "type": "string"
+       },
+       {
+        "name": "pageCrumb",
+        "label": "Breadcrumb: this page",
+        "type": "string"
+       },
+       {
+        "name": "title",
+        "label": "Main heading",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "photo",
+        "label": "Banner photo",
+        "type": "image",
+        "options": {
+         "media": "photos"
+        }
+       },
+       {
+        "name": "photoAlt",
+        "label": "Banner photo alt text",
+        "type": "string",
+        "description": "Describe the photo for people using screen readers. Leave blank only for decoration."
+       }
+      ]
+     },
+     {
+      "name": "tabs",
+      "label": "Tab names",
+      "type": "object",
+      "fields": [
+       {
+        "name": "contact",
+        "label": "Tab 1 name",
+        "type": "string"
+       },
+       {
+        "name": "principal",
+        "label": "Tab 2 name",
+        "type": "string"
+       },
+       {
+        "name": "admissions",
+        "label": "Tab 3 name",
+        "type": "string"
+       },
+       {
+        "name": "help",
+        "label": "Tab 4 name",
+        "type": "string"
+       },
+       {
+        "name": "testimonials",
+        "label": "Tab 5 name",
+        "type": "string"
+       }
+      ]
+     },
+     {
+      "name": "contact",
+      "label": "Contact tab",
+      "type": "object",
+      "fields": [
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "cardTitle",
+        "label": "Card heading",
+        "type": "string"
+       },
+       {
+        "name": "cardSub",
+        "label": "Card subheading",
+        "type": "string"
+       },
+       {
+        "name": "details",
+        "label": "Contact rows",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {name}"
+         }
+        },
+        "fields": [
+         {
+          "name": "name",
+          "label": "Name",
+          "type": "string"
+         },
+         {
+          "name": "value",
+          "label": "Details",
+          "type": "text",
+          "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+         }
+        ]
+       },
+       {
+        "name": "photo",
+        "label": "Photo",
+        "type": "image",
+        "options": {
+         "media": "photos"
+        }
+       },
+       {
+        "name": "photoAlt",
+        "label": "Photo alt text",
+        "type": "string",
+        "description": "Describe the photo for people using screen readers. Leave blank only for decoration."
+       },
+       {
+        "name": "photoCaption",
+        "label": "Photo caption",
+        "type": "string"
+       },
+       {
+        "name": "placeTitle",
+        "label": "Side heading",
+        "type": "string"
+       },
+       {
+        "name": "placeText",
+        "label": "Side text",
+        "type": "text"
+       },
+       {
+        "name": "branches",
+        "label": "Branches",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {name}"
+         }
+        },
+        "fields": [
+         {
+          "name": "name",
+          "label": "Branch",
+          "type": "string"
+         },
+         {
+          "name": "place",
+          "label": "Place",
+          "type": "string"
+         },
+         {
+          "name": "classes",
+          "label": "Classes",
+          "type": "string"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "principal",
+      "label": "Principal tab",
+      "type": "object",
+      "fields": [
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "name",
+        "label": "Name",
+        "type": "string"
+       },
+       {
+        "name": "role",
+        "label": "Role",
+        "type": "string"
+       },
+       {
+        "name": "quote",
+        "label": "Quote",
+        "type": "text"
+       },
+       {
+        "name": "paragraphs",
+        "label": "Paragraph",
+        "type": "text",
+        "list": true
+       },
+       {
+        "name": "details",
+        "label": "Contact rows",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {name}"
+         }
+        },
+        "fields": [
+         {
+          "name": "name",
+          "label": "Name",
+          "type": "string"
+         },
+         {
+          "name": "value",
+          "label": "Details",
+          "type": "text",
+          "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+         }
+        ]
+       },
+       {
+        "name": "appointmentLink",
+        "label": "Link link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "appointmentLabel",
+        "label": "Link label",
+        "type": "string"
+       }
+      ]
+     },
+     {
+      "name": "admissions",
+      "label": "Admission tab",
+      "type": "object",
+      "fields": [
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "glanceTitle",
+        "label": "At a glance heading",
+        "type": "string"
+       },
+       {
+        "name": "glanceText",
+        "label": "At a glance text",
+        "type": "text"
+       },
+       {
+        "name": "glanceCaption",
+        "label": "Table title (screen readers)",
+        "type": "string"
+       },
+       {
+        "name": "glance",
+        "label": "At a glance rows",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}"
+         }
+        },
+        "fields": [
+         {
+          "name": "name",
+          "label": "Name",
+          "type": "string"
+         },
+         {
+          "name": "value",
+          "label": "Value",
+          "type": "string"
+         }
+        ]
+       },
+       {
+        "name": "guideLink",
+        "label": "Button link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "guideLabel",
+        "label": "Button label",
+        "type": "string"
+       },
+       {
+        "name": "steps",
+        "label": "Steps",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {title}"
+         }
+        },
+        "fields": [
+         {
+          "name": "step",
+          "label": "Step label",
+          "type": "string"
+         },
+         {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+         },
+         {
+          "name": "text",
+          "label": "Text",
+          "type": "text"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "help",
+      "label": "Help and feedback tab",
+      "type": "object",
+      "fields": [
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "text",
+        "label": "Text",
+        "type": "text"
+       },
+       {
+        "name": "lines",
+        "label": "Phone lines",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {name}"
+         }
+        },
+        "fields": [
+         {
+          "name": "name",
+          "label": "Name",
+          "type": "string"
+         },
+         {
+          "name": "note",
+          "label": "Note",
+          "type": "string"
+         },
+         {
+          "name": "phoneLink",
+          "label": "Phone link",
+          "type": "string",
+          "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+         },
+         {
+          "name": "phoneLabel",
+          "label": "Phone label",
+          "type": "string"
+         }
+        ]
+       },
+       {
+        "name": "moreTitle",
+        "label": "Small heading",
+        "type": "string"
+       },
+       {
+        "name": "moreText",
+        "label": "Small print",
+        "type": "text",
+        "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+       },
+       {
+        "name": "formTitle",
+        "label": "Feedback form heading",
+        "type": "string"
+       },
+       {
+        "name": "formText",
+        "label": "Feedback form text",
+        "type": "text"
+       },
+       {
+        "name": "formEmail",
+        "label": "Email address the form writes to",
+        "type": "string"
+       },
+       {
+        "name": "nameLabel",
+        "label": "Name field label",
+        "type": "string"
+       },
+       {
+        "name": "namePlaceholder",
+        "label": "Name field hint",
+        "type": "string"
+       },
+       {
+        "name": "roleLabel",
+        "label": "Role field label",
+        "type": "string"
+       },
+       {
+        "name": "rolePrompt",
+        "label": "Role list first line",
+        "type": "string"
+       },
+       {
+        "name": "roles",
+        "label": "Choice",
+        "type": "string",
+        "list": true
+       },
+       {
+        "name": "emailLabel",
+        "label": "Email field label",
+        "type": "string"
+       },
+       {
+        "name": "emailPlaceholder",
+        "label": "Email field hint",
+        "type": "string"
+       },
+       {
+        "name": "topicLabel",
+        "label": "Topic field label",
+        "type": "string"
+       },
+       {
+        "name": "topicPrompt",
+        "label": "Topic list first line",
+        "type": "string"
+       },
+       {
+        "name": "topics",
+        "label": "Choice",
+        "type": "string",
+        "list": true
+       },
+       {
+        "name": "ratingLabel",
+        "label": "Rating question",
+        "type": "string"
+       },
+       {
+        "name": "messageLabel",
+        "label": "Message field label",
+        "type": "string"
+       },
+       {
+        "name": "messagePlaceholder",
+        "label": "Message field hint",
+        "type": "string"
+       },
+       {
+        "name": "send",
+        "label": "Send button label",
+        "type": "string"
+       },
+       {
+        "name": "formNote",
+        "label": "Note under the button",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "testimonials",
+      "label": "Testimonials tab",
+      "type": "object",
+      "fields": [
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "quotes",
+        "label": "Quotes",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {name}"
+         }
+        },
+        "fields": [
+         {
+          "name": "quote",
+          "label": "Quote",
+          "type": "text"
+         },
+         {
+          "name": "name",
+          "label": "Name",
+          "type": "string"
+         },
+         {
+          "name": "details",
+          "label": "Details",
+          "type": "text",
+          "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "ask",
+      "label": "Closing question strip",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "buttonLink",
+        "label": "Button link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "buttonLabel",
+        "label": "Button label",
+        "type": "string"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "academics",
+    "label": "Academics",
+    "type": "file",
+    "path": "content/pages/academics.json",
+    "fields": [
+     {
+      "name": "seo",
+      "label": "Page title and search description",
+      "type": "object",
+      "fields": [
+       {
+        "name": "title",
+        "label": "Page title (browser tab)",
+        "type": "string"
+       },
+       {
+        "name": "description",
+        "label": "Search description",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "header",
+      "label": "Page banner",
+      "type": "object",
+      "fields": [
+       {
+        "name": "homeCrumb",
+        "label": "Breadcrumb: home",
+        "type": "string"
+       },
+       {
+        "name": "pageCrumb",
+        "label": "Breadcrumb: this page",
+        "type": "string"
+       },
+       {
+        "name": "title",
+        "label": "Main heading",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "tags",
+        "label": "Tag",
+        "type": "string",
+        "list": true
+       },
+       {
+        "name": "photo",
+        "label": "Banner photo",
+        "type": "image",
+        "options": {
+         "media": "photos"
+        }
+       },
+       {
+        "name": "photoAlt",
+        "label": "Banner photo alt text",
+        "type": "string",
+        "description": "Describe the photo for people using screen readers. Leave blank only for decoration."
+       }
+      ]
+     },
+     {
+      "name": "jump",
+      "label": "On this page links",
+      "type": "object",
+      "fields": [
+       {
+        "name": "links",
+        "label": "Links",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {label}"
+         }
+        },
+        "fields": [
+         {
+          "name": "link",
+          "label": "Link link",
+          "type": "string",
+          "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+         },
+         {
+          "name": "label",
+          "label": "Link label",
+          "type": "string"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "programs",
+      "label": "Programs",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "eyebrow",
+        "label": "Small label",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "cards",
+        "label": "Stage cards",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {title}"
+         }
+        },
+        "fields": [
+         {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+         },
+         {
+          "name": "grades",
+          "label": "Classes",
+          "type": "string"
+         },
+         {
+          "name": "text",
+          "label": "Text",
+          "type": "text"
+         },
+         {
+          "name": "points",
+          "label": "Point",
+          "type": "string",
+          "list": true
+         },
+         {
+          "name": "photo",
+          "label": "Photo",
+          "type": "image",
+          "options": {
+           "media": "photos"
+          }
+         },
+         {
+          "name": "photoAlt",
+          "label": "Photo alt text",
+          "type": "string",
+          "description": "Describe the photo for people using screen readers. Leave blank only for decoration."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "philosophy",
+      "label": "How we teach",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "eyebrow",
+        "label": "Small label",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "frameworkTitle",
+        "label": "Framework heading",
+        "type": "string"
+       },
+       {
+        "name": "frameworkLabel",
+        "label": "Framework small label",
+        "type": "string"
+       },
+       {
+        "name": "frameworkText",
+        "label": "Framework text",
+        "type": "text",
+        "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+       },
+       {
+        "name": "ladderLabel",
+        "label": "Steps label",
+        "type": "string"
+       },
+       {
+        "name": "steps",
+        "label": "Step",
+        "type": "string",
+        "list": true
+       },
+       {
+        "name": "principles",
+        "label": "Principles",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {title}"
+         }
+        },
+        "fields": [
+         {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+         },
+         {
+          "name": "text",
+          "label": "Text",
+          "type": "text",
+          "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+         }
+        ]
+       },
+       {
+        "name": "quote",
+        "label": "Teacher quote",
+        "type": "text"
+       },
+       {
+        "name": "quoteName",
+        "label": "Quote by",
+        "type": "string"
+       },
+       {
+        "name": "quoteRole",
+        "label": "Their role",
+        "type": "string"
+       },
+       {
+        "name": "quoteYears",
+        "label": "Years at SPS",
+        "type": "string"
+       },
+       {
+        "name": "policyTitle",
+        "label": "Policy heading",
+        "type": "string"
+       },
+       {
+        "name": "policyLabel",
+        "label": "Policy small label",
+        "type": "string"
+       },
+       {
+        "name": "policyText",
+        "label": "Policy text",
+        "type": "text",
+        "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+       }
+      ]
+     },
+     {
+      "name": "subjects",
+      "label": "Subjects and streams",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "eyebrow",
+        "label": "Small label",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "stages",
+        "label": "Stages",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {title}"
+         }
+        },
+        "fields": [
+         {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+         },
+         {
+          "name": "tags",
+          "label": "Detail",
+          "type": "string",
+          "list": true
+         },
+         {
+          "name": "text",
+          "label": "Text",
+          "type": "text",
+          "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+         },
+         {
+          "name": "groups",
+          "label": "Subject groups",
+          "type": "object",
+          "list": {
+           "collapsible": {
+            "collapsed": true,
+            "summary": "{index}. {title}"
+           }
+          },
+          "fields": [
+           {
+            "name": "title",
+            "label": "Group name",
+            "type": "string"
+           },
+           {
+            "name": "subjects",
+            "label": "Subject",
+            "type": "string",
+            "list": true
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "name": "streams",
+        "label": "Senior streams",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {title}"
+         }
+        },
+        "fields": [
+         {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+         },
+         {
+          "name": "label",
+          "label": "Small label",
+          "type": "string"
+         },
+         {
+          "name": "subjects",
+          "label": "Subject",
+          "type": "text",
+          "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there.",
+          "list": true
+         },
+         {
+          "name": "pathsLabel",
+          "label": "Careers label",
+          "type": "string"
+         },
+         {
+          "name": "paths",
+          "label": "Careers",
+          "type": "text"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "arts",
+      "label": "Music, sports and arts",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "eyebrow",
+        "label": "Small label",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "photos",
+        "label": "Photos",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {caption}"
+         }
+        },
+        "fields": [
+         {
+          "name": "photo",
+          "label": "Photo",
+          "type": "image",
+          "options": {
+           "media": "photos"
+          }
+         },
+         {
+          "name": "photoAlt",
+          "label": "Photo alt text",
+          "type": "string",
+          "description": "Describe the photo for people using screen readers. Leave blank only for decoration."
+         },
+         {
+          "name": "caption",
+          "label": "Caption",
+          "type": "string"
+         }
+        ]
+       },
+       {
+        "name": "activities",
+        "label": "Activities",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {title}"
+         }
+        },
+        "fields": [
+         {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+         },
+         {
+          "name": "who",
+          "label": "Classes",
+          "type": "string"
+         },
+         {
+          "name": "text",
+          "label": "Text",
+          "type": "text"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "support",
+      "label": "Student support",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "eyebrow",
+        "label": "Small label",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "cards",
+        "label": "Support cards",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {title}"
+         }
+        },
+        "fields": [
+         {
+          "name": "letter",
+          "label": "Big letter",
+          "type": "string"
+         },
+         {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+         },
+         {
+          "name": "text",
+          "label": "Text",
+          "type": "text",
+          "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+         },
+         {
+          "name": "who",
+          "label": "Fact",
+          "type": "string",
+          "list": true
+         }
+        ]
+       },
+       {
+        "name": "honourTitle",
+        "label": "Honour code heading",
+        "type": "string"
+       },
+       {
+        "name": "honourLabel",
+        "label": "Honour code small label",
+        "type": "string"
+       },
+       {
+        "name": "honourText",
+        "label": "Honour code text",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "results",
+      "label": "Results",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "eyebrow",
+        "label": "Small label",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "figures",
+        "label": "Big numbers",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {label}"
+         }
+        },
+        "fields": [
+         {
+          "name": "number",
+          "label": "Number",
+          "type": "string"
+         },
+         {
+          "name": "label",
+          "label": "Label",
+          "type": "string"
+         },
+         {
+          "name": "note",
+          "label": "Small note",
+          "type": "string"
+         }
+        ]
+       },
+       {
+        "name": "boardTitle",
+        "label": "Board results heading",
+        "type": "string"
+       },
+       {
+        "name": "boardText",
+        "label": "Board results text",
+        "type": "text"
+       },
+       {
+        "name": "confirmLink",
+        "label": "First link link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "confirmLabel",
+        "label": "First link label",
+        "type": "string"
+       },
+       {
+        "name": "emailLink",
+        "label": "Second link link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "emailLabel",
+        "label": "Second link label",
+        "type": "string"
+       },
+       {
+        "name": "tableLabel",
+        "label": "Table description (screen readers)",
+        "type": "string"
+       },
+       {
+        "name": "tableCaption",
+        "label": "Table title (screen readers)",
+        "type": "string"
+       },
+       {
+        "name": "colSession",
+        "label": "Column 1 heading",
+        "type": "string"
+       },
+       {
+        "name": "colClass",
+        "label": "Column 2 heading",
+        "type": "string"
+       },
+       {
+        "name": "colAppeared",
+        "label": "Column 3 heading",
+        "type": "string"
+       },
+       {
+        "name": "colPass",
+        "label": "Column 4 heading",
+        "type": "string"
+       },
+       {
+        "name": "colAverage",
+        "label": "Column 5 heading",
+        "type": "string"
+       },
+       {
+        "name": "colHighest",
+        "label": "Column 6 heading",
+        "type": "string"
+       },
+       {
+        "name": "colToppers",
+        "label": "Column 7 heading",
+        "type": "string"
+       },
+       {
+        "name": "rows",
+        "label": "Result rows",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {session}"
+         }
+        },
+        "fields": [
+         {
+          "name": "session",
+          "label": "Session",
+          "type": "string"
+         },
+         {
+          "name": "class",
+          "label": "Class",
+          "type": "string"
+         },
+         {
+          "name": "appeared",
+          "label": "Students appeared",
+          "type": "string"
+         },
+         {
+          "name": "pass",
+          "label": "Pass rate",
+          "type": "string"
+         },
+         {
+          "name": "average",
+          "label": "School average",
+          "type": "string"
+         },
+         {
+          "name": "highest",
+          "label": "Highest",
+          "type": "string"
+         },
+         {
+          "name": "toppers",
+          "label": "Subject toppers",
+          "type": "string"
+         }
+        ]
+       },
+       {
+        "name": "destTitle",
+        "label": "Destinations heading",
+        "type": "string"
+       },
+       {
+        "name": "destText",
+        "label": "Destinations text",
+        "type": "text"
+       },
+       {
+        "name": "destinations",
+        "label": "Destinations",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {name}"
+         }
+        },
+        "fields": [
+         {
+          "name": "name",
+          "label": "College",
+          "type": "string"
+         },
+         {
+          "name": "course",
+          "label": "Course",
+          "type": "text",
+          "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+         }
+        ]
+       },
+       {
+        "name": "destNote",
+        "label": "Destinations note",
+        "type": "text"
+       },
+       {
+        "name": "statement",
+        "label": "Closing statement",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "signature",
+      "label": "Signature programs",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "eyebrow",
+        "label": "Small label",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "programs",
+        "label": "Programs",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {title}"
+         }
+        },
+        "fields": [
+         {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+         },
+         {
+          "name": "tags",
+          "label": "Tag",
+          "type": "string",
+          "list": true
+         },
+         {
+          "name": "text",
+          "label": "Text",
+          "type": "text",
+          "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+         },
+         {
+          "name": "gainLabel",
+          "label": "Gain label",
+          "type": "string"
+         },
+         {
+          "name": "gain",
+          "label": "What students gain",
+          "type": "text"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "international",
+      "label": "International faculty",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "eyebrow",
+        "label": "Small label",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "joinLabel",
+        "label": "Joining label",
+        "type": "string"
+       },
+       {
+        "name": "joinDate",
+        "label": "Joining date text",
+        "type": "string"
+       },
+       {
+        "name": "paragraphs",
+        "label": "Paragraph",
+        "type": "text",
+        "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there.",
+        "list": true
+       },
+       {
+        "name": "initials",
+        "label": "Initials",
+        "type": "string"
+       },
+       {
+        "name": "name",
+        "label": "Name",
+        "type": "string"
+       },
+       {
+        "name": "roles",
+        "label": "Line",
+        "type": "string",
+        "list": true
+       },
+       {
+        "name": "facts",
+        "label": "Profile facts",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {name}"
+         }
+        },
+        "fields": [
+         {
+          "name": "name",
+          "label": "Name",
+          "type": "string"
+         },
+         {
+          "name": "value",
+          "label": "Details",
+          "type": "text",
+          "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+         }
+        ]
+       },
+       {
+        "name": "quote",
+        "label": "Quote",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "events",
+      "label": "Academic calendar",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "eyebrow",
+        "label": "Small label",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "items",
+        "label": "Events",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {title}"
+         }
+        },
+        "fields": [
+         {
+          "name": "date",
+          "label": "Date",
+          "type": "date",
+          "options": {
+           "format": "yyyy-MM-dd"
+          }
+         },
+         {
+          "name": "type",
+          "label": "Type",
+          "type": "string"
+         },
+         {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+         },
+         {
+          "name": "details",
+          "label": "Detail",
+          "type": "string",
+          "list": true
+         },
+         {
+          "name": "text",
+          "label": "Description",
+          "type": "text"
+         },
+         {
+          "name": "audience",
+          "label": "Who it is for",
+          "type": "text",
+          "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "visit",
+      "label": "Campus visit questions",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "eyebrow",
+        "label": "Small label",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "buttonLink",
+        "label": "Button link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "buttonLabel",
+        "label": "Button label",
+        "type": "string"
+       },
+       {
+        "name": "questions",
+        "label": "Questions",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {question}"
+         }
+        },
+        "fields": [
+         {
+          "name": "question",
+          "label": "Question",
+          "type": "text"
+         },
+         {
+          "name": "hint",
+          "label": "Hint",
+          "type": "string"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "faq",
+      "label": "Questions parents ask",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "eyebrow",
+        "label": "Small label",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "items",
+        "label": "Questions",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {question}"
+         }
+        },
+        "fields": [
+         {
+          "name": "question",
+          "label": "Question",
+          "type": "string"
+         },
+         {
+          "name": "answer",
+          "label": "Answer",
+          "type": "text",
+          "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "cta",
+      "label": "Closing strip",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "titleEnd",
+        "label": "Heading, second part",
+        "type": "string"
+       },
+       {
+        "name": "buttonLink",
+        "label": "Button link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "buttonLabel",
+        "label": "Button label",
+        "type": "string"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "admissions",
+    "label": "Admissions",
+    "type": "file",
+    "path": "content/pages/admissions.json",
+    "fields": [
+     {
+      "name": "seo",
+      "label": "Page title and search description",
+      "type": "object",
+      "fields": [
+       {
+        "name": "title",
+        "label": "Page title (browser tab)",
+        "type": "string"
+       },
+       {
+        "name": "description",
+        "label": "Search description",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "header",
+      "label": "Page banner",
+      "type": "object",
+      "fields": [
+       {
+        "name": "title",
+        "label": "Main heading",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "phoneLink",
+        "label": "Button link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "phoneLabel",
+        "label": "Button label",
+        "type": "string"
+       },
+       {
+        "name": "whatsappLink",
+        "label": "Link link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "whatsappLabel",
+        "label": "Link label",
+        "type": "string"
+       },
+       {
+        "name": "photo",
+        "label": "Banner photo",
+        "type": "image",
+        "options": {
+         "media": "photos"
+        }
+       },
+       {
+        "name": "photoAlt",
+        "label": "Banner photo alt text",
+        "type": "string",
+        "description": "Describe the photo for people using screen readers. Leave blank only for decoration."
+       }
+      ]
+     },
+     {
+      "name": "bar",
+      "label": "Admissions open bar",
+      "type": "object",
+      "fields": [
+       {
+        "name": "homeCrumb",
+        "label": "Breadcrumb: home",
+        "type": "string"
+       },
+       {
+        "name": "pageCrumb",
+        "label": "Breadcrumb: this page",
+        "type": "string"
+       },
+       {
+        "name": "board",
+        "label": "Part",
+        "type": "string",
+        "list": true
+       },
+       {
+        "name": "openTitle",
+        "label": "Open notice",
+        "type": "string"
+       },
+       {
+        "name": "openFacts",
+        "label": "Part",
+        "type": "string",
+        "list": true
+       },
+       {
+        "name": "links",
+        "label": "On this page links",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {label}"
+         }
+        },
+        "fields": [
+         {
+          "name": "link",
+          "label": "Link link",
+          "type": "string",
+          "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+         },
+         {
+          "name": "label",
+          "label": "Link label",
+          "type": "string"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "why",
+      "label": "Why SPS",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "eyebrow",
+        "label": "Small label above the heading",
+        "type": "string"
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "noteLabel",
+        "label": "Note label",
+        "type": "string"
+       },
+       {
+        "name": "quote",
+        "label": "Principal's note",
+        "type": "text"
+       },
+       {
+        "name": "noteName",
+        "label": "Name",
+        "type": "string"
+       },
+       {
+        "name": "noteRole",
+        "label": "Role",
+        "type": "string"
+       },
+       {
+        "name": "reasons",
+        "label": "Reasons",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {title}"
+         }
+        },
+        "fields": [
+         {
+          "name": "photo",
+          "label": "Photo",
+          "type": "image",
+          "options": {
+           "media": "photos"
+          }
+         },
+         {
+          "name": "photoAlt",
+          "label": "Photo alt text",
+          "type": "string",
+          "description": "Describe the photo for people using screen readers. Leave blank only for decoration."
+         },
+         {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+         },
+         {
+          "name": "text",
+          "label": "Text",
+          "type": "text"
+         }
+        ]
+       },
+       {
+        "name": "footText",
+        "label": "Closing line",
+        "type": "string"
+       },
+       {
+        "name": "footLink",
+        "label": "Closing link link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "footLabel",
+        "label": "Closing link label",
+        "type": "string"
+       }
+      ]
+     },
+     {
+      "name": "process",
+      "label": "How to apply",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "eyebrow",
+        "label": "Small label above the heading",
+        "type": "string"
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "steps",
+        "label": "Steps",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {title}"
+         }
+        },
+        "fields": [
+         {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+         },
+         {
+          "name": "text",
+          "label": "Text",
+          "type": "text"
+         },
+         {
+          "name": "link",
+          "label": "Link link",
+          "type": "string",
+          "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+         },
+         {
+          "name": "label",
+          "label": "Link label",
+          "type": "string"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "age",
+      "label": "Age criteria",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "eyebrow",
+        "label": "Small label above the heading",
+        "type": "string"
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "tableCaption",
+        "label": "Table title (screen readers)",
+        "type": "string"
+       },
+       {
+        "name": "colClass",
+        "label": "Column 1 heading",
+        "type": "string"
+       },
+       {
+        "name": "colAge",
+        "label": "Column 2 heading",
+        "type": "string"
+       },
+       {
+        "name": "colCutoff",
+        "label": "Column 3 heading",
+        "type": "string"
+       },
+       {
+        "name": "colCampus",
+        "label": "Column 4 heading",
+        "type": "string"
+       },
+       {
+        "name": "colNotes",
+        "label": "Column 5 heading",
+        "type": "string"
+       },
+       {
+        "name": "rows",
+        "label": "Classes",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {class}"
+         }
+        },
+        "fields": [
+         {
+          "name": "class",
+          "label": "Class",
+          "type": "string"
+         },
+         {
+          "name": "minimumAge",
+          "label": "Minimum age",
+          "type": "string"
+         },
+         {
+          "name": "cutoff",
+          "label": "Cut-off date",
+          "type": "string"
+         },
+         {
+          "name": "campus",
+          "label": "Branch",
+          "type": "string"
+         },
+         {
+          "name": "place",
+          "label": "Place",
+          "type": "string"
+         },
+         {
+          "name": "notes",
+          "label": "Special notes",
+          "type": "text",
+          "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+         }
+        ]
+       },
+       {
+        "name": "notes",
+        "label": "Notes",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {title}"
+         }
+        },
+        "fields": [
+         {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+         },
+         {
+          "name": "text",
+          "label": "Text",
+          "type": "text",
+          "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "assessment",
+      "label": "Assessment",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "eyebrow",
+        "label": "Small label",
+        "type": "string"
+       },
+       {
+        "name": "eyebrowNote",
+        "label": "Small label, second part",
+        "type": "string"
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "groups",
+        "label": "Age groups",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {title}"
+         }
+        },
+        "fields": [
+         {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+         },
+         {
+          "name": "classes",
+          "label": "Classes",
+          "type": "string",
+          "list": true
+         },
+         {
+          "name": "asTags",
+          "label": "Show classes as small tags",
+          "type": "boolean",
+          "default": false
+         },
+         {
+          "name": "text",
+          "label": "Text",
+          "type": "text",
+          "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+         },
+         {
+          "name": "formatLabel",
+          "label": "Format label",
+          "type": "string"
+         },
+         {
+          "name": "format",
+          "label": "Line",
+          "type": "string",
+          "list": true
+         }
+        ]
+       },
+       {
+        "name": "statement",
+        "label": "Closing statement",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "visit",
+      "label": "Campus visit",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "eyebrow",
+        "label": "Small label above the heading",
+        "type": "string"
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "photos",
+        "label": "Photos",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {caption}"
+         }
+        },
+        "fields": [
+         {
+          "name": "photo",
+          "label": "Photo",
+          "type": "image",
+          "options": {
+           "media": "photos"
+          }
+         },
+         {
+          "name": "photoAlt",
+          "label": "Photo alt text",
+          "type": "string",
+          "description": "Describe the photo for people using screen readers. Leave blank only for decoration."
+         },
+         {
+          "name": "caption",
+          "label": "Caption",
+          "type": "string"
+         }
+        ]
+       },
+       {
+        "name": "tourTitle",
+        "label": "Tour heading",
+        "type": "string"
+       },
+       {
+        "name": "tourFacts",
+        "label": "Fact",
+        "type": "string",
+        "list": true
+       },
+       {
+        "name": "tour",
+        "label": "Stop",
+        "type": "string",
+        "list": true
+       },
+       {
+        "name": "officeName",
+        "label": "Office name",
+        "type": "string"
+       },
+       {
+        "name": "officeBranch",
+        "label": "Office branch",
+        "type": "string"
+       },
+       {
+        "name": "officePhone",
+        "label": "Office phone",
+        "type": "string"
+       },
+       {
+        "name": "callLink",
+        "label": "Office link link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "callLabel",
+        "label": "Office link label",
+        "type": "string"
+       },
+       {
+        "name": "bookTitle",
+        "label": "Booking heading",
+        "type": "string"
+       },
+       {
+        "name": "bookText",
+        "label": "Booking text",
+        "type": "text",
+        "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+       },
+       {
+        "name": "bookCallLink",
+        "label": "First button link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "bookCallLabel",
+        "label": "First button label",
+        "type": "string"
+       },
+       {
+        "name": "bookWhatsappLink",
+        "label": "Second button link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "bookWhatsappLabel",
+        "label": "Second button label",
+        "type": "string"
+       },
+       {
+        "name": "asksLabel",
+        "label": "Questions label",
+        "type": "string"
+       },
+       {
+        "name": "asksTitle",
+        "label": "Questions heading",
+        "type": "string"
+       },
+       {
+        "name": "questions",
+        "label": "Question",
+        "type": "string",
+        "list": true
+       }
+      ]
+     },
+     {
+      "name": "fees",
+      "label": "Fees",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "eyebrow",
+        "label": "Small label above the heading",
+        "type": "string"
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "quote",
+        "label": "Quote",
+        "type": "text"
+       },
+       {
+        "name": "cards",
+        "label": "Fee cards",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {title}"
+         }
+        },
+        "fields": [
+         {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+         },
+         {
+          "name": "text",
+          "label": "Text",
+          "type": "text"
+         },
+         {
+          "name": "points",
+          "label": "Point",
+          "type": "text",
+          "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there.",
+          "list": true
+         },
+         {
+          "name": "wide",
+          "label": "Wide card",
+          "type": "boolean",
+          "default": false
+         }
+        ]
+       },
+       {
+        "name": "closeQuote",
+        "label": "Closing quote",
+        "type": "text"
+       },
+       {
+        "name": "callLink",
+        "label": "First button link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "callLabel",
+        "label": "First button label",
+        "type": "string",
+        "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+       },
+       {
+        "name": "emailLink",
+        "label": "Second button link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "emailLabel",
+        "label": "Second button label",
+        "type": "string"
+       }
+      ]
+     },
+     {
+      "name": "after",
+      "label": "After you apply",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "eyebrow",
+        "label": "Small label above the heading",
+        "type": "string"
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "timeline",
+        "label": "Timeline",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {title}"
+         }
+        },
+        "fields": [
+         {
+          "name": "when",
+          "label": "When",
+          "type": "string"
+         },
+         {
+          "name": "title",
+          "label": "Title",
+          "type": "string"
+         },
+         {
+          "name": "text",
+          "label": "Text",
+          "type": "text"
+         }
+        ]
+       },
+       {
+        "name": "checklistLabel",
+        "label": "Checklist label",
+        "type": "string"
+       },
+       {
+        "name": "checklistTitle",
+        "label": "Checklist heading",
+        "type": "string"
+       },
+       {
+        "name": "checklistText",
+        "label": "Checklist intro",
+        "type": "text"
+       },
+       {
+        "name": "checklist",
+        "label": "Item",
+        "type": "text",
+        "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there.",
+        "list": true
+       },
+       {
+        "name": "closing",
+        "label": "Closing line",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "faq",
+      "label": "Admissions FAQ",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "eyebrow",
+        "label": "Small label",
+        "type": "string"
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text",
+        "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+       },
+       {
+        "name": "items",
+        "label": "Questions",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {question}"
+         }
+        },
+        "fields": [
+         {
+          "name": "question",
+          "label": "Question",
+          "type": "string"
+         },
+         {
+          "name": "answer",
+          "label": "Answer",
+          "type": "text",
+          "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "enquire",
+      "label": "Enquiry call to action",
+      "type": "object",
+      "fields": [
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "titleEnd",
+        "label": "Heading, second part",
+        "type": "string"
+       },
+       {
+        "name": "buttonLink",
+        "label": "Button link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "buttonLabel",
+        "label": "Button label",
+        "type": "string"
+       }
+      ]
+     },
+     {
+      "name": "widget",
+      "label": "Floating enquiry box",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "badge",
+        "label": "Badge",
+        "type": "string"
+       },
+       {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+       },
+       {
+        "name": "subtitle",
+        "label": "Title, second part",
+        "type": "string"
+       },
+       {
+        "name": "text",
+        "label": "Text",
+        "type": "string"
+       },
+       {
+        "name": "callLink",
+        "label": "First button link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "callLabel",
+        "label": "First button label",
+        "type": "string"
+       },
+       {
+        "name": "whatsappLink",
+        "label": "Second button link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "whatsappLabel",
+        "label": "Second button label",
+        "type": "string"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "events-gallery",
+    "label": "Events & Gallery",
+    "type": "file",
+    "path": "content/pages/events-gallery.json",
+    "fields": [
+     {
+      "name": "seo",
+      "label": "Page title and search description",
+      "type": "object",
+      "fields": [
+       {
+        "name": "title",
+        "label": "Page title (browser tab)",
+        "type": "string"
+       },
+       {
+        "name": "description",
+        "label": "Search description",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "schoolYear",
+      "label": "Which school year to show",
+      "type": "object",
+      "fields": [
+       {
+        "name": "year",
+        "label": "School year",
+        "type": "string",
+        "description": "Leave blank to show the school year (April to March) of the newest album. To keep showing an earlier year, type it like 2026-27. Albums from other years are kept but not shown."
+       }
+      ]
+     },
+     {
+      "name": "header",
+      "label": "Page banner",
+      "type": "object",
+      "fields": [
+       {
+        "name": "title",
+        "label": "Main heading",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Intro",
+        "type": "text"
+       },
+       {
+        "name": "albumsLabel",
+        "label": "Albums counter label",
+        "type": "string"
+       },
+       {
+        "name": "photosLabel",
+        "label": "Photos counter label",
+        "type": "string"
+       },
+       {
+        "name": "photo",
+        "label": "Banner photo",
+        "type": "image",
+        "options": {
+         "media": "photos"
+        }
+       },
+       {
+        "name": "photoAlt",
+        "label": "Banner photo alt text",
+        "type": "string",
+        "description": "Describe the photo for people using screen readers. Leave blank only for decoration."
+       }
+      ]
+     },
+     {
+      "name": "upcoming",
+      "label": "Coming up dates",
+      "type": "object",
+      "fields": [
+       {
+        "name": "visible",
+        "label": "Show this section",
+        "type": "boolean",
+        "default": true,
+        "description": "Turn off to hide the whole section on the website. Links to it in menus are removed too."
+       },
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "items",
+        "label": "Dates",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {name}"
+         }
+        },
+        "fields": [
+         {
+          "name": "date",
+          "label": "Date",
+          "type": "date",
+          "options": {
+           "format": "yyyy-MM-dd"
+          }
+         },
+         {
+          "name": "name",
+          "label": "Name",
+          "type": "string"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "notfound",
+    "label": "Page not found (404)",
+    "type": "file",
+    "path": "content/pages/404.json",
+    "fields": [
+     {
+      "name": "seo",
+      "label": "Page title and search description",
+      "type": "object",
+      "fields": [
+       {
+        "name": "title",
+        "label": "Page title (browser tab)",
+        "type": "string"
+       },
+       {
+        "name": "description",
+        "label": "Search description",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "content",
+      "label": "Message",
+      "type": "object",
+      "fields": [
+       {
+        "name": "title",
+        "label": "Heading",
+        "type": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Text",
+        "type": "string"
+       },
+       {
+        "name": "buttonLink",
+        "label": "Button link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "buttonLabel",
+        "label": "Button label",
+        "type": "string"
+       },
+       {
+        "name": "linksLabel",
+        "label": "Links list description",
+        "type": "string"
+       },
+       {
+        "name": "links",
+        "label": "Other links",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {label}"
+         }
+        },
+        "fields": [
+         {
+          "name": "link",
+          "label": "Link link",
+          "type": "string",
+          "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+         },
+         {
+          "name": "label",
+          "label": "Link label",
+          "type": "string"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "albums",
+  "label": "Event albums",
+  "type": "file",
+  "path": "content/albums.json",
+  "icon": "Image01",
+  "fields": [
+   {
+    "name": "albums",
+    "label": "Albums",
+    "type": "object",
+    "list": {
+     "collapsible": {
+      "collapsed": true,
+      "summary": "{index}. {title}"
+     }
+    },
+    "fields": [
+     {
+      "name": "id",
+      "label": "Web address name",
+      "type": "string",
+      "description": "Short name used in the web address, lowercase-with-dashes. Do not change it for existing albums."
+     },
+     {
+      "name": "title",
+      "label": "Title",
+      "type": "string"
+     },
+     {
+      "name": "cat",
+      "label": "Category",
+      "type": "select",
+      "options": {
+       "values": [
+        "Sports",
+        "Campus Life",
+        "Academic",
+        "Cultural",
+        "Community"
+       ]
+      }
+     },
+     {
+      "name": "date",
+      "label": "Date",
+      "type": "date",
+      "options": {
+       "format": "yyyy-MM-dd"
+      }
+     },
+     {
+      "name": "desc",
+      "label": "Description",
+      "type": "text"
+     },
+     {
+      "name": "photos",
+      "label": "Photos",
+      "type": "object",
+      "list": {
+       "collapsible": {
+        "collapsed": true,
+        "summary": "{index}. {alt}"
+       }
+      },
+      "fields": [
+       {
+        "name": "src",
+        "label": "Photo file",
+        "type": "image",
+        "readonly": true,
+        "description": "Set automatically when photos are processed.",
+        "options": {
+         "media": "photos"
+        }
+       },
+       {
+        "name": "thumb",
+        "label": "Thumbnail",
+        "type": "image",
+        "readonly": true,
+        "description": "Set automatically when photos are processed.",
+        "options": {
+         "media": "photos"
+        }
+       },
+       {
+        "name": "alt",
+        "label": "Alt text",
+        "type": "string",
+        "description": "Describe the photo for people using screen readers. Leave blank only for decoration."
+       },
+       {
+        "name": "w",
+        "label": "Width (px)",
+        "type": "number",
+        "readonly": true
+       },
+       {
+        "name": "h",
+        "label": "Height (px)",
+        "type": "number",
+        "readonly": true
+       }
+      ]
+     },
+     {
+      "name": "newPhotos",
+      "label": "Add photos",
+      "type": "object",
+      "description": "Upload photos here and save. A few minutes later they are resized, added to Photos above, and this list empties.",
+      "list": {
+       "collapsible": {
+        "collapsed": false,
+        "summary": "{index}. {caption}"
+       }
+      },
+      "fields": [
+       {
+        "name": "photo",
+        "label": "Photo",
+        "type": "image",
+        "options": {
+         "media": "inbox"
+        }
+       },
+       {
+        "name": "caption",
+        "label": "Caption",
+        "type": "string",
+        "description": "Describe the photo for people using screen readers. Leave blank only for decoration."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "site-settings",
+  "label": "Site settings",
+  "type": "group",
+  "icon": "Settings01",
+  "items": [
+   {
+    "name": "site",
+    "label": "Menu & footer",
+    "type": "file",
+    "path": "content/site.json",
+    "fields": [
+     {
+      "name": "crest",
+      "label": "School crest (logo)",
+      "type": "image",
+      "options": {
+       "media": "assets"
+      }
+     },
+     {
+      "name": "header",
+      "label": "Top menu",
+      "type": "object",
+      "fields": [
+       {
+        "name": "name",
+        "label": "School name",
+        "type": "string"
+       },
+       {
+        "name": "homeLabel",
+        "label": "Home link description (screen readers)",
+        "type": "string"
+       },
+       {
+        "name": "menu",
+        "label": "Menu links (also the footer's Explore list)",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {label}"
+         }
+        },
+        "fields": [
+         {
+          "name": "link",
+          "label": "Link",
+          "type": "string",
+          "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+         },
+         {
+          "name": "label",
+          "label": "Label",
+          "type": "string"
+         }
+        ]
+       },
+       {
+        "name": "buttonLink",
+        "label": "Button link",
+        "type": "string",
+        "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+       },
+       {
+        "name": "buttonLabel",
+        "label": "Button label",
+        "type": "string"
+       }
+      ]
+     },
+     {
+      "name": "footer",
+      "label": "Footer",
+      "type": "object",
+      "fields": [
+       {
+        "name": "statement",
+        "label": "Statement",
+        "type": "text"
+       },
+       {
+        "name": "crestAlt",
+        "label": "Crest alt text",
+        "type": "string"
+       },
+       {
+        "name": "motto",
+        "label": "Motto",
+        "type": "text",
+        "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+       },
+       {
+        "name": "affiliation",
+        "label": "Affiliation lines",
+        "type": "text",
+        "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+       },
+       {
+        "name": "exploreTitle",
+        "label": "First column heading",
+        "type": "string"
+       },
+       {
+        "name": "admissionsTitle",
+        "label": "Admissions column heading",
+        "type": "string"
+       },
+       {
+        "name": "admissionsLinks",
+        "label": "Admissions links",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {label}"
+         }
+        },
+        "fields": [
+         {
+          "name": "link",
+          "label": "Link",
+          "type": "string",
+          "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+         },
+         {
+          "name": "label",
+          "label": "Label",
+          "type": "string"
+         }
+        ]
+       },
+       {
+        "name": "contactTitle",
+        "label": "Contact column heading",
+        "type": "string"
+       },
+       {
+        "name": "contacts",
+        "label": "Contact details",
+        "type": "object",
+        "list": {
+         "collapsible": {
+          "collapsed": true,
+          "summary": "{index}. {label}"
+         }
+        },
+        "fields": [
+         {
+          "name": "link",
+          "label": "Link",
+          "type": "string",
+          "description": "A page on this site like admissions.html or admissions.html#fees, a section on the same page like #about, a full https:// address, or tel: / mailto: for phone and email."
+         },
+         {
+          "name": "label",
+          "label": "Label",
+          "type": "string"
+         }
+        ]
+       },
+       {
+        "name": "copyright",
+        "label": "Copyright line",
+        "type": "string"
+       },
+       {
+        "name": "seva",
+        "label": "Closing lines",
+        "type": "text",
+        "description": "You can use <em>, <strong>, <br> and <a href=...>. Keep any tags that are already there."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

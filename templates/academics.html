@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{seo.title}}</title>
+<meta name="description" content="{{seo.description}}">
+<meta name="theme-color" content="#1b4d30">
+<link rel="icon" href="{{site.crest|src}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;600&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261223">
+<link rel="stylesheet" href="academics.css?v=20261223">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+{{> header}}
+
+<main id="main">
+
+<!-- Page head: breadcrumb, headline, lead, the lab photograph. -->
+<section class="pagehead" aria-labelledby="page-title">
+  <div class="container pagehead__inner">
+    <div class="pagehead__text">
+      <nav class="ac-crumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">{{header.homeCrumb}}</a></li>
+          <li><span aria-current="page">{{header.pageCrumb}}</span></li>
+        </ol>
+      </nav>
+      <h1 id="page-title">{{header.title}}</h1>
+      <p class="lead">{{header.intro}}</p>
+      <ul class="ac-tags meta">
+        {{#each header.tags}}<li>{{this}}</li>{{|}}
+        {{/each}}
+      </ul>
+    </div>
+    <figure class="pagehead__photo">
+      {{#if header.photo}}<img src="{{header.photo|src}}" alt="{{header.photoAlt}}" width="{{header.photo|w}}" height="{{header.photo|h}}" fetchpriority="high">{{/if}}
+    </figure>
+  </div>
+</section>
+
+<nav class="ac-index" aria-label="On this page">
+  <div class="container">
+    <ul>
+      {{#each jump.links}}<li>{{#if this.label}}<a href="{{this.link|href}}">{{this.label}}</a>{{/if}}</li>{{|}}
+      {{/each}}
+    </ul>
+  </div>
+</nav>
+
+<!-- 1. Programs: three stages as rows with their photographs. -->
+{{#if programs.visible}}<section class="ac-sec ac-sec--2" id="programs" aria-labelledby="programs-title">
+  <div class="container">
+    <div class="ac-head">
+      <h2 id="programs-title">{{programs.title}}</h2>
+      <div class="ac-head__side">
+        <p class="meta">{{programs.eyebrow}}</p>
+        <p class="lead">{{programs.intro}}</p>
+      </div>
+    </div>
+    <ul class="stack" role="list">
+      {{#each programs.cards}}<li class="stack__item" style="--i: {{@i}}">
+        <article class="stack__card stack__card--{{@cycle:forest,cream,green,sand,pine,paper}}" aria-labelledby="ac-pg-{{@id:primary,secondary,senior}}">
+          <div class="stack__text">
+            <p class="stack__num" aria-hidden="true">{{@n2}}</p>
+            <h3 id="ac-pg-{{@id:primary,secondary,senior}}">{{this.title}}</h3>
+            <p class="meta">{{this.grades}}</p>
+            <p class="stack__detail">{{this.text}}</p>
+            <ul class="ac-list">
+              {{#each this.points}}<li>{{this}}</li>{{|}}
+              {{/each}}
+            </ul>
+          </div>
+          {{#if this.photo}}<img src="{{this.photo|src}}" width="{{this.photo|w}}" height="{{this.photo|h}}" alt="{{this.photoAlt}}" loading="lazy" decoding="async">{{/if}}
+        </article>
+      </li>{{|}}
+      {{/each}}
+    </ul>
+  </div>
+</section>{{/if}}
+
+<!-- 2. Philosophy: the framework as a ladder, four principles as a strip, the teacher's quote beside the policy note. -->
+{{#if philosophy.visible}}<section class="ac-sec ac-sec--1" id="philosophy" aria-labelledby="philosophy-title">
+  <div class="container">
+    <div class="ac-head">
+      <h2 id="philosophy-title">{{philosophy.title}}</h2>
+      <div class="ac-head__side">
+        <p class="meta">{{philosophy.eyebrow}}</p>
+        <p class="lead">{{philosophy.intro}}</p>
+      </div>
+    </div>
+
+    <div class="ac-framework">
+      <div class="ac-framework__text">
+        <h3>{{philosophy.frameworkTitle}}</h3>
+        <p class="meta">{{philosophy.frameworkLabel}}</p>
+        <p>{{philosophy.frameworkText|rich}}</p>
+      </div>
+      <div class="ac-ladder">
+        <p class="meta">{{philosophy.ladderLabel}}</p>
+        <ol>
+          {{#each philosophy.steps}}<li><span class="num">{{@n}}</span><span>{{this}}</span></li>{{|}}
+          {{/each}}
+        </ol>
+      </div>
+    </div>
+
+    <ul class="ac-principles">
+      {{#each philosophy.principles}}<li>
+        <p class="ac-numeral">{{@cycle:I,II,III,IV,V,VI,VII,VIII,IX,X}}</p>
+        <h4>{{this.title}}</h4>
+        <p>{{this.text|rich}}</p>
+      </li>{{|}}
+      {{/each}}
+    </ul>
+
+    <div class="ac-voice">
+      <figure class="ac-voice__quote">
+        <blockquote>{{philosophy.quote}}</blockquote>
+        <figcaption class="ac-cite">
+          <span class="ac-cite__name">{{philosophy.quoteName}}</span>
+          <span>{{philosophy.quoteRole}}</span>
+          <span>{{philosophy.quoteYears}}</span>
+        </figcaption>
+      </figure>
+      <div class="ac-voice__policy">
+        <h4>{{philosophy.policyTitle}}</h4>
+        <p class="meta">{{philosophy.policyLabel}}</p>
+        <p>{{philosophy.policyText|rich}}</p>
+      </div>
+    </div>
+  </div>
+</section>{{/if}}
+
+<!-- 3. Subjects: one row per stage with its subjects as tags, then the three senior streams. -->
+{{#if subjects.visible}}<section class="ac-sec ac-sec--2" id="subjects" aria-labelledby="subjects-title">
+  <div class="container">
+    <div class="ac-head">
+      <h2 id="subjects-title">{{subjects.title}}</h2>
+      <div class="ac-head__side">
+        <p class="meta">{{subjects.eyebrow}}</p>
+        <p class="lead">{{subjects.intro}}</p>
+      </div>
+    </div>
+
+    <div class="ac-stages">
+      {{#each subjects.stages}}<article class="ac-stage">
+        <div class="ac-stage__intro">
+          <h3>{{this.title}}</h3>
+          <p class="meta">{{#each this.tags}}<span>{{this}}</span>{{|}} {{/each}}</p>
+          <p>{{this.text|rich}}</p>
+        </div>
+        <dl class="ac-stage__blocks">
+          {{#each this.groups}}<div>
+            <dt>{{this.title}}</dt>
+            <dd><ul class="subjects">{{#each this.subjects}}<li>{{this}}</li>{{|}}{{/each}}</ul></dd>
+          </div>{{|}}
+          {{/each}}
+        </dl>
+      </article>{{|}}
+
+      {{/each}}
+    </div>
+
+    <div class="ac-streams">
+      {{#each subjects.streams}}<article>
+        <h4>{{this.title}}</h4>
+        <p class="meta">{{this.label}}</p>
+        <ul class="ac-list">
+          {{#each this.subjects}}<li>{{this|rich}}</li>{{|}}
+          {{/each}}
+        </ul>
+        <div class="ac-paths">
+          <p class="meta">{{this.pathsLabel}}</p>
+          <p>{{this.paths}}</p>
+        </div>
+      </article>{{|}}
+      {{/each}}
+    </div>
+  </div>
+</section>{{/if}}
+
+<!-- 4. Arts: four photographs in a row, eight timetabled disciplines beneath. -->
+{{#if arts.visible}}<section class="ac-sec ac-sec--1" id="arts" aria-labelledby="arts-title">
+  <div class="container">
+    <div class="ac-head">
+      <h2 id="arts-title">{{arts.title}}</h2>
+      <div class="ac-head__side">
+        <p class="meta">{{arts.eyebrow}}</p>
+        <p class="lead">{{arts.intro}}</p>
+      </div>
+    </div>
+
+    <div class="ac-photos">
+      {{#each arts.photos}}<figure>
+        {{#if this.photo}}<img src="{{this.photo|src}}" width="{{this.photo|w}}" height="{{this.photo|h}}" alt="{{this.photoAlt}}" loading="lazy" decoding="async">{{/if}}
+        <figcaption>{{this.caption}}</figcaption>
+      </figure>{{|}}
+      {{/each}}
+    </div>
+
+    <ul class="ac-rows">
+      {{#each arts.activities}}<li>
+        <h3>{{this.title}}</h3>
+        <p class="meta">{{this.who}}</p>
+        <p>{{this.text}}</p>
+      </li>{{|}}
+      {{/each}}
+    </ul>
+  </div>
+</section>{{/if}}
+
+<!-- 5. Support: a bento of six cards, then the honour code. -->
+{{#if support.visible}}<section class="ac-sec ac-sec--2" id="support" aria-labelledby="support-title">
+  <div class="container">
+    <div class="ac-head">
+      <h2 id="support-title">{{support.title}}</h2>
+      <div class="ac-head__side">
+        <p class="meta">{{support.eyebrow}}</p>
+        <p class="lead">{{support.intro}}</p>
+      </div>
+    </div>
+
+    <ul class="ac-bento">
+      {{#each support.cards}}<li class="ac-card ac-card--{{@cycle:r,g,m,p,c,w}}">
+        <p class="ac-letter">{{this.letter}}</p>
+        <h3>{{this.title}}</h3>
+        <p>{{this.text|rich}}</p>
+        <p class="meta ac-who">{{#each this.who}}<span>{{this}}</span>{{|}} {{/each}}</p>
+      </li>{{|}}
+      {{/each}}
+    </ul>
+
+    <div class="ac-honour">
+      <div class="ac-honour__head">
+        <h3>{{support.honourTitle}}</h3>
+        <p class="meta">{{support.honourLabel}}</p>
+      </div>
+      <p>{{support.honourText}}</p>
+    </div>
+  </div>
+</section>{{/if}}
+
+<!-- 6. Results: the numbers set big, the board table, the destinations, the closing line. -->
+{{#if results.visible}}<section class="ac-sec ac-sec--1" id="results" aria-labelledby="results-title">
+  <div class="container">
+    <div class="ac-head">
+      <h2 id="results-title">{{results.title}}</h2>
+      <div class="ac-head__side">
+        <p class="meta">{{results.eyebrow}}</p>
+        <p class="lead">{{results.intro}}</p>
+      </div>
+    </div>
+
+    <ul class="facts__figs ac-figs">
+      {{#each results.figures}}<li><span class="figure num">{{this.number}}</span><span class="figure__label">{{this.label}}{{#if this.note}} <span class="ac-sub">{{this.note}}</span>{{/if}}</span></li>{{|}}
+      {{/each}}
+    </ul>
+
+    <div class="ac-block">
+      <div class="ac-block__side">
+        <h3>{{results.boardTitle}}</h3>
+        <p>{{results.boardText}}</p>
+        <div class="ac-actions">
+          {{#if results.confirmLabel}}<a class="textlink" href="{{results.confirmLink|href}}">{{results.confirmLabel}}</a>{{/if}}
+          {{#if results.emailLabel}}<a class="textlink" href="{{results.emailLink|href}}">{{results.emailLabel}}</a>{{/if}}
+        </div>
+      </div>
+      <div class="ac-block__main">
+        <div class="ac-tablewrap" role="region" aria-label="{{results.tableLabel}}" tabindex="0">
+          <table class="ac-table" role="table">
+            <caption class="visually-hidden">{{results.tableCaption}}</caption>
+            <thead role="rowgroup">
+              <tr role="row"><th scope="col" role="columnheader">{{results.colSession}}</th><th scope="col" role="columnheader">{{results.colClass}}</th><th scope="col" role="columnheader">{{results.colAppeared}}</th><th scope="col" role="columnheader">{{results.colPass}}</th><th scope="col" role="columnheader">{{results.colAverage}}</th><th scope="col" role="columnheader">{{results.colHighest}}</th><th scope="col" role="columnheader">{{results.colToppers}}</th></tr>
+            </thead>
+            <tbody role="rowgroup">
+              {{#each results.rows}}<tr role="row"><td role="cell" data-label="{{results.colSession}}" class="num">{{this.session}}</td><td role="cell" data-label="{{results.colClass}}">{{this.class}}</td><td role="cell" data-label="{{results.colAppeared}}" class="num">{{this.appeared}}</td><td role="cell" data-label="{{results.colPass}}" class="num">{{this.pass}}</td><td role="cell" data-label="{{results.colAverage}}" class="num">{{this.average}}</td><td role="cell" data-label="{{results.colHighest}}" class="num">{{this.highest}}</td><td role="cell" data-label="{{results.colToppers}}" class="num">{{this.toppers}}</td></tr>{{|}}
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="ac-block">
+      <div class="ac-block__side">
+        <h3>{{results.destTitle}}</h3>
+        <p>{{results.destText}}</p>
+      </div>
+      <div class="ac-block__main">
+        <ul class="ac-dest">
+          {{#each results.destinations}}<li><span class="ac-dest__name">{{this.name}}</span><span class="meta">{{this.course|rich}}</span></li>{{|}}
+          {{/each}}
+        </ul>
+        <p class="meta ac-note">{{results.destNote}}</p>
+      </div>
+    </div>
+
+    <p class="statement ac-statement">{{results.statement}}</p>
+  </div>
+</section>{{/if}}
+
+<!-- 7. Signature: five programmes as numbered rows, what students gain set beside each. -->
+{{#if signature.visible}}<section class="ac-sec ac-sec--2" id="signature" aria-labelledby="signature-title">
+  <div class="container">
+    <div class="ac-head">
+      <h2 id="signature-title">{{signature.title}}</h2>
+      <div class="ac-head__side">
+        <p class="meta">{{signature.eyebrow}}</p>
+        <p class="lead">{{signature.intro}}</p>
+      </div>
+    </div>
+
+    <ol class="ac-sig">
+      {{#each signature.programs}}<li>
+        <p class="ac-num num">{{@n2}}</p>
+        <div class="ac-sig__main">
+          <h3>{{this.title}}</h3>
+          <p class="meta">{{#each this.tags}}<span>{{this}}</span>{{|}} {{/each}}</p>
+          <p>{{this.text|rich}}</p>
+        </div>
+        <div class="ac-sig__gain">
+          <p class="meta">{{this.gainLabel}}</p>
+          <p>{{this.gain}}</p>
+        </div>
+      </li>{{|}}
+      {{/each}}
+    </ol>
+  </div>
+</section>{{/if}}
+
+<!-- 8. International faculty: the one forest field band. -->
+{{#if international.visible}}<section class="ac-sec ac-sec--field" id="international" aria-labelledby="international-title">
+  <div class="container">
+    <div class="ac-head">
+      <h2 id="international-title">{{international.title}}</h2>
+      <div class="ac-head__side">
+        <p class="meta">{{international.eyebrow}}</p>
+        <p class="lead">{{international.intro}}</p>
+      </div>
+    </div>
+
+    <div class="ac-intl">
+      <div class="ac-intl__text">
+        <p class="meta"><span>{{international.joinLabel}}</span> <span>{{international.joinDate}}</span></p>
+        {{#each international.paragraphs}}<p>{{this|rich}}</p>{{|}}
+        {{/each}}
+      </div>
+      <div class="ac-intl__side">
+      <aside class="ac-profile" aria-label="Visiting fellow profile">
+        <div class="ac-profile__who">
+          <p class="ac-initials" aria-hidden="true">{{international.initials}}</p>
+          <div>
+            <p class="ac-profile__name">{{international.name}}</p>
+            <p class="ac-profile__role">{{#each international.roles}}<span>{{this}}</span>{{|}} {{/each}}</p>
+          </div>
+        </div>
+        <dl class="ac-profile__facts">
+          {{#each international.facts}}<div><dt>{{this.name}}</dt><dd>{{this.value|rich}}</dd></div>{{|}}
+          {{/each}}
+        </dl>
+      </aside>
+      <blockquote class="ac-intl__quote">{{international.quote}}</blockquote>
+      </div>
+    </div>
+
+  </div>
+</section>{{/if}}
+
+<!-- 9. Events: the calendar as dated rows on a card. -->
+{{#if events.visible}}<section class="ac-sec ac-sec--1" id="events" aria-labelledby="events-title">
+  <div class="container">
+    <div class="ac-head">
+      <h2 id="events-title">{{events.title}}</h2>
+      <div class="ac-head__side">
+        <p class="meta">{{events.eyebrow}}</p>
+        <p class="lead">{{events.intro}}</p>
+      </div>
+    </div>
+
+    <ul class="ac-dates">
+      {{#each events.items}}<li>
+        <time datetime="{{this.date}}"><span class="dy">{{this.date|date:DD}}</span> <span class="mo">{{this.date|date:MMM}}</span> <span class="yr">{{this.date|date:YYYY}}</span></time>
+        <div class="ac-dates__main">
+          <p class="ac-pill">{{this.type}}</p>
+          <h3>{{this.title}}</h3>
+          <p class="meta">{{#each this.details}}<span>{{this}}</span>{{|}} {{/each}}</p>
+        </div>
+        <div class="ac-dates__more">
+          <p>{{this.text}}</p>
+          <p class="meta">{{this.audience|rich}}</p>
+        </div>
+      </li>{{|}}
+      {{/each}}
+    </ul>
+  </div>
+</section>{{/if}}
+
+<!-- 10. Visit: five questions as numbered steps, with the one primary action. -->
+{{#if visit.visible}}<section class="ac-sec ac-sec--2" id="visit" aria-labelledby="visit-title">
+  <div class="container">
+    <div class="ac-head">
+      <h2 id="visit-title">{{visit.title}}</h2>
+      <div class="ac-head__side">
+        <p class="meta">{{visit.eyebrow}}</p>
+        <p class="lead">{{visit.intro}}</p>
+        <p>{{#if visit.buttonLabel}}<a class="btn" href="{{visit.buttonLink|href}}">{{visit.buttonLabel}}</a>{{/if}}</p>
+      </div>
+    </div>
+    <ol class="ac-asks">
+        {{#each visit.questions}}<li><strong>{{this.question}}</strong> <span>{{this.hint}}</span></li>{{|}}
+        {{/each}}
+      </ol>
+  </div>
+</section>{{/if}}
+
+<!-- 11. FAQ: the heading beside an accordion of eight questions. -->
+{{#if faq.visible}}<section class="ac-sec ac-sec--1" id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="ac-faq">
+      <div class="ac-faq__head">
+        <h2 id="faq-title">{{faq.title}}</h2>
+        <p class="meta">{{faq.eyebrow}}</p>
+        <p class="lead">{{faq.intro}}</p>
+      </div>
+      <div class="ac-faq__list">
+        {{#each faq.items}}<details class="nf-item"{{@openfirst}}>
+          <summary><span class="nf-sum"><span class="nf-title">{{this.question}}</span></span><svg class="nf-chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="ac-faq__a"><p>{{this.answer|rich}}</p></div>
+        </details>{{|}}
+        {{/each}}
+      </div>
+    </div>
+  </div>
+</section>{{/if}}
+
+<!-- Closing strip: the one open question. -->
+{{#if cta.visible}}<section class="ac-cta" aria-labelledby="cta-title">
+  <div class="container ac-cta__inner">
+    <h3 id="cta-title">{{cta.title}} <span>{{cta.titleEnd}}</span></h3>
+    {{#if cta.buttonLabel}}<a class="btn btn--outline" href="{{cta.buttonLink|href}}">{{cta.buttonLabel}}</a>{{/if}}
+  </div>
+</section>{{/if}}
+
+</main>
+
+{{> footer}}
+
+<script src="main.js?v=20261223" defer></script>
+</body>
+</html>

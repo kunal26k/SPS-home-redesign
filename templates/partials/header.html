@@ -1,0 +1,16 @@
+<header class="nav">
+  <nav class="nav__pill" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="{{site.header.homeLabel}}">
+      {{#if site.crest}}<img src="{{site.crest|src}}" alt="" width="{{site.crest|w}}" height="{{site.crest|h}}">{{/if}}
+      <span>{{site.header.name}}</span>
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-menu">Menu</button>
+    <div class="nav__menu" id="site-nav-menu">
+      <ul class="nav__links">
+        {{#each site.header.menu}}<li><a href="{{this.link|href}}"{{@current:this.link}}>{{this.label}}</a></li>{{|}}
+        {{/each}}
+      </ul>
+      {{#if site.header.buttonLabel}}<a class="btn btn--outline" href="{{site.header.buttonLink|href}}">{{site.header.buttonLabel}}</a>{{/if}}
+    </div>
+  </nav>
+</header>

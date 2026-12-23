@@ -58,7 +58,8 @@
   const form = document.querySelector('.fb-form');
   if (!form) return;
   const status = form.querySelector('#fb-status');
-  const to = 'contact@shardapublicschool.com';
+  // The address set in the form's action (editable in the content portal).
+  const to = (form.getAttribute('action') || '').replace(/^mailto:/, '') || 'contact@shardapublicschool.com';
   form.noValidate = true;
 
   const messages = {

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{seo.title}}</title>
+<meta name="description" content="{{seo.description}}">
+<meta name="theme-color" content="#1b4d30">
+<link rel="icon" href="{{site.crest|src}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;600&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261223">
+<link rel="stylesheet" href="admissions.css?v=20261223">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+{{> header}}
+
+<main id="main" tabindex="-1">
+
+<!-- Page head: the headline, the call to action, and the campus classroom photograph. -->
+<section class="pagehead" aria-labelledby="page-title">
+  <div class="container pagehead__inner">
+    <div class="pagehead__text">
+      <h1 id="page-title">{{header.title}}</h1>
+      <p class="lead">{{header.intro}}</p>
+      <div class="pagehead__actions">
+        {{#if header.phoneLabel}}<a class="btn" href="{{header.phoneLink|href}}">{{header.phoneLabel}}</a>{{/if}}
+        {{#if header.whatsappLabel}}<a class="textlink" href="{{header.whatsappLink|href}}">{{header.whatsappLabel}}</a>{{/if}}
+      </div>
+    </div>
+    <figure class="pagehead__photo">{{#if header.photo}}<img src="{{header.photo|src}}" alt="{{header.photoAlt}}" width="{{header.photo|w}}" height="{{header.photo|h}}" fetchpriority="high">{{/if}}</figure>
+  </div>
+</section>
+
+<!-- Open bar: where we are, what is open, and the way round the page. -->
+<div class="adm-bar" role="region" aria-label="Admissions at a glance">
+  <div class="container adm-bar__inner">
+    <nav aria-label="Breadcrumb">
+      <ol class="adm-crumbs">
+        <li><a href="index.html">{{bar.homeCrumb}}</a></li>
+        <li aria-current="page">{{bar.pageCrumb}}</li>
+      </ol>
+    </nav>
+    <p class="adm-board">{{#each bar.board}}<span>{{this}}</span>{{|}} {{/each}}</p>
+    <p class="adm-open"><strong>{{bar.openTitle}}</strong> {{#each bar.openFacts}}<span>{{this}}</span>{{|}} {{/each}}</p>
+    <nav class="adm-jump" aria-label="On this page">
+      <ul>
+        {{#each bar.links}}<li>{{#if this.label}}<a href="{{this.link|href}}">{{this.label}}</a>{{/if}}</li>{{|}}
+        {{/each}}
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<!-- Why SPS: the case in a sentence, the Principal's note, then three reasons as rows with photographs. -->
+{{#if why.visible}}<section class="adm-sec adm-why" id="why" aria-labelledby="why-title">
+  <div class="container">
+    <div class="adm-why__top">
+      <div class="adm-head">
+        <p class="adm-name">{{why.eyebrow}}</p>
+        <h2 id="why-title">{{why.title}}</h2>
+        <p class="lead">{{why.intro}}</p>
+      </div>
+      <figure class="adm-note">
+        <p class="adm-note__label">{{why.noteLabel}}</p>
+        <blockquote><p>{{why.quote}}</p></blockquote>
+        <figcaption><strong>{{why.noteName}}</strong> <span>{{why.noteRole}}</span></figcaption>
+      </figure>
+    </div>
+
+    <ul class="adm-reasons">
+      {{#each why.reasons}}<li>
+        {{#if this.photo}}<img src="{{this.photo|src}}" width="{{this.photo|w}}" height="{{this.photo|h}}" alt="{{this.photoAlt}}" loading="lazy" decoding="async">{{/if}}
+        <div class="adm-reasons__title"><span class="num">{{@n2}}</span><h3>{{this.title}}</h3></div>
+        <p class="adm-reasons__detail">{{this.text}}</p>
+      </li>{{|}}
+      {{/each}}
+    </ul>
+
+    <p class="adm-foot">{{why.footText}} {{#if why.footLabel}}<a class="textlink" href="{{why.footLink|href}}">{{why.footLabel}}</a>{{/if}}</p>
+  </div>
+</section>{{/if}}
+
+<!-- Process: four steps side by side, large numerals on a green rule. -->
+{{#if process.visible}}<section class="adm-sec adm-process" id="process" aria-labelledby="process-title">
+  <div class="container">
+    <div class="adm-head">
+      <p class="adm-name">{{process.eyebrow}}</p>
+      <h2 id="process-title">{{process.title}}</h2>
+      <p class="lead">{{process.intro}}</p>
+    </div>
+    <ol class="adm-steps">
+      {{#each process.steps}}<li>
+        <span class="adm-steps__n"><span class="visually-hidden">Step </span>{{@n}}</span>
+        <h3>{{this.title}}</h3>
+        <p>{{this.text}}</p>
+        {{#if this.label}}<a class="textlink" href="{{this.link|href}}">{{this.label}}</a>{{/if}}
+      </li>{{|}}
+      {{/each}}
+    </ol>
+  </div>
+</section>{{/if}}
+
+<!-- Age: the criteria as a facts table, then three notes. -->
+{{#if age.visible}}<section class="adm-sec adm-sec--alt adm-age" id="age" aria-labelledby="age-title">
+  <div class="container">
+    <div class="adm-head">
+      <p class="adm-name">{{age.eyebrow}}</p>
+      <h2 id="age-title">{{age.title}}</h2>
+      <p class="lead">{{age.intro}}</p>
+    </div>
+
+    <table class="adm-table">
+      <caption class="visually-hidden">{{age.tableCaption}}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{{age.colClass}}</th>
+          <th scope="col">{{age.colAge}}</th>
+          <th scope="col">{{age.colCutoff}}</th>
+          <th scope="col">{{age.colCampus}}</th>
+          <th scope="col">{{age.colNotes}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each age.rows}}<tr>
+          <th scope="row">{{this.class}}</th>
+          <td data-label="{{age.colAge}}">{{this.minimumAge}}</td>
+          <td data-label="{{age.colCutoff}}">{{this.cutoff}}</td>
+          <td data-label="{{age.colCampus}}"><span>{{this.campus}}</span> <span>{{this.place}}</span></td>
+          <td data-label="{{age.colNotes}}">{{this.notes|rich}}</td>
+        </tr>{{|}}
+        {{/each}}
+      </tbody>
+    </table>
+
+    <ul class="adm-notes">
+      {{#each age.notes}}<li>
+        <h3>{{this.title}}</h3>
+        <p>{{this.text|rich}}</p>
+      </li>{{|}}
+      {{/each}}
+    </ul>
+  </div>
+</section>{{/if}}
+
+<!-- Assessment: the one dark green band, four age groups as rows. -->
+{{#if assessment.visible}}<section class="adm-sec adm-assess" id="assessment" aria-labelledby="assessment-title">
+  <div class="container">
+    <div class="adm-head">
+      <p class="adm-name"><span>{{assessment.eyebrow}}</span> <span>{{assessment.eyebrowNote}}</span></p>
+      <h2 id="assessment-title">{{assessment.title}}</h2>
+      <p class="lead">{{assessment.intro}}</p>
+    </div>
+
+    <div class="adm-bands">
+      {{#each assessment.groups}}<article class="adm-band">
+        <div class="adm-band__who">
+          <h3>{{this.title}}</h3>{{#if this.asTags}}
+          <ul class="adm-band__classes">{{#each this.classes}}<li>{{this}}</li>{{/each}}</ul>{{else}}{{#each this.classes}}
+          <p class="adm-band__classes">{{this}}</p>{{/each}}{{/if}}
+        </div>
+        <p class="adm-band__text">{{this.text|rich}}</p>
+        <dl class="adm-band__format">
+          <dt>{{this.formatLabel}}</dt>
+          {{#each this.format}}<dd>{{this}}</dd>{{|}}
+          {{/each}}
+        </dl>
+      </article>{{|}}
+
+      {{/each}}
+    </div>
+
+    <p class="adm-statement">{{assessment.statement}}</p>
+  </div>
+</section>{{/if}}
+
+<!-- Visit: a strip of four photographs, the tour list beside the booking cards, then six questions. -->
+{{#if visit.visible}}<section class="adm-sec adm-visit" id="visit" aria-labelledby="visit-title">
+  <div class="container">
+    <div class="adm-head">
+      <p class="adm-name">{{visit.eyebrow}}</p>
+      <h2 id="visit-title">{{visit.title}}</h2>
+      <p class="lead">{{visit.intro}}</p>
+    </div>
+
+    <div class="adm-tourpics">
+      {{#each visit.photos}}<figure>{{#if this.photo}}<img src="{{this.photo|src}}" width="{{this.photo|w}}" height="{{this.photo|h}}" alt="{{this.photoAlt}}" loading="lazy" decoding="async">{{/if}}<figcaption aria-hidden="true">{{this.caption}}</figcaption></figure>{{|}}
+      {{/each}}
+    </div>
+
+    <div class="adm-tour">
+      <div class="adm-tour__covers">
+        <h3>{{visit.tourTitle}}</h3>
+        <p class="adm-tour__meta">{{#each visit.tourFacts}}<span>{{this}}</span>{{|}} {{/each}}</p>
+        <ul class="adm-tour__list">
+          {{#each visit.tour}}<li>{{this}}</li>{{|}}
+          {{/each}}
+        </ul>
+      </div>
+
+      <div class="adm-tour__side">
+        <div class="adm-card adm-office">
+          <p class="adm-office__name"><strong>{{visit.officeName}}</strong> <span>{{visit.officeBranch}}</span> <span>{{visit.officePhone}}</span></p>
+          {{#if visit.callLabel}}<a class="textlink" href="{{visit.callLink|href}}">{{visit.callLabel}}</a>{{/if}}
+        </div>
+        <div class="adm-card adm-book">
+          <h3>{{visit.bookTitle}}</h3>
+          <p>{{visit.bookText|rich}}</p>
+          <div class="adm-actions">
+            {{#if visit.bookCallLabel}}<a class="btn" href="{{visit.bookCallLink|href}}">{{visit.bookCallLabel}}</a>{{/if}}
+            {{#if visit.bookWhatsappLabel}}<a class="btn btn--outline" href="{{visit.bookWhatsappLink|href}}">{{visit.bookWhatsappLabel}}</a>{{/if}}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="adm-asks">
+      <div class="adm-asks__head">
+        <p class="adm-name">{{visit.asksLabel}}</p>
+        <h3>{{visit.asksTitle}}</h3>
+      </div>
+      <ol class="adm-asks__list">
+        {{#each visit.questions}}<li>{{this}}</li>{{|}}
+        {{/each}}
+      </ol>
+    </div>
+  </div>
+</section>{{/if}}
+
+<!-- Fees: the honest statement, then the five things to know as a grid of blocks. -->
+{{#if fees.visible}}<section class="adm-sec adm-sec--alt adm-fees" id="fees" aria-labelledby="fees-title">
+  <div class="container">
+    <div class="adm-head adm-head--split">
+      <p class="adm-name">{{fees.eyebrow}}</p>
+      <h2 id="fees-title">{{fees.title}}</h2>
+      <p class="lead">{{fees.intro}}</p>
+    </div>
+
+    <p class="adm-quote">{{fees.quote}}</p>
+
+    <div class="adm-fees__grid">
+      {{#each fees.cards}}<section class="adm-fee{{#if this.wide}} adm-fee--wide{{/if}}" aria-labelledby="fee-{{@n}}">
+        <h3 id="fee-{{@n}}">{{this.title}}</h3>
+        <p>{{this.text}}</p>{{#if this.points}}
+        <ul class="adm-fee__list">
+          {{#each this.points}}<li>{{this|rich}}</li>{{|}}
+          {{/each}}
+        </ul>{{/if}}
+      </section>{{|}}
+      {{/each}}
+    </div>
+
+    <div class="adm-fees__close">
+      <p class="adm-quote adm-quote--small">{{fees.closeQuote}}</p>
+      <div class="adm-actions">
+        {{#if fees.callLabel}}<a class="btn" href="{{fees.callLink|href}}">{{fees.callLabel|rich}}</a>{{/if}}
+        {{#if fees.emailLabel}}<a class="btn btn--outline" href="{{fees.emailLink|href}}">{{fees.emailLabel}}</a>{{/if}}
+      </div>
+    </div>
+  </div>
+</section>{{/if}}
+
+<!-- After admission: six dated steps on the left, the Day 1 checklist on a card beside them. -->
+{{#if after.visible}}<section class="adm-sec adm-after" id="after" aria-labelledby="after-title">
+  <div class="container adm-after__layout">
+    <div class="adm-head adm-after__head">
+      <p class="adm-name">{{after.eyebrow}}</p>
+      <h2 id="after-title">{{after.title}}</h2>
+      <p class="lead">{{after.intro}}</p>
+    </div>
+
+    <ol class="adm-timeline">
+      {{#each after.timeline}}<li>
+        <span class="adm-timeline__n"><span class="visually-hidden">Step </span>{{@n}}</span>
+        <div>
+          <p class="adm-timeline__when">{{this.when}}</p>
+          <h3>{{this.title}}</h3>
+          <p>{{this.text}}</p>
+        </div>
+      </li>{{|}}
+      {{/each}}
+    </ol>
+
+    <aside class="adm-card adm-checklist" aria-labelledby="checklist-title">
+      <p class="adm-name">{{after.checklistLabel}}</p>
+      <h3 id="checklist-title">{{after.checklistTitle}}</h3>
+      <p>{{after.checklistText}}</p>
+      <ul>
+        {{#each after.checklist}}<li>{{this|rich}}</li>{{|}}
+        {{/each}}
+      </ul>
+    </aside>
+
+    <p class="adm-closing">{{after.closing}}</p>
+  </div>
+</section>{{/if}}
+
+<!-- FAQ: ten questions as full-width disclosure rows; any number may be open at once. -->
+{{#if faq.visible}}<section class="adm-sec adm-sec--alt adm-faq" id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="adm-head">
+      <p class="adm-name">{{faq.eyebrow}}</p>
+      <h2 id="faq-title">{{faq.title}}</h2>
+      <p class="lead">{{faq.intro|rich:textlink}}</p>
+    </div>
+
+    <div class="adm-faq__list">
+      {{#each faq.items}}<details class="nf-item">
+        <summary><span class="nf-sum"><span class="nf-title">{{this.question}}</span></span><svg class="nf-chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="adm-answer"><p>{{this.answer|rich:textlink}}</p></div>
+      </details>{{|}}
+      {{/each}}
+    </div>
+  </div>
+</section>{{/if}}
+
+<!-- Enquire: the last word on the page, one call away. -->
+<section class="adm-enquire" id="enquire" aria-labelledby="enquire-title">
+  <div class="container adm-enquire__inner">
+    <h2 id="enquire-title">{{enquire.title}} <span>{{enquire.titleEnd}}</span></h2>
+    {{#if enquire.buttonLabel}}<a class="btn" href="{{enquire.buttonLink|href}}">{{enquire.buttonLabel}}</a>{{/if}}
+  </div>
+</section>
+
+<!-- Enquiry box: a small card, bottom right on desktop and a bar on phones; admissions.js shows and hides it. -->
+{{#if widget.visible}}<aside class="adm-stick" id="stickWidget" aria-labelledby="stick-badge">
+  <div class="adm-stick__top">
+    <p class="adm-stick__badge" id="stick-badge">{{widget.badge}}</p>
+    <button class="adm-stick__close" type="button" aria-label="Close enquiry box"><span aria-hidden="true">×</span></button>
+  </div>
+  <p class="adm-stick__title"><span>{{widget.title}}</span> <span>{{widget.subtitle}}</span></p>
+  <p class="adm-stick__text">{{widget.text}}</p>
+  <div class="adm-stick__actions">
+    {{#if widget.callLabel}}<a class="btn" href="{{widget.callLink|href}}">{{widget.callLabel}}</a>{{/if}}
+    {{#if widget.whatsappLabel}}<a class="btn btn--outline" href="{{widget.whatsappLink|href}}">{{widget.whatsappLabel}}</a>{{/if}}
+  </div>
+</aside>{{/if}}
+
+</main>
+
+
+{{> footer}}
+
+<script src="main.js?v=20261223" defer></script>
+<script src="admissions.js?v=20261223" defer></script>
+</body>
+</html>

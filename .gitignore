@@ -5,3 +5,4 @@ node_modules/
 .hallmark/*.json
 !.hallmark/log.json
 before/
+dist/

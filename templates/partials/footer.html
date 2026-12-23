@@ -1,0 +1,37 @@
+<footer class="footer">
+  <div class="container">
+    <p class="footer__statement">{{site.footer.statement}}</p>
+    <div class="footer__grid">
+      <div class="footer__brand">
+        {{#if site.crest}}<img src="{{site.crest|src}}" alt="{{site.footer.crestAlt}}" width="{{site.crest|w}}" height="{{site.crest|h}}">{{/if}}
+        <p class="footer__motto">{{site.footer.motto|rich}}</p>
+        <p class="footer__affil">{{site.footer.affiliation|rich}}</p>
+      </div>
+      <nav class="footer__col" aria-labelledby="f-explore">
+        <h3 id="f-explore">{{site.footer.exploreTitle}}</h3>
+        <ul>
+          {{#each site.header.menu}}<li><a href="{{this.link|href}}">{{this.label}}</a></li>{{|}}
+          {{/each}}
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-labelledby="f-admissions">
+        <h3 id="f-admissions">{{site.footer.admissionsTitle}}</h3>
+        <ul>
+          {{#each site.footer.admissionsLinks}}<li><a href="{{this.link|href}}">{{this.label}}</a></li>{{|}}
+          {{/each}}
+        </ul>
+      </nav>
+      <div class="footer__col">
+        <h3>{{site.footer.contactTitle}}</h3>
+        <ul>
+          {{#each site.footer.contacts}}<li><a href="{{this.link|href}}">{{this.label}}</a></li>{{|}}
+          {{/each}}
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>{{site.footer.copyright}}</p>
+      <p class="footer__seva">{{site.footer.seva|rich}}</p>
+    </div>
+  </div>
+</footer>

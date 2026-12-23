@@ -1,0 +1,86 @@
+{
+  "crest": "/assets/SPS-crest.png",
+  "header": {
+    "name": "Sharda Public School",
+    "homeLabel": "Sharda Public School, home",
+    "menu": [
+      {
+        "link": "index.html",
+        "label": "Home"
+      },
+      {
+        "link": "academics.html",
+        "label": "Academics"
+      },
+      {
+        "link": "admissions.html",
+        "label": "Admissions"
+      },
+      {
+        "link": "events-gallery.html",
+        "label": "Events & Gallery"
+      },
+      {
+        "link": "about.html",
+        "label": "About"
+      }
+    ],
+    "buttonLink": "admissions.html#enquire",
+    "buttonLabel": "Apply Now"
+  },
+  "footer": {
+    "statement": "Sharda Public School stands in the ancient Deodar forests of Almora, Uttarakhand: a school of excellence, character, and Himalayan spirit.",
+    "crestAlt": "Sharda Public School",
+    "motto": "Learn<br>Excel<br>Perform",
+    "affiliation": "CBSE Affiliated, Aff. No. 3530299<br>Almora, Uttarakhand, Est. 2001",
+    "exploreTitle": "Explore",
+    "admissionsTitle": "Admissions",
+    "admissionsLinks": [
+      {
+        "link": "admissions.html#why",
+        "label": "Why SPS"
+      },
+      {
+        "link": "admissions.html#age",
+        "label": "Age criteria"
+      },
+      {
+        "link": "admissions.html#visit",
+        "label": "Campus visit"
+      },
+      {
+        "link": "admissions.html#fees",
+        "label": "Fees"
+      },
+      {
+        "link": "admissions.html#faq",
+        "label": "Admissions FAQ"
+      }
+    ],
+    "contactTitle": "Contact",
+    "contacts": [
+      {
+        "link": "tel:+917300502640",
+        "label": "+91 73005 02640"
+      },
+      {
+        "link": "tel:+915962236611",
+        "label": "05962 236611"
+      },
+      {
+        "link": "mailto:contact@shardapublicschool.com",
+        "label": "contact@shardapublicschool.com"
+      },
+      {
+        "link": "mailto:admission@shardapublicschool.com",
+        "label": "admission@shardapublicschool.com"
+      },
+      {
+        "link": "https://wa.me/917300502640",
+        "label": "WhatsApp us"
+      }
+    ],
+    "copyright": "© 2026 Sharda Public School, Almora, Uttarakhand.",
+    "seva": "Seva Parmo Dharma<br>Service before Self"
+  }
+}

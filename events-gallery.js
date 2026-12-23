@@ -9,7 +9,9 @@
 
   const DATA = JSON.parse(dataEl.textContent);
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  const yearOf = (m) => (m >= 4 ? 2026 : 2027);
+  // The school year shown (April to March) is written on the page, for example "2026-27".
+  const startYear = parseInt((section.querySelector('.eg-year') || {}).textContent, 10) || 2026;
+  const yearOf = (m) => (m >= 4 ? startYear : startYear + 1);
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -112,18 +114,22 @@
   let opener = null;
   const pad = (n) => String(n).padStart(2, '0');
 
+  // Photo n (from 0) of an album: photos/events/<album>/NN.jpg unless the data names other files.
+  const fileOf = (id, n) => DATA[id].photos[n][3] || 'photos/events/' + id + '/' + pad(n + 1) + '.jpg';
+  const thumbOf = (id, n) => DATA[id].photos[n][4] || 'photos/events/' + id + '/' + pad(n + 1) + '-t.jpg';
+
   function show(i) {
     const photos = DATA[album.id].photos;
     at = (i + photos.length) % photos.length;
     const [alt, w, h] = photos[at];
-    const base = 'photos/events/' + album.id + '/' + pad(at + 1);
+    const file = fileOf(album.id, at);
     img.width = w;
     img.height = h;
     img.alt = alt;
-    img.src = base + '.jpg';
+    img.src = file;
     if (!img.parentNode) fig.appendChild(img);
     countV.textContent = (at + 1) + ' of ' + photos.length;
-    dl.href = base + '.jpg';
+    dl.href = file;
     dl.setAttribute('download', 'sps-' + album.id + '-' + pad(at + 1) + '.jpg');
     Array.from(strip.children).forEach((li, k) => {
       const b = li.firstChild;
@@ -150,7 +156,7 @@
       b.type = 'button';
       b.setAttribute('aria-label', 'Photo ' + (k + 1) + ' of ' + photos.length);
       const im = document.createElement('img');
-      im.src = 'photos/events/' + id + '/' + pad(k + 1) + '-t.jpg';
+      im.src = thumbOf(id, k);
       im.alt = '';
       im.width = 72;
       im.height = 48;
@@ -247,9 +253,8 @@
       const cover = mk('div', 'eg-book__cover', turn);
       cover.setAttribute('aria-hidden', 'true');
       const im = mk('img', '', cover);
-      const base = 'photos/events/' + id + '/01';
-      im.src = base + '-t.jpg';
-      im.srcset = base + '-t.jpg 480w, ' + base + '.jpg 1280w';
+      im.src = thumbOf(id, 0);
+      im.srcset = thumbOf(id, 0) + ' 480w, ' + fileOf(id, 0) + ' 1280w';
       im.sizes = '40px';
       im.alt = '';
       im.width = 480;
@@ -614,7 +619,7 @@
       say('That album could not be found.');
     }
   }
-  shelf = buildShelf();
+  if (cards.length) shelf = buildShelf(); // no albums yet: the empty message stays
   window.addEventListener('hashchange', () => fromHash(true));
   fromHash(true);
 

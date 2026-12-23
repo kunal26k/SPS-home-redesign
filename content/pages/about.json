@@ -1,0 +1,252 @@
+{
+  "seo": {
+    "title": "About: Sharda Public School",
+    "description": "Sharda Public School, Almora, a school of excellence in the Deodar forests of Uttarakhand."
+  },
+  "header": {
+    "homeCrumb": "Home",
+    "pageCrumb": "About",
+    "title": "A school of excellence in the Deodar forests of Almora.",
+    "intro": "All about Sharda Public School: how to reach us, who leads us, how admissions work, and what our families and alumni have to say.",
+    "photo": "/photos/about/banner-about.jpg",
+    "photoAlt": "The school’s brick and white senior block on the hillside under a clouded Kumaon sky"
+  },
+  "tabs": {
+    "contact": "School Contact",
+    "principal": "Principal’s Office",
+    "admissions": "How to Get Admission",
+    "help": "Help & Support",
+    "testimonials": "Testimonials"
+  },
+  "contact": {
+    "title": "Reach the front office.",
+    "intro": "Two campuses, one front office. For admissions, call or WhatsApp the admissions number, or visit the Senior Branch during office hours.",
+    "cardTitle": "Sharda Public School",
+    "cardSub": "Front Office & General Enquiries",
+    "details": [
+      {
+        "name": "Junior Branch",
+        "value": "<strong>Nursery to Class V</strong>Khatyari, Khagmara Kote,<br>Almora 263601, Uttarakhand"
+      },
+      {
+        "name": "Senior Branch",
+        "value": "<strong>Class VI to XII</strong>Near Circuit House, Dugalkhola,<br>Almora 263601, Uttarakhand<small>The admissions office is at the Senior Branch.</small>"
+      },
+      {
+        "name": "Phone",
+        "value": "<span><a href=\"tel:+917300502640\">+91 73005 02640</a>, <a href=\"tel:+915962236611\">05962 236611</a></span><small>Also <a href=\"tel:+915962236073\">05962 236073</a> and <a href=\"tel:+915962230283\">05962 230283</a></small>"
+      },
+      {
+        "name": "Email",
+        "value": "<a href=\"mailto:contact@shardapublicschool.com\">contact@shardapublicschool.com</a>"
+      },
+      {
+        "name": "Admissions",
+        "value": "<a href=\"mailto:admission@shardapublicschool.com\">admission@shardapublicschool.com</a><small>Mon to Sat, 8:30 am to 2:30 pm</small>"
+      },
+      {
+        "name": "Affiliation",
+        "value": "<strong>Central Board of Secondary Education</strong>CBSE Affiliation No. 3530299<small>Established 2001</small><small>Nursery to Class XII</small>"
+      }
+    ],
+    "photo": "/photos/about/about-hills.jpg",
+    "photoAlt": "The school campus with the Kumaon hills behind",
+    "photoCaption": "Almora, Kumaon",
+    "placeTitle": "Find us in the hills.",
+    "placeText": "Two campuses in Almora: the Junior Branch at Khatyari for Nursery to Class V, and the Senior Branch near Circuit House, Dugalkhola, for Classes VI to XII. Admissions visits are at the Senior Branch.",
+    "branches": [
+      {
+        "name": "Junior Branch",
+        "place": "Khatyari",
+        "classes": "Nursery to V"
+      },
+      {
+        "name": "Senior Branch",
+        "place": "Dugalkhola",
+        "classes": "VI to XII"
+      }
+    ]
+  },
+  "principal": {
+    "title": "A word from our Principal.",
+    "name": "Mrs. Vinita Shekhar",
+    "role": "Principal",
+    "quote": "“I assure that the doors of our Institution will always be open to both students and their parents.”",
+    "paragraphs": [
+      "It is both an honour and a privilege to serve as the Principal of Sharda Public School, an esteemed institution renowned for its commitment to excellence and its continuous efforts to establish the highest standards of education in Almora.",
+      "In addition to my goal of being an effective administrator, I aspire to be a trusted mentor, friend, philosopher, and guide to our students: someone they can rely on and trust as they grow and realise their potential in various fields of education."
+    ],
+    "details": [
+      {
+        "name": "Email",
+        "value": "<a href=\"mailto:contact@shardapublicschool.com\">contact@shardapublicschool.com</a>"
+      },
+      {
+        "name": "School Office",
+        "value": "<a href=\"tel:+915962236611\">05962 236611</a>"
+      },
+      {
+        "name": "Meetings",
+        "value": "By appointment"
+      }
+    ],
+    "appointmentLink": "mailto:contact@shardapublicschool.com",
+    "appointmentLabel": "Request an appointment"
+  },
+  "admissions": {
+    "title": "Four steps from enquiry to enrolment.",
+    "intro": "Admissions for Session 2025-26 are open from Nursery to Class XI. Age criteria, what happens on assessment day, fees and FAQs are all on the admissions page.",
+    "glanceTitle": "At a glance",
+    "glanceText": "The admissions office is at the Senior Branch, near Circuit House, Dugalkhola. Walk-ins are welcome; a call or WhatsApp lets us arrange a teacher and a class to visit.",
+    "glanceCaption": "Admissions at a glance",
+    "glance": [
+      {
+        "name": "Session",
+        "value": "2025-26"
+      },
+      {
+        "name": "Classes open",
+        "value": "Nursery to XI"
+      },
+      {
+        "name": "Office hours",
+        "value": "Mon to Sat, 8:30 to 2:30"
+      },
+      {
+        "name": "Where",
+        "value": "Senior Branch"
+      }
+    ],
+    "guideLink": "admissions.html",
+    "guideLabel": "Read the admissions guide",
+    "steps": [
+      {
+        "step": "Step One",
+        "title": "Enquiry & school visit.",
+        "text": "Visit our campus or connect with us to understand our programs and environment."
+      },
+      {
+        "step": "Step Two",
+        "title": "Registration.",
+        "text": "Collect the admission form and submit it with the required documents."
+      },
+      {
+        "step": "Step Three",
+        "title": "Interaction / assessment.",
+        "text": "A brief, age-appropriate interaction or assessment to understand class readiness."
+      },
+      {
+        "step": "Step Four",
+        "title": "Verification & confirmation.",
+        "text": "Admission is finalised after document verification and fee submission."
+      }
+    ]
+  },
+  "help": {
+    "title": "Who to call for what.",
+    "text": "Call the admissions line for anything about joining SPS, or the school office for everything else. Admissions office hours: Mon to Sat, 8:30 am to 2:30 pm.",
+    "lines": [
+      {
+        "name": "Admissions",
+        "note": "Enquiries, visits, forms; also on WhatsApp",
+        "phoneLink": "tel:+917300502640",
+        "phoneLabel": "+91 73005 02640"
+      },
+      {
+        "name": "School Office",
+        "note": "General enquiries",
+        "phoneLink": "tel:+915962236611",
+        "phoneLabel": "05962 236611"
+      },
+      {
+        "name": "School Office",
+        "note": "Alternate line",
+        "phoneLink": "tel:+915962236073",
+        "phoneLabel": "05962 236073"
+      },
+      {
+        "name": "School Office",
+        "note": "Alternate line",
+        "phoneLink": "tel:+915962230283",
+        "phoneLabel": "05962 230283"
+      }
+    ],
+    "moreTitle": "Can’t find what you need?",
+    "moreText": "Write to <a href=\"mailto:contact@shardapublicschool.com\">contact@shardapublicschool.com</a>: every email is read by a person and routed to the right office.",
+    "formTitle": "Tell us how we’re doing.",
+    "formText": "Compliments, complaints, suggestions: all of it goes to the Principal’s office and the relevant Head of School. We respond to every signed message within five working days.",
+    "formEmail": "contact@shardapublicschool.com",
+    "nameLabel": "Your name",
+    "namePlaceholder": "As you’d like us to address you",
+    "roleLabel": "You are a",
+    "rolePrompt": "Select…",
+    "roles": [
+      "Parent / Guardian",
+      "Current Student",
+      "Alumnus / Alumna",
+      "Staff Member",
+      "Prospective Family",
+      "Other"
+    ],
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "topicLabel": "Topic",
+    "topicPrompt": "Select a topic…",
+    "topics": [
+      "Academics & Curriculum",
+      "Admissions Process",
+      "Facilities & Hostel",
+      "Transport",
+      "Co-curricular & Sports",
+      "A compliment",
+      "Something else"
+    ],
+    "ratingLabel": "Overall, how would you rate your experience?",
+    "messageLabel": "Your message",
+    "messagePlaceholder": "Be as specific as you’d like: names, dates, what worked, what didn’t.",
+    "send": "Send feedback",
+    "formNote": "This opens your email app with the message ready to send to contact@shardapublicschool.com. Nothing is sent until you press send there."
+  },
+  "testimonials": {
+    "title": "Voices from our community.",
+    "intro": "Parents, students and alumni in their own words. We pick a fresh set every term: these are from the spring of 2026.",
+    "quotes": [
+      {
+        "quote": "“What sets Sharda apart isn’t the mountains, it’s how the teachers know every child. Our daughter went from anxious about Maths to leading her class quiz team in two years.”",
+        "name": "Reema & Karan Bisht",
+        "details": "Parents<br>Class VII & Class III"
+      },
+      {
+        "quote": "“The Himalayan Education programme isn’t a gimmick. Six days at base camp taught me more about leadership and patience than any classroom ever did. I miss the school every day at college.”",
+        "name": "Aarav Tiwari",
+        "details": "Alumnus<br>Class of 2024<br>IIT Roorkee"
+      },
+      {
+        "quote": "“Admissions was the most respectful process I’ve been through as a parent. No hidden fees, no donations, just a quiet conversation about what’s right for my son. That alone told me a lot about the school.”",
+        "name": "Meera Shah",
+        "details": "Parent<br>Class XI (new admit)"
+      },
+      {
+        "quote": "“Teaching here for nine years has been the steadiest, most dignified work of my career. The school protects classroom time fiercely, and that lets us actually teach.”",
+        "name": "Prof. Padmini Joshi",
+        "details": "Faculty<br>Department of Literature"
+      },
+      {
+        "quote": "“I came for the boarding and stayed for the choir. Every house sings on Founder’s Day and I still cry when I hear our school song. Sharda is a place that holds you, gently.”",
+        "name": "Saachi Negi",
+        "details": "Class XII<br>Boarder since Class VI"
+      },
+      {
+        "quote": "“We compared four schools across Uttarakhand. Sharda was the only one where the Principal sat down with us herself, asked about our son’s hobbies, and remembered his name when we visited again three months later.”",
+        "name": "Vikram Rawat",
+        "details": "Parent<br>Class IV"
+      }
+    ]
+  },
+  "ask": {
+    "visible": true,
+    "title": "Still have questions? We’d rather you ask than wonder.",
+    "buttonLink": "admissions.html#enquire",
+    "buttonLabel": "Talk to admissions"
+  }
+}

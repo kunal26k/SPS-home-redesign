@@ -1,19 +1,28 @@
 # SPS Home redesign
 
-A Hallmark full redesign of the Sharda Public School (Almora) Home page. Static HTML and CSS, no build step.
+A Hallmark full redesign of the Sharda Public School (Almora) Home page. Static HTML and CSS. The pages are built from templates and content files by a small script with no dependencies.
+
+## How it works
+
+- Edit the pages in `templates/` (shared header and footer in `templates/partials/`). There are no html pages at the repository root any more; `dist/` is generated and not committed.
+- The words, photos and links are JSON in `content/`: one file per page in `content/pages/`, the menu and footer in `content/site.json`, the event albums in `content/albums.json`.
+- Admins edit the content in the portal at https://kunal26k.github.io/SPS-home-redesign/admin/. Saves go to the `preview` branch (shown at `/preview/`, compared at `/compare/`); "Apply to live" merges it into `main`.
+- A push to `main` or `preview` runs the `site` workflow, which builds and publishes to `gh-pages`. Do not push to `gh-pages` by hand: the next build replaces it.
+- The portal's forms come from `scripts/schema.json`. After changing it (for example to add a field to a template), run `node scripts/gen-pages-yml.mjs` and `node scripts/check-pages-yml.mjs`, and commit `.pages.yml`.
 
 ## Preview
 
 ```
-python3 -m http.server
+node scripts/build.mjs
+python3 -m http.server -d dist
 ```
 
 Then open http://localhost:8000/index.html. Serve it over http: the Hairline lockers figure is an ES module and does not load from `file://` (the page still works without it).
 
 ## Files
 
-- `index.html`, `styles.css` (the Hallmark stamp, waivers and critique are the first lines), `tokens.css`, `base.css`, `main.js` (nav menu, news accordion).
-- `photos/`, `assets/`: only the owner's photographs and crest the page uses. `before/` is a local reference copy of the old site and is git-ignored.
+- `templates/index.html`, `styles.css` (the Hallmark stamp, waivers and critique are the first lines), `tokens.css`, `base.css`, `main.js` (nav menu, news accordion).
+- `photos/`, `assets/`: the owner's photographs and crest. Uploads from the portal go to `photos/` and `uploads/`. `before/` is a local reference copy of the old site and is git-ignored.
 - `vendor/hairline.js`: Hairline 0.5.1, one figure (`lockers`) beside the admission steps.
 
 ## Decisions
@@ -21,7 +30,6 @@ Then open http://localhost:8000/index.html. Serve it over http: the Hairline loc
 - Genre editorial, shape Photographic, hero Poster (swapped from the dealt Corridor), floating pill nav, statement footer.
 - Brand kept: SPS green `#1b4d30`, the crest. Paper is warm sand, Alegreya for display, Figtree for body.
 - Every fact, name, date, figure and quote is the owner's. Only lines a Hallmark copy gate names were reworded (dashes, "world-class", eyebrows, middle dots, "Read More", "All rights reserved").
-- Links to other pages point to https://kunal26k.github.io/SPS/ because this repo holds Home only.
 
 ## Credits
 

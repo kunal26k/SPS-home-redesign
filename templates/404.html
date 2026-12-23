@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{seo.title}}</title>
+<meta name="description" content="{{seo.description}}">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b4d30">
+<link rel="icon" href="{{site.crest|src}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;600&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261223">
+<link rel="stylesheet" href="404.css?v=20261223">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+{{> header}}
+
+<main id="main">
+
+<section class="pagehead" aria-labelledby="page-title">
+  <div class="container pagehead__inner">
+    <div class="pagehead__text">
+      <h1 id="page-title">{{content.title}}</h1>
+      <p class="lead">{{content.intro}}</p>
+      <div class="pagehead__actions">
+        {{#if content.buttonLabel}}<a class="btn" href="{{content.buttonLink|href}}">{{content.buttonLabel}}</a>{{/if}}
+      </div>
+      <ul class="notfound__links" aria-label="{{content.linksLabel}}">
+        {{#each content.links}}<li>{{#if this.label}}<a class="textlink" href="{{this.link|href}}">{{this.label}}</a>{{/if}}</li>{{|}}
+        {{/each}}
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+{{> footer}}
+
+<script src="main.js?v=20261223" defer></script>
+</body>
+</html>

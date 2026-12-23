@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "title": "404: This page could not be found.",
+    "description": "Sharda Public School, Almora, a school of excellence in the Deodar forests of Uttarakhand."
+  },
+  "content": {
+    "title": "Page not found",
+    "intro": "This page could not be found.",
+    "buttonLink": "index.html",
+    "buttonLabel": "Back to Home",
+    "linksLabel": "Other pages",
+    "links": [
+      {
+        "link": "academics.html",
+        "label": "Academics"
+      },
+      {
+        "link": "admissions.html",
+        "label": "Admissions"
+      },
+      {
+        "link": "events-gallery.html",
+        "label": "Events & Gallery"
+      },
+      {
+        "link": "about.html",
+        "label": "About"
+      }
+    ]
+  }
+}

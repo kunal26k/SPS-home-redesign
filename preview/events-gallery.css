@@ -1,0 +1,276 @@
+/* Hallmark · shape: Album collage (the year's albums as a photo-led grid under a month filter) · genre: editorial · theme: brand · redesign: full
+ * paper: oklch(94% 0.019 87) · accent: oklch(37.76% 0.0735 155) · display: Alegreya · body: Figtree · hero: Page head · nav: floating pill (as Home) · footer: statement (as Home) · signature: a collage of real album covers in 7/5 and 4/4/4 rows, each a photograph first with its title, date and count beneath
+ * axes: mid/roman-serif/chromatic-green · posture: Restrained · job: browse (find an event and look through its photographs) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a filter over a card grid is a familiar gallery shape; the rhythm of 7/5 and 4/4/4 rows, the real photographs at large size and the hairline-ruled captions keep it from reading as a default grid */
+/* Hallmark · reworded "Events & Gallery — Sharda Public School" to "Events & Gallery: Sharda Public School" · 19 names the dash used as a separator */
+/* Hallmark · reworded "Sharda Public School, Almora — a school of excellence" to "Sharda Public School, Almora, a school of excellence" · 19 names the dash used as a separator, and the comma matches Home's description */
+/* Hallmark · reworded "2026–27" to "2026-27" in the stats and the year label · 19 names the en dash in copy; the hyphen matches Home's "2025-26" */
+/* Hallmark · reworded "Albums · 2026–27" to "Albums" and "2026-27" as two elements · 52 names the middle-dot joined meta string */
+/* Hallmark · reworded "15 albums · 185 photos" to "15 albums" and "185 photos" as two elements · 52 names the middle-dot joined meta string */
+/* Hallmark · reworded "15 Sep 2026" card date with the "NEW" tag to a date element and a "New" tag element, the tag set in sentence case · tracked or all-capital labels are not allowed */
+/* Hallmark · dropped the eyebrow "Events & Gallery" above the heading · it repeats the page name already in the nav and the title; no eyebrows are allowed */
+/* Hallmark · dropped the italic em around "moments" in "A year of moments at SPS" · one italic word inside a roman heading is not allowed; the words are unchanged */
+/* Hallmark · dropped the "← All events" back button label of the old album screen · the viewer is a dialog with a labelled Close button instead, and an arrow glued to the label is not allowed */
+/* Hallmark · dropped the second copy of each category (the old cover badge and the old meta line both said "Sports") · each card shows the category once, as a chip on the photograph */
+/* Hallmark · waive 83 · a photo gallery's job is the photographs: the owner's 15 album covers are the content and cannot be cut to a quarter of the page · explicit request in the page brief from the owner */
+/* Hallmark · dropped _next/static/chunks · the Next.js runtime scripts are not part of this static page, which carries its own small events-gallery.js */
+/* Hallmark · answered gallery motion · albums are a 3D bookshelf (transform and opacity only, reduced motion opens flat) at the owner's request, ported from the beUI Bookshelf component on 21st.dev; sound is opt-in and off by default */
+
+/* ---------- Page head (shared across the inner pages) ---------- */
+.pagehead { padding-top: calc(var(--space-2xl) + var(--space-md) + var(--v-lg)); padding-bottom: var(--v-3xl); }
+.pagehead__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--v-xl); align-items: end; }
+.pagehead__text { grid-column: 1 / 7; display: grid; gap: var(--v-lg); }
+.pagehead h1 { font-size: var(--text-display-s); max-width: 16ch; }
+.pagehead__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--v-md) var(--space-lg); }
+.pagehead__photo { grid-column: 7 / 13; }
+.pagehead__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-img); outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
+@media (max-width: 60rem) { .pagehead__text, .pagehead__photo { grid-column: 1 / -1; } }
+
+/* The year in two numbers, ruled the way Home's facts are. */
+.eg-stats { display: flex; flex-wrap: wrap; border-top: 2px solid var(--color-accent); }
+.eg-stats li { display: grid; align-content: start; gap: var(--v-3xs); padding: var(--v-md) var(--space-xl) 0 0; }
+.eg-stats li + li { padding-left: var(--space-xl); border-left: 1px solid var(--color-rule); }
+.eg-stats .figure { font-size: var(--text-3xl); font-variant-numeric: tabular-nums; }
+.eg-stats__label { color: var(--color-ink-2); }
+.eg-stats__sub { font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); }
+
+/* ---------- Albums ---------- */
+.eg { padding-block: var(--v-3xl); background: var(--color-paper-2); }
+
+/* Coming up: the school's next fixed dates, shown by script only when a date is still ahead. */
+.eg-upcoming { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--v-sm) var(--space-xl); margin-bottom: var(--v-xl); padding-bottom: var(--v-lg); border-bottom: 1px solid var(--color-rule); }
+.eg-upcoming__label { font: 600 var(--text-title)/1.2 var(--font-display); letter-spacing: var(--tracking-display); }
+.eg-upcoming__list { display: flex; flex-wrap: wrap; gap: var(--v-sm) var(--space-xl); }
+.eg-upcoming__list li { display: flex; align-items: baseline; gap: var(--space-sm); }
+.eg-upcoming time { display: inline-flex; align-items: baseline; gap: var(--space-2xs); }
+.eg-upcoming__d { font: 600 var(--text-2xl)/1 var(--font-display); font-feature-settings: "lnum", "tnum"; color: var(--color-accent); }
+.eg-upcoming__m { font-size: var(--text-sm); color: var(--color-muted); }
+
+.eg-note { margin-bottom: var(--v-lg); padding: var(--v-sm) var(--space-md); border-radius: var(--radius-img); background: var(--color-card); box-shadow: var(--shadow-card); max-width: none; }
+
+/* Month filter: twelve months, April to March. Months without albums stay in the row, quiet. */
+html:not(.js) .eg-filter { display: none; }
+.eg-filter { display: grid; gap: var(--v-sm); margin-bottom: var(--v-lg); }
+.eg-year { font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); }
+.eg-tabs { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.eg-tab { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-md); border: 1px solid var(--color-rule); border-radius: var(--radius-pill); background: transparent; color: var(--color-ink); font: 600 var(--text-md)/1 var(--font-body); white-space: nowrap; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.eg-tab:hover { background: var(--color-paper-3); }
+.eg-tab:active { transform: translateY(1px); }
+.eg-tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+.eg-tab__n { font-weight: 400; font-size: var(--text-sm); color: var(--color-muted); }
+.eg-tab[aria-selected="true"] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.eg-tab[aria-selected="true"] .eg-tab__n { color: var(--color-accent-ink); }
+.eg-tab[aria-selected="true"]:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+.eg-tab.is-empty { border-style: dashed; color: var(--color-muted); font-weight: 400; }
+.eg-tab.is-empty[aria-selected="true"] { background: var(--color-card); border-color: var(--color-ink); border-style: solid; color: var(--color-ink); font-weight: 600; }
+.eg-tab.is-empty[aria-selected="true"]:hover { background: var(--color-card); border-color: var(--color-ink); }
+@media (max-width: 60rem) {
+  .eg-tabs { flex-wrap: nowrap; overflow-x: auto; padding: var(--space-2xs); margin: calc(-1 * var(--space-2xs)); scrollbar-width: thin; }
+}
+
+.eg-panel:focus-visible { outline-offset: 8px; }
+.eg-panelhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--v-xs) var(--space-lg); padding-bottom: var(--v-md); margin-bottom: var(--v-lg); border-bottom: 1px solid var(--color-rule); }
+.eg-panelmeta { display: flex; flex-wrap: wrap; gap: var(--v-xs) var(--space-lg); font-size: var(--text-md); color: var(--color-ink-2); max-width: none; }
+
+/* The collage: rows of 7 + 5, then 4 + 4 + 4, then 5 + 7, then 4 + 4 + 4, repeating. */
+.eg-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--v-sm) var(--gap-columns); }
+.eg-card { position: relative; display: flex; flex-direction: column; gap: var(--v-xs); min-width: 0; grid-column: span 4; --eg-h: 16rem; scroll-margin-top: var(--space-3xl); }
+.eg-card:nth-child(10n + 1), .eg-card:nth-child(10n + 7) { grid-column: span 7; --eg-h: 24rem; }
+.eg-card:nth-child(10n + 2), .eg-card:nth-child(10n + 6) { grid-column: span 5; --eg-h: 24rem; }
+.eg-card[hidden] { display: none; }
+
+.eg-card__media { position: relative; height: var(--eg-h); overflow: hidden; border-radius: var(--radius-img); background: var(--color-paper-3); transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+.eg-card__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; border-radius: var(--radius-img); outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
+.eg-card:hover .eg-card__media { transform: translateY(calc(-1 * var(--space-2xs))); box-shadow: var(--shadow-card); }
+.eg-card__cat { position: absolute; left: var(--space-sm); bottom: var(--space-sm); padding: var(--v-2xs) var(--space-sm); border-radius: var(--radius-img); background: var(--color-card); font-size: var(--text-sm); line-height: 1.4; }
+.eg-card__body { display: grid; gap: var(--v-3xs); }
+.eg-card__title { font: 600 var(--text-title)/1.2 var(--font-display); letter-spacing: var(--tracking-display); }
+.eg-card__link { text-decoration: none; }
+.eg-card__link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-img); }
+.eg-card:hover .eg-card__link { color: var(--color-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.eg-card__link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.eg-card:has(.eg-card__link:focus-visible) .eg-card__media { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.eg-card__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--v-3xs) var(--space-md); font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); max-width: none; }
+.eg-card__new { padding: 0 var(--space-xs); border-radius: var(--radius-img); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; }
+
+/* Empty month: said plainly, with a way back. */
+.eg-empty { display: grid; gap: var(--v-sm); justify-items: start; padding-block: var(--v-xl); border-top: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); }
+.eg-empty__title { font: 600 var(--text-xl)/1.2 var(--font-display); letter-spacing: var(--tracking-display); max-width: none; }
+.eg-empty__text { color: var(--color-ink-2); }
+.eg-empty__back { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; cursor: pointer; }
+.eg-empty__back:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.eg-empty[hidden] { display: none; }
+
+/* ---------- Viewer: a modal dialog on the deep ink ground ---------- */
+html:has(.eg-viewer[open]) { overflow: hidden; }
+.eg-viewer { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--color-ink); color: var(--color-paper); --color-focus: var(--color-focus-on-field); }
+.eg-viewer:not([open]) { display: none; }
+.eg-viewer::backdrop { background: color-mix(in oklab, var(--color-ink) 88%, transparent); }
+.eg-viewer__inner { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; gap: var(--space-md); padding: var(--v-md) var(--gutter) var(--v-md); }
+.eg-viewer__bar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: start; column-gap: var(--space-lg); }
+.eg-viewer__head { display: grid; gap: var(--space-3xs); min-width: 0; }
+.eg-viewer__title { font: 600 var(--text-xl)/1.15 var(--font-display); letter-spacing: var(--tracking-display); max-width: none; }
+.eg-viewer__desc { font-size: var(--text-sm); line-height: 1.45; color: var(--color-on-field-2); max-width: 70ch; }
+.eg-viewer__meta { display: flex; flex-wrap: wrap; gap: var(--v-3xs) var(--space-md); font-size: var(--text-sm); line-height: 1.4; color: var(--color-on-field-2); max-width: none; }
+.eg-viewer__count { align-self: center; font-size: var(--text-md); white-space: nowrap; max-width: none; }
+
+.eg-vbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 var(--space-lg); border: 1px solid var(--color-on-field); border-radius: var(--radius-pill); background: transparent; color: var(--color-on-field); font: 600 var(--text-md)/1 var(--font-body); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.eg-vbtn--icon { padding: 0; width: 48px; height: 48px; }
+.eg-vbtn:hover { background: var(--color-on-field); color: var(--color-ink); }
+.eg-vbtn:active { transform: translateY(1px); }
+.eg-vbtn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+.eg-vbtn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+.eg-viewer__stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "prev fig next"; align-items: center; column-gap: var(--space-lg); min-height: 0; }
+.eg-viewer__prev { grid-area: prev; }
+.eg-viewer__next { grid-area: next; }
+.eg-viewer__fig { grid-area: fig; align-self: stretch; min-height: 0; min-width: 0; display: grid; }
+.eg-viewer__img { width: 100%; height: 100%; min-height: 0; object-fit: contain; border-radius: var(--radius-img); }
+
+.eg-viewer__foot { display: flex; align-items: center; gap: var(--space-lg); min-width: 0; }
+.eg-viewer__strip { display: flex; gap: var(--space-xs); flex: 1 1 0; min-width: 0; overflow-x: auto; padding: var(--space-2xs); scrollbar-width: thin; }
+.eg-viewer__strip button { flex: 0 0 auto; width: 72px; height: 48px; padding: 0; border: 2px solid transparent; border-radius: var(--radius-img); background: none; overflow: hidden; cursor: pointer; opacity: 0.7; transition: opacity var(--dur-short) var(--ease-out); }
+.eg-viewer__strip button:hover { opacity: 1; }
+.eg-viewer__strip button[aria-current="true"] { opacity: 1; border-color: var(--color-paper); }
+.eg-viewer__strip button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+.eg-viewer__strip img { width: 100%; height: 100%; object-fit: cover; }
+.eg-viewer__dl { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--color-on-field); }
+.eg-viewer__dl:hover { color: var(--color-on-field-2); }
+.eg-viewer__dl:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+@media (max-width: 60rem) {
+  .eg-grid { gap: var(--v-sm) var(--gap-columns); }
+  .eg-card, .eg-card:nth-child(n) { grid-column: span 6; --eg-h: 14rem; }
+  .eg-viewer__inner { padding-inline: var(--gutter); }
+  .eg-viewer__stage { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "fig fig" "prev next"; row-gap: var(--v-md); align-items: stretch; }
+  .eg-viewer__prev { justify-self: start; }
+  .eg-viewer__next { justify-self: end; }
+  .eg-viewer__stage .eg-vbtn--icon { align-self: center; }
+}
+@media (max-width: 40rem) {
+  .eg-card, .eg-card:nth-child(n) { grid-column: 1 / -1; --eg-h: 15rem; }
+  .eg-stats li { padding-right: var(--space-lg); }
+  .eg-stats li + li { padding-left: var(--space-lg); }
+  .eg-viewer__bar { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--v-sm); }
+  .eg-viewer__count { grid-column: 1; grid-row: 2; }
+  .eg-viewer__close { grid-column: 2; grid-row: 1; }
+  .eg-viewer__desc { display: none; }
+  .eg-viewer__foot { gap: var(--space-sm); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eg-tab, .eg-vbtn, .eg-card__media, .eg-viewer__strip button { transition: none; }
+  .eg-card:hover .eg-card__media { transform: none; }
+}
+
+/* ---------- Albums as a bookshelf (script adds .is-shelf; without it the card grid above is the page) ---------- */
+.eg.is-shelf .eg-grid { display: none; }
+.eg.is-shelf .eg-panelhead { margin-bottom: var(--v-md); }
+.eg.is-shelf .eg-filter { margin-bottom: 0; gap: var(--v-2xs); }
+
+/* Month chips as shelf label plates */
+.eg.is-shelf .eg-tabs { gap: var(--space-2xs); }
+.eg.is-shelf .eg-tab { min-height: 44px; padding: 0 var(--space-sm); border: 1px solid var(--color-rule); border-bottom-width: 2px; border-radius: 3px; background: var(--color-paper-3); color: var(--color-ink); font-size: var(--text-sm); font-weight: 600; }
+.eg.is-shelf .eg-tab:hover { background: color-mix(in oklab, var(--color-ink) 8%, var(--color-paper-3)); }
+.eg.is-shelf .eg-tab__n { color: var(--color-ink-2); }
+.eg.is-shelf .eg-tab.is-empty, .eg.is-shelf .eg-tab.is-empty:hover { background: transparent; border-style: dashed; color: var(--color-muted); font-weight: 400; }
+.eg.is-shelf .eg-tab[aria-selected="true"], .eg.is-shelf .eg-tab.is-empty[aria-selected="true"] { background: var(--color-field); border: 1px solid var(--color-field); border-bottom-width: 2px; border-style: solid; color: var(--color-on-field); font-weight: 600; }
+.eg.is-shelf .eg-tab[aria-selected="true"] .eg-tab__n { color: var(--color-on-field-2); }
+.eg.is-shelf .eg-tab[aria-selected="true"]:hover { background: var(--color-field-2); border-color: var(--color-field-2); }
+
+.eg-shelf { --eg-book-h: clamp(340px, calc(70svh - var(--space-xl)), 760px); --cover: 231px; position: relative; margin-top: var(--v-xs); padding-top: var(--v-sm); }
+.eg-shelf[hidden] { display: none; }
+.eg-shelf__back { position: absolute; inset: 0 0 8px; border-radius: 4px 4px 0 0; background: linear-gradient(to bottom, color-mix(in oklab, var(--color-ink) 9%, transparent), color-mix(in oklab, var(--color-ink) 2%, transparent) 38%, transparent); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-ink) 12%, transparent); pointer-events: none; }
+.eg-shelf__plank { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; border-radius: 2px; background: linear-gradient(to bottom, color-mix(in oklab, var(--color-field-2) 78%, var(--color-paper)) 0 8px, var(--color-field) 8px 100%); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-paper) 30%, transparent), 0 10px 16px -8px color-mix(in oklab, var(--color-ink) 50%, transparent); pointer-events: none; }
+.eg-shelf__scroll { position: relative; overflow-x: auto; overflow-y: hidden; padding: var(--space-lg) var(--space-sm) var(--space-xs); scrollbar-width: thin; overscroll-behavior-x: contain; }
+.eg-shelf__scroll.is-fit { overflow-x: hidden; }
+.eg-shelf__row { position: relative; margin-inline: auto; height: var(--eg-book-h); perspective: 1600px; list-style: none; padding: 0; }
+
+.eg-book { position: absolute; left: 0; top: 0; width: var(--t); height: var(--eg-book-h); transform: translateX(var(--x, 0px)); transform-style: preserve-3d; z-index: 1; }
+.eg-book[hidden] { display: none; }
+.eg-book.is-closing { z-index: 2; }
+.eg-book.is-open { z-index: 3; }
+.eg-shelf.is-ready .eg-book { transition: transform 0.5s var(--ease-out); }
+.eg-book__lift, .eg-book__tilt, .eg-book__turn { position: absolute; inset: 0; transform-style: preserve-3d; }
+/* The 3D wrappers never take the pointer: a lifted, tipped book would otherwise hide most of its own button behind them */
+.eg-book, .eg-book__lift, .eg-book__tilt, .eg-book__turn { pointer-events: none; }
+.eg-book__btn { pointer-events: auto; }
+.eg-book__lift { transform-origin: 50% 100% 0; transition: transform 0.3s var(--ease-out); }
+.eg-book__tilt { transform-origin: calc(var(--cover) / 2) 50% 0; transition: transform 0.4s var(--ease-out); }
+.eg-book__turn { transform-origin: calc(var(--t) / 2) 50% calc(var(--cover) / -2); transition: transform 0.5s var(--ease-out); }
+.eg-book.is-closing .eg-book__lift { transition: transform 0.42s var(--ease-out) 0.25s; }
+.eg-book.is-open .eg-book__lift { transform: translateZ(40px); transition: transform 0.42s var(--ease-out); }
+.eg-book.is-open .eg-book__tilt { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.eg-book.is-open .eg-book__turn { transform: translateX(calc((var(--cover) - var(--t)) / 2)) translateZ(calc((var(--cover) - var(--t)) / 2)) rotateY(-90deg); transition: transform 0.5s var(--ease-out) 0.08s; }
+@media (hover: hover) and (pointer: fine) {
+  .eg-book:not(.is-open):hover .eg-book__lift { transform: translateY(-8px) translateZ(10px) rotateX(5deg); }
+}
+
+.eg-book__spine { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: var(--space-xs); width: var(--t); height: 100%; padding: var(--space-lg) 0; border: 0; border-radius: 3px; background-color: var(--cloth); background-image: linear-gradient(90deg, color-mix(in oklab, var(--color-ink) 30%, transparent) 0, transparent 16%, color-mix(in oklab, var(--color-paper) 18%, transparent) 38%, transparent 62%, color-mix(in oklab, var(--color-ink) 26%, transparent) 100%); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-ink) 16%, transparent), 1px 0 2px color-mix(in oklab, var(--color-ink) 22%, transparent); color: var(--cloth-ink); overflow: hidden; text-transform: none; letter-spacing: 0; pointer-events: none; }
+.eg-book__btn { position: absolute; left: 0; top: 0; width: var(--t); height: 100%; margin: 0; padding: 0; border: 0; border-radius: 3px; background: transparent; cursor: pointer; }
+.eg-book__spine::before, .eg-book__spine::after { content: ""; position: absolute; left: 18%; right: 18%; height: 1px; background: currentColor; opacity: 0.3; }
+.eg-book__spine::before { top: 12px; }
+.eg-book__spine::after { bottom: 12px; }
+.eg-book__stitle { flex: 0 1 auto; min-height: 0; max-height: 100%; writing-mode: vertical-rl; text-orientation: mixed; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 600 var(--fs, 16px)/1.15 var(--font-display); letter-spacing: 0; text-transform: none; }
+.eg-book__scat { flex: none; writing-mode: vertical-rl; white-space: nowrap; font: 500 12px/1.2 var(--font-body); letter-spacing: 0; text-transform: none; }
+.eg-book__btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.eg-book.is-open .eg-book__btn:focus-visible { outline: 0; }
+.eg-book__shade { position: absolute; inset: 0; background: var(--color-ink); pointer-events: none; }
+.eg-book__spine .eg-book__shade { opacity: 0; transition: opacity 0.5s var(--ease-out); }
+.eg-book.is-open .eg-book__spine .eg-book__shade { opacity: 0.5; transition-delay: 0.08s; }
+
+.eg-book__cover { position: absolute; left: 0; top: 0; width: var(--cover); height: 100%; transform: translateX(var(--t)) rotateY(90deg); transform-origin: 0 50%; backface-visibility: hidden; overflow: hidden; border-radius: 2px 4px 4px 2px; background: var(--color-paper-3); pointer-events: none; }
+.eg-book.is-open .eg-book__cover { pointer-events: auto; cursor: pointer; }
+.eg-book__cover img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.eg-book__hinge { position: absolute; inset: 0 auto 0 0; width: 12%; background: linear-gradient(90deg, color-mix(in oklab, var(--color-ink) 42%, transparent) 0, color-mix(in oklab, var(--color-ink) 12%, transparent) 42%, transparent 100%); pointer-events: none; }
+.eg-book__cover .eg-book__shade { opacity: 0.5; transition: opacity 0.5s var(--ease-out); }
+.eg-book.is-open .eg-book__cover .eg-book__shade { opacity: 0; transition-delay: 0.08s; }
+.eg-book.is-open:has(.eg-book__btn:focus-visible) .eg-book__cover { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.eg-book__pool { position: absolute; left: -6px; top: calc(var(--eg-book-h) - 8px); width: calc(var(--cover) + 12px); height: 16px; background: radial-gradient(ellipse at 50% 50%, color-mix(in oklab, var(--color-ink) 55%, transparent), transparent 70%); opacity: 0; transition: opacity 0.5s var(--ease-out); pointer-events: none; }
+.eg-book.is-open .eg-book__pool { opacity: 1; }
+
+/* Cloths: brand tokens only */
+.eg-book:nth-child(10n + 1) { --cloth: var(--cloth-olive); --cloth-ink: var(--color-on-field); }
+.eg-book:nth-child(10n + 2) { --cloth: var(--cloth-slate); --cloth-ink: var(--color-on-field); }
+.eg-book:nth-child(10n + 3) { --cloth: var(--cloth-brick); --cloth-ink: var(--color-on-field); }
+.eg-book:nth-child(10n + 4) { --cloth: var(--cloth-cream); --cloth-ink: var(--color-ink); }
+.eg-book:nth-child(10n + 5) { --cloth: var(--cloth-blue); --cloth-ink: var(--color-on-field); }
+.eg-book:nth-child(10n + 6) { --cloth: var(--cloth-charcoal); --cloth-ink: var(--color-on-field); }
+.eg-book:nth-child(10n + 7) { --cloth: var(--cloth-mustard); --cloth-ink: var(--color-ink); }
+.eg-book:nth-child(10n + 8) { --cloth: var(--cloth-green); --cloth-ink: var(--color-on-field); }
+.eg-book:nth-child(10n + 9) { --cloth: var(--cloth-taupe); --cloth-ink: var(--color-on-field); }
+.eg-book:nth-child(10n + 10) { --cloth: var(--cloth-maroon); --cloth-ink: var(--color-on-field); }
+
+/* Caption and sound switch under the shelf */
+.eg-shelf__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--v-sm) var(--space-lg); margin-top: var(--v-md); }
+.eg-shelf__caption { display: grid; gap: var(--v-3xs); min-width: 0; flex: 1 1 18rem; }
+.eg-shelf__ctitle { font: 600 var(--text-title)/1.2 var(--font-display); letter-spacing: var(--tracking-display); max-width: none; }
+.eg-shelf__cmeta { display: flex; flex-wrap: wrap; gap: var(--v-3xs) var(--space-md); font-size: var(--text-sm); line-height: 1.4; color: var(--color-ink-2); max-width: none; }
+.eg-shelf__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+.eg-shelf__actions[hidden], .eg-shelf__foot[hidden] { display: none; }
+.eg-sound { display: inline-flex; align-items: center; gap: var(--space-sm); min-height: 44px; padding: 0 var(--space-xs); border: 0; background: none; color: var(--color-ink); font: 600 var(--text-sm)/1 var(--font-body); cursor: pointer; border-radius: 3px; }
+.eg-sound__track { position: relative; flex: none; width: 38px; height: 22px; border: 1px solid var(--color-ink-2); border-radius: 11px; background: var(--color-paper-3); transition: background-color var(--dur-short) var(--ease-out); }
+.eg-sound__thumb { position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--color-ink-2); transition: transform var(--dur-short) var(--ease-out); }
+.eg-sound:hover .eg-sound__track { background: color-mix(in oklab, var(--color-ink) 10%, var(--color-paper-3)); }
+.eg-sound:active .eg-sound__thumb { transform: scale(0.9); }
+.eg-sound[aria-checked="true"] .eg-sound__track { background: var(--color-field); border-color: var(--color-field); }
+.eg-sound[aria-checked="true"] .eg-sound__thumb { background: var(--color-on-field); transform: translateX(16px); }
+.eg-sound[aria-checked="true"]:active .eg-sound__thumb { transform: translateX(16px) scale(0.9); }
+.eg-sound:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.eg-sound:disabled { opacity: 0.55; cursor: not-allowed; }
+
+@media (max-width: 60rem) {
+  .eg-shelf { --eg-book-h: clamp(260px, calc(70svh - var(--space-xl)), 390px); }
+  .eg-shelf__scroll { scroll-snap-type: x proximity; }
+}
+
+/* Reduced motion: nothing turns, slides, tilts or lifts; the open cover fades in flat over its spine. */
+@media (prefers-reduced-motion: reduce) {
+  .eg-shelf.is-ready .eg-book, .eg-book__lift, .eg-book__tilt, .eg-book__turn, .eg-sound__track, .eg-sound__thumb { transition: none; }
+  .eg-book, .eg-book__lift, .eg-book__tilt, .eg-book__turn { transform-style: flat; }
+  .eg-book:not(.is-open):hover .eg-book__lift, .eg-book.is-open .eg-book__lift, .eg-book.is-open .eg-book__tilt, .eg-book.is-open .eg-book__turn { transform: none; }
+  .eg-book__cover { transform: none; opacity: 0; backface-visibility: visible; transition: opacity var(--dur-short) var(--ease-out); }
+  .eg-book.is-open .eg-book__cover { opacity: 1; }
+  .eg-book__shade, .eg-book__pool { display: none; }
+}

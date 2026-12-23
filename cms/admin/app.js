@@ -170,7 +170,7 @@ function renderSignIn(message) {
   app.replaceChildren(h("main", { class: "signin" },
     h("h1", {}, TITLE),
     h("p", { class: "muted" }, "Edit the new school website. Sign in with a GitHub access token."),
-    h("p", { class: "banner" }, "The token must have access to the repository ", h("strong", {}, cfg.repo), ". A token made only for another repository, such as the old website, will not work here."),
+    h("p", { class: "banner" }, h("span", {}, "The token must have access to the repository ", h("strong", {}, cfg.repo), ". A token made only for another repository, such as the old website, will not work here.")),
     h("section", { class: "card pad" },
       h("h2", {}, "Create your token (once)"),
       h("ol", { class: "steps" },

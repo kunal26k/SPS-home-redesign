@@ -1,6 +1,6 @@
 // "Choose from library": a dialog listing the images under a media folder, with folders, search and thumbnails.
 import { h } from "./dom.js";
-import { IMAGE_EXT } from "./model.js";
+import { IMAGE_EXT, UPLOAD_ACCEPT } from "./model.js";
 
 const PAGE = 60;
 
@@ -27,7 +27,7 @@ export function openPicker(ctx, media) {
     const search = h("input", { type: "search", placeholder: "Search by file name", "aria-label": "Search images" });
     const grid = h("div", { class: "picker-grid" });
     const status = h("p", { class: "muted", role: "status" });
-    const fileInput = h("input", { type: "file", accept: "image/*", class: "sr-only", tabindex: "-1" });
+    const fileInput = h("input", { type: "file", accept: UPLOAD_ACCEPT, class: "sr-only", tabindex: "-1" });
     const finish = (v) => { dlg.close(); dlg.remove(); resolve(v); };
 
     search.addEventListener("input", () => { query = search.value.trim().toLowerCase(); shown = PAGE; paint(); });
@@ -38,7 +38,7 @@ export function openPicker(ctx, media) {
       try {
         const up = await ctx.uploadFile(f, media, cur ? `${media.input}/${cur}` : media.input);
         finish(up.value);
-      } catch (e) { ctx.notify(e.message, "error"); }
+      } catch (e) { status.className = "error"; status.textContent = e.message; }
     });
 
     function paint() {
@@ -71,6 +71,7 @@ export function openPicker(ctx, media) {
         : h("button", { type: "button", class: "tile", title: it.im.rel, onclick: () => finish(media.output + "/" + it.im.rel) },
             h("img", { src: ctx.imageUrlForPath(it.im.path), alt: "", loading: "lazy", onerror: (e) => e.target.classList.add("broken") }),
             h("span", { class: "tile-name" }, it.im.rel.split("/").pop(), it.im.isNew ? h("span", { class: "chip" }, "new") : null))));
+      status.className = "muted";
       status.textContent = items.length ? `${Math.min(shown, items.length)} of ${items.length} shown` : query ? "No images match your search." : "No images in this folder.";
       if (items.length > shown) grid.append(h("button", { type: "button", class: "more", onclick: () => { shown += PAGE; paint(); } }, "Show more"));
     }
@@ -85,6 +86,8 @@ export function openPicker(ctx, media) {
     document.body.append(dlg);
     paint();
     dlg.showModal();
-    search.focus();
+    // On touch screens, focusing the search box would open the keyboard over the pictures.
+    if (matchMedia("(pointer: coarse)").matches) dlg.querySelector(".dlg-head button").focus();
+    else search.focus();
   });
 }

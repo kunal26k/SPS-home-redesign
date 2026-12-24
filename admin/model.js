@@ -2,6 +2,8 @@
 // No DOM and no network, so the same file is exercised by Node tests and by the browser.
 
 export const IMAGE_EXT = /\.(jpe?g|png|webp|gif|avif|svg)$/i;
+// Listing the types (not image/*) makes iPhones hand over JPEG instead of HEIC, which the site cannot use.
+export const UPLOAD_ACCEPT = "image/jpeg,image/png,image/webp,image/gif,image/avif,image/svg+xml";
 export const WARN_BYTES = 20 * 1024 * 1024;
 export const MAX_BYTES = 45 * 1024 * 1024;
 

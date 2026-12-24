@@ -1,7 +1,7 @@
 // Form generated from the .pages.yml field definitions. The form edits a JSON object in place: it only
 // writes a key when the user changes that field, so keys it has no field for stay exactly as they were.
 import { h, append, nextId, autosize, fmtBytes } from "./dom.js";
-import { isObj, itemTitle, newObject, isObjectList, defaultValue } from "./model.js";
+import { isObj, itemTitle, newObject, isObjectList, defaultValue, UPLOAD_ACCEPT } from "./model.js";
 
 const get = (ref, name) => {
   const o = ref.get();
@@ -118,7 +118,7 @@ function renderImage(field, ref, ctx, id) {
       ? h("img", { class: "thumb", src: url, alt: "", loading: "lazy", onerror: (e) => e.target.classList.add("broken") })
       : h("div", { class: "thumb empty" }, "No image");
     const ro = !!field.readonly;
-    const upload = h("input", { type: "file", accept: "image/*", class: "sr-only", tabindex: "-1" });
+    const upload = h("input", { type: "file", accept: UPLOAD_ACCEPT, class: "sr-only", tabindex: "-1" });
     upload.addEventListener("change", async () => {
       const file = upload.files[0];
       upload.value = "";
@@ -326,7 +326,7 @@ function renderAddPhotos(field, ref, ctx) {
   const lr = listRef(field, ref);
   const media = ctx.media.get("inbox") || [...ctx.media.values()].find((m) => m.input.endsWith("inbox"));
   const list = h("div", { class: "photo-grid" });
-  const input = h("input", { type: "file", accept: "image/*", multiple: true, class: "sr-only", tabindex: "-1", id: nextId("files") });
+  const input = h("input", { type: "file", accept: UPLOAD_ACCEPT, multiple: true, class: "sr-only", tabindex: "-1", id: nextId("files") });
   const paint = () => {
     const arr = lr.get();
     list.replaceChildren(...arr.map((p, i) => {

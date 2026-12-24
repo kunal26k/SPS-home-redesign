@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta name="sps-build" content="33bbee139653faed483bf9a9e47b7924be489baa">
+<head><meta name="sps-build" content="072caeff75ca803a7676e1ae9b5c2b5724b705a4">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Compare preview with live: new website (SPS-home-redesign)</title>
 <style>
@@ -65,6 +65,48 @@
   dialog::backdrop { background: rgba(0, 0, 0, .35); }
   dialog p { margin: 0 0 14px; }
   dialog .actions { display: flex; justify-content: flex-end; gap: 8px; }
+  .pane-switch { display: none; }
+
+  /* Touch and small screens. The class is set by script, because inside the portal this page is a frame
+     and its own width says nothing about the screen. */
+  .touch button { min-height: 44px; touch-action: manipulation; }
+  .touch summary { min-height: 44px; padding: 12px 0; cursor: pointer; }
+  .touch #applyRun a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+
+  /* Under 900px: one pane at a time. Both stay laid out (visibility, not display) so they load and compare. */
+  @media (max-width: 899.98px) {
+    body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+    .bar { padding: 6px 10px; gap: 6px; flex: none; }
+    .bar-row { gap: 6px; min-width: 0; }
+    .bar h1, .bar h1 + .muted { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .bar .grow { display: none; }
+    #pageGroup { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; min-width: 0; padding: 4px; margin: -4px; overscroll-behavior-x: contain; }
+    #pageGroup button { flex: none; white-space: nowrap; position: relative; }  /* keeps its hidden text inside the scroller */
+    .wrap { padding: 8px 10px 0; gap: 6px; flex: none; grid-template-columns: minmax(0, 1fr); }
+    .card { padding: 2px 10px; overflow-wrap: anywhere; }
+    #pendingHead { padding: 6px 0 2px; }
+    #pendingChips { margin: 2px 0; flex-wrap: nowrap; overflow-x: auto; align-items: center; }
+    #pendingChips > * { flex: none; }
+    .bar-row + .bar-row { order: -1; }
+    .long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    #pendingDetails summary { margin-top: 0 !important; }
+    .card ul, .card ol { margin: 0 0 8px; grid-template-columns: minmax(0, 1fr); }
+    .change { grid-template-columns: 64px minmax(0, 1fr); }
+    .pane-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 6px 10px; flex: none; position: sticky; top: 0; z-index: 2; background: var(--bg); }
+    .panes { flex: 1 0 300px; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); padding: 0 10px 8px; gap: 0; }
+    .pane { grid-area: 1 / 1; display: flex; flex-direction: column; min-height: 0; }
+    .pane:not(.active) { visibility: hidden; }
+    .pane-head { padding: 0 2px 2px; font-size: 12px; min-height: 18px; }
+    .pane-head h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .stage { flex: 1 1 0; height: auto; min-height: 0; }
+  }
+  /* Phone held sideways: a full-height pane once the controls are scrolled past. */
+  @media (max-width: 899.98px) and (max-height: 500px) { .panes { flex-basis: 100vh; flex-basis: calc(100dvh - 56px); } }
+  @media (max-width: 599.98px) {
+    dialog { width: calc(100vw - 16px); max-width: calc(100vw - 16px); padding: 12px; }
+    dialog .actions button { flex: 1 1 0; }
+    #applyBtn:disabled { display: none; }  /* nothing to publish: give the row back to the page */
+  }
 </style>
 </head>
 <body>
@@ -78,7 +120,7 @@
       <button type="button" data-device="desktop" aria-pressed="true">Desktop</button>
       <button type="button" data-device="mobile" aria-pressed="false">Mobile</button>
     </div>
-    <button type="button" id="highlightBtn" aria-pressed="true">Highlight changes</button>
+    <button type="button" id="highlightBtn" aria-pressed="true">Highlight<span class="long"> changes</span></button>
     <button type="button" id="reloadBtn">Reload</button>
     <button type="button" id="applyBtn" class="primary">Apply to live…</button>
   </div>
@@ -109,12 +151,17 @@
   </section>
 </div>
 
+<div class="pane-switch" role="group" aria-label="Version shown">
+  <button type="button" data-pane="live" aria-pressed="false">Live now</button>
+  <button type="button" data-pane="preview" aria-pressed="true">Preview</button>
+</div>
+
 <main class="panes">
-  <section class="pane" aria-labelledby="liveTitle">
+  <section class="pane" id="livePane" aria-labelledby="liveTitle">
     <div class="pane-head"><h2 id="liveTitle">Live now</h2><span class="muted" id="liveBuild"></span></div>
     <div class="stage" id="liveStage"><iframe id="liveFrame" title="Live site, before"></iframe></div>
   </section>
-  <section class="pane" aria-labelledby="previewTitle">
+  <section class="pane active" id="previewPane" aria-labelledby="previewTitle">
     <div class="pane-head"><h2 id="previewTitle">Preview</h2><span class="muted" id="previewBuild"></span></div>
     <div class="stage" id="previewStage"><iframe id="previewFrame" title="Preview, after"></iframe></div>
   </section>
@@ -163,9 +210,14 @@
     live:    { frame: $('liveFrame'),    stage: $('liveStage'),    build: $('liveBuild') },
     preview: { frame: $('previewFrame'), stage: $('previewStage'), build: $('previewBuild') },
   };
+  const narrow = matchMedia('(max-width: 899.98px)');   // one pane at a time
+  const phone = matchMedia('(max-width: 599.98px)');
+  void document.documentElement.offsetWidth;            // as a frame in the portal: get the real width first
   const state = {
     page: PAGES[0].id,
-    device: 'desktop',
+    pane: 'preview',                    // the pane on screen when only one is shown
+    device: phone.matches ? 'mobile' : 'desktop',
+    deviceChosen: false,                // once the user picks a device, rotating no longer changes it
     highlight: true,
     stamp: Date.now(),                  // cache-busting value, renewed on every reload
     loaded: { live: false, preview: false },
@@ -203,6 +255,8 @@
       btn.addEventListener('click', () => selectPage(p.id));
       group.append(btn);
     }
+    const current = group.querySelector('[aria-pressed="true"]');
+    if (current) group.scrollLeft = Math.max(0, current.offsetLeft - group.offsetLeft - 40);
   }
 
   function selectPage(id) {
@@ -213,13 +267,36 @@
     loadFrames();
   }
 
+  function setDevice(device) {
+    state.device = device;
+    document.querySelectorAll('[data-device]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.device === device)));
+    layoutAll();
+  }
   document.querySelectorAll('[data-device]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.device = btn.dataset.device;
-      document.querySelectorAll('[data-device]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      layoutAll();
-    });
+    btn.addEventListener('click', () => { state.deviceChosen = true; setDevice(btn.dataset.device); });
   });
+  phone.addEventListener('change', () => { if (!state.deviceChosen) setDevice(phone.matches ? 'mobile' : 'desktop'); });
+
+  // Show one version; `sync` brings it to the same place as the one that was on screen.
+  function showPane(side, sync = true) {
+    if (side !== state.pane) {
+      const from = scrollInfo(state.pane), to = scrollInfo(side);
+      state.pane = side;
+      if (sync && from && to) setScroll(side, from.max > 0 ? (from.top / from.max) * to.max : 0);
+    }
+    sides.forEach((s) => $(`${s}Pane`).classList.toggle('active', s === side));
+    document.querySelectorAll('[data-pane]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pane === side)));
+  }
+  document.querySelectorAll('[data-pane]').forEach((btn) => btn.addEventListener('click', () => showPane(btn.dataset.pane)));
+
+  // Big touch targets on small or touch screens. Inside the portal, the portal's width counts.
+  function markTouch() {
+    let width = window.innerWidth;
+    try { if (window.parent !== window) width = window.parent.innerWidth; } catch (e) { /* other origin */ }
+    document.documentElement.classList.toggle('touch', width < 1024 || matchMedia('(pointer: coarse)').matches);
+  }
+  window.addEventListener('resize', markTouch);
+  markTouch();
 
   $('highlightBtn').addEventListener('click', (e) => {
     state.highlight = !state.highlight;
@@ -351,6 +428,7 @@
   }
 
   function onFrameScroll(side) {
+    if (narrow.matches && side !== state.pane) return;    // a hidden pane only follows
     const mine = scrollInfo(side);
     if (!mine) return;
     if (expected[side] !== null && Math.abs(mine.top - expected[side]) <= 2) { expected[side] = null; return; }   // our own echo
@@ -513,7 +591,10 @@
   function goToChange(c) {
     activeEls.forEach((n) => n.removeAttribute('data-sps-cmp-active'));
     activeEls = [];
-    for (const [side, token] of [['live', c.a], ['preview', c.b]]) {
+    const tokens = { live: c.a, preview: c.b };
+    // With one pane on screen, stay on it if the change is there, otherwise switch to the other one.
+    if (narrow.matches) showPane(tokens[state.pane] ? state.pane : other(state.pane), false);
+    for (const [side, token] of Object.entries(tokens)) {
       if (!token) continue;
       const rect = token.el.getBoundingClientRect();
       const info = scrollInfo(side);
@@ -522,6 +603,15 @@
       activeEls.push(token.el);
     }
     // With only one side present (added or removed) the scroll sync moves the other pane proportionally.
+    if (narrow.matches) {
+      const hidden = other(state.pane);
+      if (!tokens[hidden]) {
+        const from = scrollInfo(state.pane), to = scrollInfo(hidden);
+        if (from && to) setScroll(hidden, from.max > 0 ? ((expected[state.pane] ?? from.top) / from.max) * to.max : 0);
+      }
+      if (phone.matches) $('changesDetails').open = false;   // give the page back to the pane
+      els[state.pane].stage.scrollIntoView({ block: 'nearest' });
+    }
     setTimeout(() => { activeEls.forEach((n) => n.removeAttribute('data-sps-cmp-active')); activeEls = []; }, 2000);
   }
 
@@ -686,6 +776,8 @@
   // ---- Start ---------------------------------------------------------------------------------------------------------------------------
   const fromHash = location.hash.slice(1);
   if (pageById(fromHash)) state.page = fromHash;
+  if (phone.matches) $('changesDetails').open = false;
+  setDevice(state.device);
   renderPicker();
   loadFrames();
   loadGitHub();

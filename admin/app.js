@@ -2,9 +2,10 @@
 import { parseYaml } from "./pages-yml.js";
 import { GitHub, GhError, resolveConfig, BRANCH } from "./github.js";
 import { h, fmtBytes, autosize } from "./dom.js";
-import { buildSchema, clone, serialize, diffFields, merge3, allStrings, uniquePath, IMAGE_EXT, MAX_BYTES, WARN_BYTES, slug, todayIso, newObject, isObj, plain } from "./model.js";
+import { buildSchema, clone, serialize, diffFields, merge3, allStrings, uniquePath, IMAGE_EXT, VIDEO_EXT, MAX_BYTES, MAX_ORIGINAL_BYTES, WARN_BYTES, isVideoFile, hasVideoTrack, uploadSummary, slug, todayIso, newObject, isObj, plain } from "./model.js";
 import { renderFields } from "./form.js";
 import { openPicker } from "./picker.js";
+import { optimizeImage } from "./optimize.js";
 
 const cfg = resolveConfig();
 // One token per repository: the other portal on the same web address (/SPS/admin/) keeps its own.
@@ -18,7 +19,8 @@ const S = {
   gh: null, user: null, schema: null,
   head: null, tree: new Map(),
   editor: null,
-  pending: new Map(),      // repoPath -> { file, url, size }   uploads waiting for the next save
+  pending: new Map(),      // repoPath -> { file, url, size, originalSize }   uploads waiting for the next save
+  busy: 0,                 // files being checked or made smaller: Save waits for them
   localUrls: new Map(),    // repoPath -> blob: URL, kept after saving because the raw file may lag behind for a few minutes
   openState: new WeakMap(),
   route: null, skipHash: false, timers: new Set(), viewId: 0,
@@ -102,13 +104,61 @@ function takenPaths() {
 
 async function uploadFile(file, mediaDef, dir, opts = {}) {
   if (!mediaDef) throw new Error("This field has no photo folder set up.");
-  if (/\.(heic|heif)$/i.test(file.name) || /hei[cf]/i.test(file.type)) throw new Error(`${file.name} is an iPhone HEIC photo, which the website cannot use. Pick it from your photo library so the phone converts it to JPEG, or set Settings, Camera, Formats to "Most Compatible" and take it again.`);
-  if (!(file.type.startsWith("image/") || IMAGE_EXT.test(file.name))) throw new Error(`${file.name} is not an image.`);
-  if (file.size > MAX_BYTES) throw new Error(`${file.name} is ${fmtBytes(file.size)}. The limit is 45 MB, so please make it smaller (for example 3000 pixels wide) and try again.`);
-  if (file.size > WARN_BYTES) notify(`${file.name} is ${fmtBytes(file.size)}. That is fine, but saving will take longer.`, "warn");
-  const repoPath = uniquePath(dir || mediaDef.input, file.name, takenPaths(), opts.prefix || "");
+  const heicName = /\.(heic|heif)$/i.test(file.name) || /hei[cf]/i.test(file.type);
+  if (!(heicName || file.type.startsWith("image/") || IMAGE_EXT.test(file.name))) throw new Error(`${file.name} is not an image.`);
+  if (file.size > MAX_ORIGINAL_BYTES) throw new Error(`${file.name} is ${fmtBytes(file.size)}. Photos up to 100 MB can be added, so please make it smaller and try again.`);
+  const out = await whileBusy(() => optimizeImage(file));
+  if (out.kind === "heic" && (out.failed || out.file === file)) throw new Error(`${file.name} is an iPhone HEIC photo, which this browser cannot convert. Pick it from your photo library so the phone converts it to JPEG, or set Settings, Camera, Formats to "Most Compatible" and take it again.`);
+  if (out.file.size > MAX_BYTES) throw new Error(`${file.name} is ${fmtBytes(out.file.size)}. The limit is 45 MB, so please make it smaller (for example 3000 pixels wide) and try again.`);
+  if (out.failed) notify(`${file.name} could not be made smaller on this device, so it is uploaded as it is, with its camera details (these can include the location).`, "warn");
+  if (out.file.size > WARN_BYTES) notify(`${file.name} is ${fmtBytes(out.file.size)}. That is fine, but saving will take longer.`, "warn");
+  return addPending(out.file, mediaDef, dir, opts.prefix, file.size);
+}
+
+/** A banner video: only checked here. The website build makes the small versions. */
+async function uploadVideo(file, mediaDef) {
+  if (!mediaDef) throw new Error("This field has no upload folder set up.");
+  if (!isVideoFile(file)) throw new Error(`${file.name} is not a video the website can use. Choose an MP4 or MOV file.`);
+  if (file.size > MAX_BYTES) throw new Error(`${file.name} is ${fmtBytes(file.size)}. The limit is 45 MB: trim the clip on your phone first (only the first 20 seconds are used), then try again.`);
+  if (!(await whileBusy(() => hasPicture(file)))) throw new Error(`${file.name} has no moving picture in it. Choose another video.`);
+  const name = VIDEO_EXT.test(file.name) ? file.name : `${file.name}.${/quicktime/i.test(file.type) ? "mov" : "mp4"}`;
+  return addPending(file, mediaDef, null, "", file.size, name);
+}
+
+/** False only when the browser can read the file and finds it empty or without a picture. */
+async function hasPicture(file) {
   const url = URL.createObjectURL(file);
-  S.pending.set(repoPath, { file, url, size: file.size });
+  const video = document.createElement("video");
+  video.muted = true;
+  video.preload = "metadata";
+  const meta = await new Promise((resolve) => {
+    const done = (v) => { clearTimeout(timer); resolve(v); };
+    const timer = setTimeout(() => done(null), 8000);
+    video.onloadedmetadata = () => done({ duration: video.duration, width: video.videoWidth });
+    video.onerror = () => done(null); // a codec this browser cannot read (HEVC in some): the build can
+    video.src = url;
+  });
+  video.onloadedmetadata = video.onerror = null;
+  video.removeAttribute("src");
+  video.load();
+  URL.revokeObjectURL(url);
+  if (!file.size) return false;
+  if (!meta) return true;
+  if (meta.duration === 0) return false;
+  // No width can also mean a codec this browser does not play, so look for the picture track itself.
+  return meta.width > 0 || hasVideoTrack(new Uint8Array(await file.arrayBuffer()));
+}
+
+async function whileBusy(work) {
+  S.busy++;
+  updateBar();
+  try { return await work(); } finally { S.busy--; updateBar(); }
+}
+
+function addPending(file, mediaDef, dir, prefix, originalSize, name = file.name) {
+  const repoPath = uniquePath(dir || mediaDef.input, name, takenPaths(), prefix || "");
+  const url = URL.createObjectURL(file);
+  S.pending.set(repoPath, { file, url, size: file.size, originalSize });
   S.localUrls.set(repoPath, url);
   const value = mediaDef.output + "/" + repoPath.slice(mediaDef.input.length + 1);
   onChanged();
@@ -144,13 +194,13 @@ function updateBar() {
   const save = document.getElementById("saveBtn");
   if (!save) return;
   const d = isDirty();
-  save.disabled = !d;
+  save.disabled = !d || S.busy > 0;
   document.getElementById("discardBtn").disabled = !d;
   const st = document.getElementById("dirtyNote");
   st.textContent = d ? "Unsaved changes" : "No changes";
   st.classList.toggle("dirty", d);
 }
-window.addEventListener("beforeunload", (e) => { if (isDirty()) { e.preventDefault(); e.returnValue = ""; } });
+window.addEventListener("beforeunload", (e) => { if (isDirty() || S.busy) { e.preventDefault(); e.returnValue = ""; } });
 
 // ---- Sign-in -------------------------------------------------------------------------------------------------------------------
 
@@ -413,7 +463,7 @@ function paintEditor(main) {
     changed: onChanged, notify,
     imageUrl, imageUrlForPath,
     get tree() { return S.tree; }, pending: S.pending,
-    uploadFile,
+    uploadFile, uploadVideo,
     pickImage: (m) => openPicker(ctx, m),
     expandTop: () => { const open = topLevel <= 3 || firstOpen; firstOpen = false; return open; },
   };
@@ -482,6 +532,7 @@ function excerpts(b, a, max = 160) {
 
 function changeRow(c) {
   const isImg = c.type === "image";
+  if (c.type === "file") [c.before, c.after] = [c.before, c.after].map((v) => (typeof v === "string" ? v.split("/").pop() : v)); // a video: its file name
   if (!isImg && c.before !== undefined && c.after !== undefined) [c.before, c.after] = excerpts(c.before, c.after);
   const val = (v) => (isImg && typeof v === "string" && v ? h("span", { class: "img-val" }, h("img", { src: imageUrl(v), alt: "" }), h("code", {}, v)) : h("span", { class: v === undefined || v === "" ? "muted" : "" }, show(v)));
   const path = h("span", { class: "chg-path" }, c.path.join(" › "));
@@ -498,17 +549,23 @@ async function save(main) {
   const extra = JSON.stringify(ed.data) !== ed.baseJson && !changes.length; // keys the form does not cover
   const list = h("ul", { class: "changes" }, changes.map(changeRow));
   if (extra) list.append(h("li", {}, "Other content in this file changed."));
+  const videos = uploads.filter((u) => VIDEO_EXT.test(u.path));
+  const photos = uploads.filter((u) => !VIDEO_EXT.test(u.path));
+  const sizeNote = (u) => (u.originalSize > u.size ? `${fmtBytes(u.originalSize)} → ${fmtBytes(u.size)}` : fmtBytes(u.size));
+  const uploadList = (title, items, preview) => (items.length ? h("div", {}, h("h3", {}, title), h("ul", { class: "changes" }, items.map((u) =>
+    h("li", {}, h("span", { class: "img-val" }, preview(u), h("code", {}, u.path), h("span", { class: "upload-size" }, `(${sizeNote(u)})`)))))) : null);
   const body = h("div", {},
-    h("p", { class: "muted" }, `${changes.length} change${changes.length === 1 ? "" : "s"} in ${ed.entry.label}${uploads.length ? ` and ${uploads.length} photo${uploads.length === 1 ? "" : "s"} to upload` : ""}.`),
+    h("p", { class: "muted" }, `${changes.length} change${changes.length === 1 ? "" : "s"} in ${ed.entry.label}${uploads.length ? ` and ${uploadSummary(uploads)} to upload` : ""}.`),
     list,
-    uploads.length ? h("div", {}, h("h3", {}, "Photos to upload"), h("ul", { class: "changes" }, uploads.map((u) => h("li", {}, h("span", { class: "img-val" }, h("img", { src: u.url, alt: "" }), h("code", {}, u.path), ` (${fmtBytes(u.size)})`))))) : null);
+    uploadList("Photos to upload", photos, (u) => h("img", { src: u.url, alt: "" })),
+    uploadList("Videos to upload", videos, () => h("span", { class: "chip" }, "video")));
   const go = await dialog({ title: `Review changes: ${ed.entry.label}`, body, wide: true, actions: [{ label: "Cancel", value: false }, { label: "Save to preview", value: true, primary: true }] });
   if (!go) return;
 
   const saveBtn = document.getElementById("saveBtn");
   saveBtn.disabled = true; saveBtn.textContent = "Saving…";
   const files = [{ path: ed.entry.path, text: serialize(ed.data) }, ...uploads.map((u) => ({ path: u.path, bytes: u.file }))];
-  const message = `cms: update ${ed.entry.label}${uploads.length ? ` with ${uploads.length} photo${uploads.length === 1 ? "" : "s"}` : ""}`;
+  const message = `cms: update ${ed.entry.label}${uploads.length ? ` with ${uploadSummary(uploads)}` : ""}`;
   try {
     await S.gh.commitFiles({ branch: BRANCH, parentSha: ed.headSha, baseTreeSha: S.head.treeSha, files, message,
       onProgress: (d, n) => { saveBtn.textContent = `Saving… ${d}/${n}`; } });

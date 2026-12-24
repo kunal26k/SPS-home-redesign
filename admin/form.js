@@ -1,7 +1,7 @@
 // Form generated from the .pages.yml field definitions. The form edits a JSON object in place: it only
 // writes a key when the user changes that field, so keys it has no field for stay exactly as they were.
 import { h, append, nextId, autosize, fmtBytes } from "./dom.js";
-import { isObj, itemTitle, newObject, isObjectList, defaultValue, UPLOAD_ACCEPT } from "./model.js";
+import { isObj, itemTitle, newObject, isObjectList, defaultValue, UPLOAD_ACCEPT, VIDEO_ACCEPT } from "./model.js";
 
 const get = (ref, name) => {
   const o = ref.get();
@@ -36,6 +36,10 @@ function renderLeaf(field, ref, ctx) {
   const cur = get(ref, field.name);
   if (field.type === "image") {
     append(wrap, [h("span", { class: "label", id: id + "-l" }, field.label || field.name), renderImage(field, ref, ctx, id), help(field, hid)]);
+    return wrap;
+  }
+  if (field.type === "file") {
+    append(wrap, [h("span", { class: "label", id: id + "-l" }, field.label || field.name), renderVideo(field, ref, ctx, id), help(field, hid)]);
     return wrap;
   }
   const control = makeControl(field, cur, set, ctx, id, field.description ? hid : null);
@@ -97,7 +101,7 @@ function makeControl(field, value, set, ctx, id, describedBy) {
       return s;
     }
     default: {
-      const i = h("input", { ...common, type: "text" });
+      const i = h("input", { ...common, disabled: false, readonly: ro, type: "text" }); // readonly: still readable and selectable
       i.value = str;
       i.addEventListener("input", () => set(i.value));
       return i;
@@ -119,17 +123,24 @@ function renderImage(field, ref, ctx, id) {
       : h("div", { class: "thumb empty" }, "No image");
     const ro = !!field.readonly;
     const upload = h("input", { type: "file", accept: UPLOAD_ACCEPT, class: "sr-only", tabindex: "-1" });
+    const status = h("p", { class: "help", role: "status" });
+    let uploadBtn;
     upload.addEventListener("change", async () => {
       const file = upload.files[0];
       upload.value = "";
       if (!file) return;
+      uploadBtn.disabled = true;
+      status.textContent = "Optimizing…";
       try {
         const up = await ctx.uploadFile(file, media);
         ref.ensure()[field.name] = up.value;
         ctx.changed();
         paint();
       } catch (e) { ctx.notify(e.message, "error"); }
+      uploadBtn.disabled = false;
+      status.textContent = "";
     });
+    uploadBtn = h("button", { type: "button", disabled: ro || !media, onclick: () => upload.click() }, "Upload new");
     box.replaceChildren(
       thumb,
       h("div", { class: "image-side" },
@@ -139,9 +150,49 @@ function renderImage(field, ref, ctx, id) {
             const picked = await ctx.pickImage(media);
             if (picked) { ref.ensure()[field.name] = picked; ctx.changed(); paint(); }
           } }, "Choose from library"),
-          h("button", { type: "button", disabled: ro || !media, onclick: () => upload.click() }, "Upload new"),
+          uploadBtn,
           h("button", { type: "button", disabled: ro || !value, onclick: () => { ref.ensure()[field.name] = ""; ctx.changed(); paint(); } }, "Clear"),
-          upload)));
+          upload),
+        status));
+  };
+  paint();
+  return box;
+}
+
+// ---- Video --------------------------------------------------------------------------------------------------
+
+function renderVideo(field, ref, ctx, id) {
+  const media = ctx.media.get(field.options && field.options.media);
+  const box = h("div", { class: "video-field", id, role: "group", "aria-labelledby": id + "-l" });
+  const ro = !!field.readonly;
+  const paint = () => {
+    const v = get(ref, field.name);
+    const value = typeof v === "string" ? v : "";
+    const input = h("input", { type: "file", accept: VIDEO_ACCEPT, class: "sr-only", tabindex: "-1" });
+    const status = h("p", { class: "help", role: "status" });
+    const upload = h("button", { type: "button", disabled: ro || !media, onclick: () => input.click() }, "Upload new");
+    input.addEventListener("change", async () => {
+      const file = input.files[0];
+      input.value = "";
+      if (!file) return;
+      upload.disabled = true;
+      status.textContent = "Checking the video…";
+      try {
+        const up = await ctx.uploadVideo(file, media);
+        ref.ensure()[field.name] = up.value;
+        ctx.changed();
+        paint();
+      } catch (e) { ctx.notify(e.message, "error"); upload.disabled = false; status.textContent = ""; }
+    });
+    const video = value ? h("video", { class: "video-preview", src: ctx.imageUrl(value), controls: true, playsinline: true, preload: "metadata" }) : null;
+    if (video) video.muted = true; // the property: the attribute alone does nothing on an element made here
+    box.replaceChildren(...[
+      video,
+      h("code", { class: "path" }, value || "(none)"),
+      h("div", { class: "row" }, upload,
+        h("button", { type: "button", disabled: ro || !value, onclick: () => { ref.ensure()[field.name] = ""; ctx.changed(); paint(); } }, "Clear"),
+        input),
+      status].filter(Boolean));
   };
   paint();
   return box;
@@ -341,25 +392,30 @@ function renderAddPhotos(field, ref, ctx) {
             iconBtn(`Remove new photo ${i + 1}`, "×", () => { lr.ensure().splice(i, 1); ctx.changed(); paint(); }, false))));
     }));
   };
+  const choose = h("button", { type: "button", onclick: () => input.click() }, "Choose photos…");
+  const status = h("p", { class: "help", role: "status" });
   input.addEventListener("change", async () => {
     const files = [...input.files];
     input.value = "";
     const album = ref.get();
     const albumId = album && typeof album.id === "string" ? album.id.trim() : "";
     if (!albumId) { ctx.notify("Give the album a web address name first, then add photos.", "error"); return; }
-    for (const file of files) {
+    choose.disabled = true;
+    for (const [i, file] of files.entries()) {
+      status.textContent = `Optimizing ${i + 1} of ${files.length}…`;
       try {
         const up = await ctx.uploadFile(file, media, null, { prefix: albumId + "-" });
         lr.ensure().push({ photo: up.value, caption: "" });
+        ctx.changed();
+        paint();
       } catch (e) { ctx.notify(e.message, "error"); }
     }
-    ctx.changed();
-    paint();
+    choose.disabled = false;
+    status.textContent = "";
   });
   paint();
   return h("section", { class: "list add-photos", "data-field": field.name },
-    h("div", { class: "list-head" }, h("h3", { class: "list-title" }, field.label || field.name),
-      h("button", { type: "button", onclick: () => input.click() }, "Choose photos…"), input),
-    h("p", { class: "help" }, "Choose one or more photos, then save. A few minutes after saving, they are resized and appear in this album, and this list empties."),
-    list);
+    h("div", { class: "list-head" }, h("h3", { class: "list-title" }, field.label || field.name), choose, input),
+    h("p", { class: "help" }, "Choose one or more photos, then save. Each one is made smaller on this device as you add it, and its camera details, including the location, are removed. A few minutes after saving, the photos appear in this album and this list empties."),
+    status, list);
 }

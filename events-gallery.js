@@ -118,6 +118,27 @@
   const fileOf = (id, n) => DATA[id].photos[n][3] || 'photos/events/' + id + '/' + pad(n + 1) + '.jpg';
   const thumbOf = (id, n) => DATA[id].photos[n][4] || 'photos/events/' + id + '/' + pad(n + 1) + '-t.jpg';
 
+  // ---------- Smaller WebP copies ----------
+  // The published site lists each photo's width in #eg-webp (scripts/optimize-images.mjs); a local build has no list.
+  const webpEl = document.getElementById('eg-webp');
+  const WEBP = webpEl ? JSON.parse(webpEl.textContent) : {};
+  const WIDTHS = [320, 480, 640, 800, 1080, 1280, 1600, 2000];
+  function webpSet(file) {
+    const width = Math.abs(WEBP[file] || 0); // negative: the full size is the original file
+    if (!width) return '';
+    const enc = (p) => p.split('/').map(encodeURIComponent).join('/');
+    const base = 'opt/' + file.replace(/^\/+/, '').replace(/\.[^.]+$/, '');
+    return WIDTHS.filter((w) => w < width).concat(width)
+      .map((w) => (w === width && WEBP[file] < 0 ? enc(file) : enc(base + '-' + w + '.webp')) + ' ' + w + 'w').join(', ');
+  }
+  // Show `file` as its WebP copy that suits `sizes`, or as itself when there is none or the copy does not load.
+  function setPhoto(im, file, sizes) {
+    const set = webpSet(file);
+    im.onerror = set ? () => { im.onerror = null; im.removeAttribute('srcset'); im.src = file; } : null;
+    if (set) { im.sizes = sizes; im.srcset = set; } else im.removeAttribute('srcset');
+    im.src = file; // after srcset, so that only one file is fetched
+  }
+
   function show(i) {
     const photos = DATA[album.id].photos;
     at = (i + photos.length) % photos.length;
@@ -126,7 +147,9 @@
     img.width = w;
     img.height = h;
     img.alt = alt;
-    img.src = file;
+    // The photo is fitted inside the stage, so it needs the narrower of the two.
+    const fit = Math.min(fig.clientWidth, (fig.clientHeight * w) / h);
+    setPhoto(img, file, fit ? Math.ceil(fit) + 'px' : '100vw');
     if (!img.parentNode) fig.appendChild(img);
     countV.textContent = (at + 1) + ' of ' + photos.length;
     dl.href = file;
@@ -156,12 +179,12 @@
       b.type = 'button';
       b.setAttribute('aria-label', 'Photo ' + (k + 1) + ' of ' + photos.length);
       const im = document.createElement('img');
-      im.src = thumbOf(id, k);
       im.alt = '';
       im.width = 72;
       im.height = 48;
       im.loading = 'lazy';
       im.decoding = 'async';
+      setPhoto(im, thumbOf(id, k), '72px');
       b.appendChild(im);
       b.addEventListener('click', () => show(k));
       li.appendChild(b);
@@ -207,6 +230,24 @@
 
   // ---------- Bookshelf ----------
   // Progressive enhancement: the card grid stays in the page (and is the no-script view); this builds the shelf from it.
+  // A closed book's cover is edge-on, so the thumbnail is enough until the book is opened.
+  function thumbOrFull(im, id, sizes) {
+    im.onerror = null;
+    im.sizes = sizes;
+    im.srcset = thumbOf(id, 0) + ' 480w, ' + fileOf(id, 0) + ' 1280w';
+  }
+  function closedCover(im, id) {
+    if (webpSet(thumbOf(id, 0))) { setPhoto(im, thumbOf(id, 0), '40px'); return; }
+    thumbOrFull(im, id, '40px');
+    im.src = thumbOf(id, 0);
+  }
+  // An open one needs the photo as wide as its cover-cropped height asks for (the photos are 3:2).
+  function openCover(b) {
+    const need = Math.ceil(Math.max(b.cover.offsetWidth, b.cover.offsetHeight * 1.5));
+    if (webpSet(fileOf(b.id, 0))) setPhoto(b.img, fileOf(b.id, 0), need + 'px');
+    else thumbOrFull(b.img, b.id, '1280px');
+  }
+
   function buildShelf() {
     const GAP = 3;
     const PAD = 16;
@@ -253,13 +294,11 @@
       const cover = mk('div', 'eg-book__cover', turn);
       cover.setAttribute('aria-hidden', 'true');
       const im = mk('img', '', cover);
-      im.src = thumbOf(id, 0);
-      im.srcset = thumbOf(id, 0) + ' 480w, ' + fileOf(id, 0) + ' 1280w';
-      im.sizes = '40px';
       im.alt = '';
       im.width = 480;
       im.height = 320;
       im.decoding = 'async';
+      closedCover(im, id);
       mk('span', 'eg-book__hinge', cover);
       mk('span', 'eg-book__shade', cover);
       mk('div', 'eg-book__pool', li).setAttribute('aria-hidden', 'true');
@@ -362,12 +401,12 @@
       if (!b || b.li.hidden || b === openBook) return;
       if (openBook) closeBook(true);
       openBook = b;
-      b.img.sizes = '1280px';
       b.li.classList.remove('is-closing');
       b.li.classList.add('is-open');
       b.btn.setAttribute('aria-pressed', 'true');
       setRoving(b);
       layout();
+      openCover(b); // after layout, which sets the cover's size
       setCaption();
       if (!quiet) sounds.play('pull');
       reveal(b);

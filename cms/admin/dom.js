@@ -23,6 +23,7 @@ export function append(el, kids) {
 let uid = 0;
 export const nextId = (p = "f") => `${p}${++uid}`;
 export function autosize(t) {
+  if (!t.getClientRects().length) return; // hidden: measured again when its section opens
   t.style.height = "auto";
   t.style.height = t.scrollHeight + 2 + "px";
 }

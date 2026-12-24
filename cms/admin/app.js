@@ -1,7 +1,7 @@
 // SPS content portal: sign-in, editor, before/after and publish. Talks to the GitHub API with the admin's own token.
 import { parseYaml } from "./pages-yml.js";
 import { GitHub, GhError, resolveConfig, BRANCH } from "./github.js";
-import { h, fmtBytes } from "./dom.js";
+import { h, fmtBytes, autosize } from "./dom.js";
 import { buildSchema, clone, serialize, diffFields, merge3, allStrings, uniquePath, IMAGE_EXT, MAX_BYTES, WARN_BYTES, slug, todayIso, newObject, isObj, plain } from "./model.js";
 import { renderFields } from "./form.js";
 import { openPicker } from "./picker.js";
@@ -12,6 +12,7 @@ const TOKEN_KEY = `sps-admin-token:${cfg.repo}`;
 const TITLE = `SPS Content: new website (${cfg.repo.split("/")[1]})`;
 document.title = TITLE;
 const app = document.getElementById("app");
+const narrow = matchMedia("(max-width: 799.98px)"); // the menu is a drawer at these widths
 
 const S = {
   gh: null, user: null, schema: null,
@@ -70,6 +71,14 @@ const confirmDiscard = () => dialog({
   actions: [{ label: "Keep editing", value: false }, { label: "Discard changes", value: true, primary: true }],
 });
 
+// Auto-growing text boxes are measured again when the width changes (rotation, window resize).
+let lastWidth = window.innerWidth;
+window.addEventListener("resize", () => {
+  if (window.innerWidth === lastWidth) return;
+  lastWidth = window.innerWidth;
+  requestAnimationFrame(() => document.querySelectorAll("textarea.autogrow").forEach(autosize));
+});
+
 // ---- Image and file helpers ----------------------------------------------------------------------------------------
 
 const media = () => (S.schema ? S.schema.media : new Map());
@@ -93,6 +102,7 @@ function takenPaths() {
 
 async function uploadFile(file, mediaDef, dir, opts = {}) {
   if (!mediaDef) throw new Error("This field has no photo folder set up.");
+  if (/\.(heic|heif)$/i.test(file.name) || /hei[cf]/i.test(file.type)) throw new Error(`${file.name} is an iPhone HEIC photo, which the website cannot use. Pick it from your photo library so the phone converts it to JPEG, or set Settings, Camera, Formats to "Most Compatible" and take it again.`);
   if (!(file.type.startsWith("image/") || IMAGE_EXT.test(file.name))) throw new Error(`${file.name} is not an image.`);
   if (file.size > MAX_BYTES) throw new Error(`${file.name} is ${fmtBytes(file.size)}. The limit is 45 MB, so please make it smaller (for example 3000 pixels wide) and try again.`);
   if (file.size > WARN_BYTES) notify(`${file.name} is ${fmtBytes(file.size)}. That is fine, but saving will take longer.`, "warn");
@@ -146,6 +156,7 @@ window.addEventListener("beforeunload", (e) => { if (isDirty()) { e.preventDefau
 
 function renderSignIn(message) {
   stopTimers();
+  setMenu(false, false);
   const input = h("input", { type: "password", id: "tokenInput", autocomplete: "off", spellcheck: "false", required: true, "aria-describedby": "tokenHelp" });
   const remember = h("input", { type: "checkbox", id: "remember" });
   const err = h("p", { class: "error", role: "alert", id: "signinError" }, message || "");
@@ -262,17 +273,45 @@ function buildShell() {
     } else addEntry(n, nav);
   }
   nav.append(h("hr"), h("a", { href: "#/compare", "data-route": "compare" }, "Before / after"), h("a", { href: "#/publish", "data-route": "publish" }, "Publish"));
-  const menuBtn = h("button", { type: "button", id: "menuBtn", "aria-expanded": "false", "aria-controls": "side", onclick: () => {
-    const open = document.body.classList.toggle("menu-open");
-    menuBtn.setAttribute("aria-expanded", String(open));
-  } }, "Menu");
+  const menuBtn = h("button", { type: "button", id: "menuBtn", "aria-expanded": "false", "aria-controls": "side", onclick: () => setMenu(true) }, "Menu");
+  const askSignOut = async () => { setMenu(false); if (isDirty() && !(await confirmDiscard())) return; signOut(); };
+  nav.append(h("button", { type: "button", class: "signout-menu", onclick: askSignOut }, "Sign out"));
+  // Choosing a section closes the drawer, also when it is the section already open.
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
   app.replaceChildren(
-    h("header", { class: "top" }, menuBtn, h("h1", {}, TITLE), h("span", { class: "grow" }),
-      h("span", { class: "who" }, h("img", { src: S.user.avatar_url || "", alt: "", width: "24", height: "24" }), h("span", {}, S.user.login)),
-      h("button", { type: "button", onclick: async () => { if (isDirty() && !(await confirmDiscard())) return; signOut(); } }, "Sign out")),
+    h("header", { class: "top" }, menuBtn,
+      h("h1", { title: TITLE }, h("span", { class: "t-full" }, TITLE), h("span", { class: "t-short" }, "SPS: new website")),
+      h("span", { class: "grow" }),
+      h("span", { class: "who" }, h("img", { src: S.user.avatar_url || "", alt: "", width: "24", height: "24" }), h("span", { class: "who-name" }, S.user.login)),
+      h("button", { type: "button", class: "signout-top", onclick: askSignOut }, "Sign out")),
     h("div", { id: "freshness" }),
-    h("div", { class: "layout" }, h("aside", { id: "side" }, nav), h("main", { id: "main", tabindex: "-1" })));
+    h("div", { class: "layout" },
+      h("div", { class: "backdrop", onclick: () => setMenu(false) }),
+      h("aside", { id: "side" },
+        h("div", { class: "drawer-head" }, h("strong", {}, "Menu"),
+          h("button", { type: "button", class: "icon", id: "menuClose", "aria-label": "Close menu", onclick: () => setMenu(false) }, "×")),
+        nav),
+      h("main", { id: "main", tabindex: "-1" })));
 }
+
+/** Open or close the menu drawer. While open, the rest of the page is inert and does not scroll. */
+function setMenu(open, restoreFocus = true) {
+  const root = document.documentElement;
+  const was = root.classList.contains("menu-open");
+  open = open && narrow.matches;
+  root.classList.toggle("menu-open", open);
+  for (const el of document.querySelectorAll(".top, #freshness, #main, #toasts")) el.inert = open;
+  const side = document.getElementById("side");
+  if (side) for (const [k, v] of [["role", "dialog"], ["aria-modal", "true"], ["aria-label", "Menu"]]) open ? side.setAttribute(k, v) : side.removeAttribute(k);
+  const btn = document.getElementById("menuBtn");
+  if (btn) btn.setAttribute("aria-expanded", String(open));
+  if (open) document.getElementById("menuClose").focus();
+  else if (was && restoreFocus && btn && narrow.matches) btn.focus();
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && document.documentElement.classList.contains("menu-open")) { e.preventDefault(); setMenu(false); }
+});
+narrow.addEventListener("change", () => setMenu(false, false));
 
 async function checkPortalFreshness() {
   const meta = document.querySelector('meta[name="sps-build"]');
@@ -295,6 +334,7 @@ function currentRoute() {
 
 window.addEventListener("hashchange", async () => {
   if (!S.schema) return;
+  setMenu(false);
   if (S.skipHash) { S.skipHash = false; return; }
   if (currentRoute() === S.route) return;
   if (isDirty() && currentRoute() !== S.route) {
@@ -310,9 +350,7 @@ async function route() {
   stopTimers();
   const r = currentRoute();
   S.route = r;
-  document.body.classList.remove("menu-open");
-  const mb = document.getElementById("menuBtn");
-  if (mb) mb.setAttribute("aria-expanded", "false");
+  setMenu(false);
   document.querySelectorAll("#nav a").forEach((a) => {
     const on = a.dataset.route === r;
     on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
@@ -385,9 +423,10 @@ function paintEditor(main) {
   const notice = h("div", { id: "notice", "aria-live": "polite" });
   main.replaceChildren(
     h("div", { class: "editor-bar" },
-      h("h2", {}, entry.label), h("span", { id: "dirtyNote", class: "muted" }, "No changes"), h("span", { class: "grow" }),
-      h("button", { type: "button", id: "discardBtn", disabled: true, onclick: async () => { if (await confirmDiscard()) { discardPending(); S.editor = null; viewEditor(main, entry); } } }, "Discard"),
-      h("button", { type: "button", id: "saveBtn", class: "primary", disabled: true, onclick: () => save(main) }, "Save")),
+      h("h2", {}, entry.label),
+      h("div", { class: "save-actions" }, h("span", { id: "dirtyNote", class: "muted", role: "status" }, "No changes"), h("span", { class: "grow" }),
+        h("button", { type: "button", id: "discardBtn", disabled: true, onclick: async () => { if (await confirmDiscard()) { discardPending(); S.editor = null; viewEditor(main, entry); } } }, "Discard"),
+        h("button", { type: "button", id: "saveBtn", class: "primary", disabled: true, onclick: () => save(main) }, "Save"))),
     notice, form);
   updateBar();
 }

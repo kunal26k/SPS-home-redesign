@@ -35,11 +35,16 @@ export function openPicker(ctx, media) {
       const f = fileInput.files[0];
       fileInput.value = "";
       if (!f) return;
+      uploadBtn.disabled = true;
+      status.className = "muted";
+      status.textContent = "Optimizing…";
       try {
         const up = await ctx.uploadFile(f, media, cur ? `${media.input}/${cur}` : media.input);
         finish(up.value);
       } catch (e) { status.className = "error"; status.textContent = e.message; }
+      uploadBtn.disabled = false;
     });
+    const uploadBtn = h("button", { type: "button", onclick: () => fileInput.click() }, "Upload new here");
 
     function paint() {
       all = images();
@@ -79,8 +84,7 @@ export function openPicker(ctx, media) {
     dlg.append(
       h("div", { class: "dlg-head" }, h("h2", { id: "pickerTitle" }, `Choose an image: ${media.label}`),
         h("button", { type: "button", onclick: () => finish(null) }, "Close")),
-      h("div", { class: "picker-tools" }, crumbs, search,
-        h("button", { type: "button", onclick: () => fileInput.click() }, "Upload new here"), fileInput),
+      h("div", { class: "picker-tools" }, crumbs, search, uploadBtn, fileInput),
       status, grid);
     dlg.addEventListener("cancel", (e) => { e.preventDefault(); finish(null); });
     document.body.append(dlg);

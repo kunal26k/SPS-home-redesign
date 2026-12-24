@@ -13,10 +13,11 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const media = [
   ["photos", "Photos", "photos"],
   ["uploads", "Uploads", "uploads"],
-  ["inbox", "Photo inbox", "uploads/inbox"],
+  ["inbox", "Upload inbox", "uploads/inbox"],
   ["assets", "Logo and icons", "assets"],
   ["video", "Video stills", "video"],
-].map(([name, label, input]) => ({ name, label, input, output: `/${input}`, categories: ["image"] }));
+// The inbox also takes the banner video before the build makes it smaller.
+].map(([name, label, input]) => ({ name, label, input, output: `/${input}`, categories: name === "inbox" ? ["image", "video"] : ["image"] }));
 
 const config = { media, content: JSON.parse(readFileSync(join(root, "scripts/schema.json"), "utf8")) };
 

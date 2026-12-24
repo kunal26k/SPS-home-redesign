@@ -32,7 +32,7 @@
         {{#if header.whatsappLabel}}<a class="textlink" href="{{header.whatsappLink|href}}">{{header.whatsappLabel}}</a>{{/if}}
       </div>
     </div>
-    <figure class="pagehead__photo">{{#if header.photo}}<img src="{{header.photo|src}}" alt="{{header.photoAlt}}" width="{{header.photo|w}}" height="{{header.photo|h}}" fetchpriority="high">{{/if}}</figure>
+    <figure class="pagehead__photo">{{#if header.photo}}<img src="{{header.photo|src}}" sizes="(max-width: 40rem) calc(166.7vw - 53px), (max-width: 60rem) calc(166.7vw - 80px), min(83.4vw - 133px, 1067px)" alt="{{header.photoAlt}}" width="{{header.photo|w}}" height="{{header.photo|h}}" fetchpriority="high">{{/if}}</figure>
   </div>
 </section>
 
@@ -74,7 +74,7 @@
 
     <ul class="adm-reasons">
       {{#each why.reasons}}<li>
-        {{#if this.photo}}<img src="{{this.photo|src}}" width="{{this.photo|w}}" height="{{this.photo|h}}" alt="{{this.photoAlt}}" loading="lazy" decoding="async">{{/if}}
+        {{#if this.photo}}<img src="{{this.photo|src}}" sizes="(max-width: 40rem) calc(118.5vw - 38px), (max-width: 60rem) calc(118.5vw - 57px), min(39.5vw - 76px, 493px)" width="{{this.photo|w}}" height="{{this.photo|h}}" alt="{{this.photoAlt}}" loading="lazy" decoding="async">{{/if}}
         <div class="adm-reasons__title"><span class="num">{{@n2}}</span><h3>{{this.title}}</h3></div>
         <p class="adm-reasons__detail">{{this.text}}</p>
       </li>{{|}}
@@ -188,7 +188,7 @@
     </div>
 
     <div class="adm-tourpics">
-      {{#each visit.photos}}<figure>{{#if this.photo}}<img src="{{this.photo|src}}" width="{{this.photo|w}}" height="{{this.photo|h}}" alt="{{this.photoAlt}}" loading="lazy" decoding="async">{{/if}}<figcaption aria-hidden="true">{{this.caption}}</figcaption></figure>{{|}}
+      {{#each visit.photos}}<figure>{{#if this.photo}}<img src="{{this.photo|src}}" sizes="(max-width: 40rem) calc(50vw - 24px), (max-width: 60rem) calc(50vw - 40px), min(25vw - 56px, 304px)" width="{{this.photo|w}}" height="{{this.photo|h}}" alt="{{this.photoAlt}}" loading="lazy" decoding="async">{{/if}}<figcaption aria-hidden="true">{{this.caption}}</figcaption></figure>{{|}}
       {{/each}}
     </div>
 
@@ -345,7 +345,7 @@
 
 {{> footer}}
 
-<script src="main.js?v=20261223" defer></script>
+<script src="main.js?v=20261225" defer></script>
 <script src="admissions.js?v=20261223" defer></script>
 </body>
 </html>

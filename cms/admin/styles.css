@@ -37,7 +37,7 @@ input[type=text], input[type=password], input[type=search], input[type=date], in
   font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 8px; width: 100%;
 }
 textarea { resize: vertical; min-height: 34px; overflow: hidden; }
-input:disabled, textarea:disabled, select:disabled { background: var(--soft); color: var(--muted); }
+input:disabled, input[readonly], textarea:disabled, select:disabled { background: var(--soft); color: var(--muted); }
 input[type=text]:hover, textarea:hover, select:hover { border-color: #d4d4d4; }
 
 /* shell */
@@ -120,6 +120,8 @@ input[type=text]:hover, textarea:hover, select:hover { border-color: #d4d4d4; }
 .thumb.broken, .photo img.broken, .tile img.broken { opacity: .35; }
 .image-side { display: grid; gap: 6px; min-width: 0; }
 .path { color: var(--muted); overflow-wrap: anywhere; }
+.video-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.video-preview { width: 100%; max-width: 360px; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: var(--radius); background: var(--soft); }
 .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
 .photo { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: grid; align-content: start; }
 .photo img, .photo .thumb { width: 100%; height: 130px; object-fit: cover; border: 0; border-radius: 0; background: var(--soft); }
@@ -140,7 +142,8 @@ dialog p { margin: 0 0 12px; }
 .chg-path { font-weight: 600; }
 .del { color: var(--del); }
 .arrow { color: var(--muted); }
-.img-val { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
+.img-val { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; vertical-align: middle; }
+.upload-size { white-space: nowrap; }
 .img-val img { width: 56px; height: 40px; object-fit: cover; border: 1px solid var(--line); border-radius: 4px; }
 .dlg-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
 .dlg-head h2 { margin: 0; }

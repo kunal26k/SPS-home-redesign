@@ -5,7 +5,26 @@ export const IMAGE_EXT = /\.(jpe?g|png|webp|gif|avif|svg)$/i;
 // Listing the types (not image/*) makes iPhones hand over JPEG instead of HEIC, which the site cannot use.
 export const UPLOAD_ACCEPT = "image/jpeg,image/png,image/webp,image/gif,image/avif,image/svg+xml";
 export const WARN_BYTES = 20 * 1024 * 1024;
-export const MAX_BYTES = 45 * 1024 * 1024;
+export const MAX_BYTES = 45 * 1024 * 1024; // what may be saved
+export const MAX_ORIGINAL_BYTES = 100 * 1024 * 1024; // a photo before it is made smaller
+export const VIDEO_EXT = /\.(mp4|mov|m4v)$/i;
+export const VIDEO_ACCEPT = "video/mp4,video/quicktime,.mp4,.mov,.m4v";
+
+export const isVideoFile = (file) => VIDEO_EXT.test(file.name) || /^video\/(mp4|quicktime|x-m4v)$/i.test(file.type);
+
+/** Does an MP4 or MOV hold a picture track? (A track handler of type "vide", whatever the codec.) */
+export function hasVideoTrack(b) {
+  const is = (i, word) => word.split("").every((c, k) => b[i + k] === c.charCodeAt(0));
+  for (let i = b.indexOf(0x68); i >= 0; i = b.indexOf(0x68, i + 1)) if (is(i, "hdlr") && is(i + 12, "vide")) return true;
+  return false;
+}
+
+/** "2 photos and 1 video" for the waiting uploads ([{ path }]). */
+export function uploadSummary(uploads) {
+  const videos = uploads.filter((u) => VIDEO_EXT.test(u.path)).length;
+  const n = (count, word) => (count ? `${count} ${word}${count === 1 ? "" : "s"}` : "");
+  return [n(uploads.length - videos, "photo"), n(videos, "video")].filter(Boolean).join(" and ");
+}
 
 export const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 export const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);

@@ -39,7 +39,7 @@
       </ul>
     </div>
     <figure class="pagehead__photo">
-      {{#if header.photo}}<img src="{{header.photo|src}}" alt="{{header.photoAlt}}" width="{{header.photo|w}}" height="{{header.photo|h}}" fetchpriority="high">{{/if}}
+      {{#if header.photo}}<img src="{{header.photo|src}}" sizes="(max-width: 40rem) calc(166.7vw - 53px), (max-width: 60rem) calc(166.7vw - 80px), min(83.4vw - 133px, 1067px)" alt="{{header.photoAlt}}" width="{{header.photo|w}}" height="{{header.photo|h}}" fetchpriority="high">{{/if}}
     </figure>
   </div>
 </section>
@@ -76,7 +76,7 @@
               {{/each}}
             </ul>
           </div>
-          {{#if this.photo}}<img src="{{this.photo|src}}" width="{{this.photo|w}}" height="{{this.photo|h}}" alt="{{this.photoAlt}}" loading="lazy" decoding="async">{{/if}}
+          {{#if this.photo}}<img src="{{this.photo|src}}" sizes="(max-width: 40rem) calc(100vw - 120px), (max-width: 60rem) calc(100vw - 136px), min(64.8vw - 174px, 758px)" width="{{this.photo|w}}" height="{{this.photo|h}}" alt="{{this.photoAlt}}" loading="lazy" decoding="async">{{/if}}
         </article>
       </li>{{|}}
       {{/each}}
@@ -198,7 +198,7 @@
 
     <div class="ac-photos">
       {{#each arts.photos}}<figure>
-        {{#if this.photo}}<img src="{{this.photo|src}}" width="{{this.photo|w}}" height="{{this.photo|h}}" alt="{{this.photoAlt}}" loading="lazy" decoding="async">{{/if}}
+        {{#if this.photo}}<img src="{{this.photo|src}}" sizes="(max-width: 40rem) calc(50vw - 24px), (max-width: 60rem) calc(50vw - 40px), (max-width: 75rem) calc(50vw - 80px), min(25vw - 56px, 304px)" width="{{this.photo|w}}" height="{{this.photo|h}}" alt="{{this.photoAlt}}" loading="lazy" decoding="async">{{/if}}
         <figcaption>{{this.caption}}</figcaption>
       </figure>{{|}}
       {{/each}}
@@ -451,6 +451,6 @@
 
 {{> footer}}
 
-<script src="main.js?v=20261223" defer></script>
+<script src="main.js?v=20261225" defer></script>
 </body>
 </html>

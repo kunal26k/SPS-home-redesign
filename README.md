@@ -19,6 +19,22 @@ python3 -m http.server -d dist
 
 Then open http://localhost:8000/index.html. Serve it over http: the Hairline lockers figure is an ES module and does not load from `file://` (the page still works without it).
 
+## Optimizing photos and videos
+
+Nothing needs doing by hand.
+
+- In the portal, a photo is made smaller on the admin's device before it is uploaded (`cms/admin/optimize.js`): at most 2000 px on the long edge, JPEG, camera details and location removed. Transparent PNGs stay PNG; SVG and GIF are left alone.
+- A new banner video (MP4 or MOV, up to 45 MB) is converted after saving by `scripts/process-videos.mjs` (needs ffmpeg): first 20 seconds, no sound, 1920 and 1280 versions and a still picture. If it cannot be converted, the present video stays and everything else is still published.
+- At publishing, `scripts/optimize-images.mjs` writes WebP copies of every page image in several widths into `dist/opt/` and adds them as `srcset`. The originals stay. It needs sharp (`SHARP_DIR`); without it the step is skipped. Finished copies are cached in `OPT_CACHE`, outside the repository.
+- A new `<img>` in a template needs a `sizes` attribute saying how wide it is shown, or it gets no smaller copies.
+
+To try the publishing step locally:
+
+```
+npm install --prefix /tmp/sharp sharp@0.35.5
+node scripts/build.mjs && SHARP_DIR=/tmp/sharp node scripts/optimize-images.mjs dist
+```
+
 ## Files
 
 - `templates/index.html`, `styles.css` (the Hallmark stamp, waivers and critique are the first lines), `tokens.css`, `base.css`, `main.js` (nav menu, news accordion).

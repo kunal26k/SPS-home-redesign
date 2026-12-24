@@ -29,7 +29,7 @@ const errors = [];
 const warnings = [];
 const err = (m) => errors.push(m);
 
-const ALLOWED_TYPES = new Set(["string", "text", "number", "boolean", "date", "image", "select", "object", "uuid"]);
+const ALLOWED_TYPES = new Set(["string", "text", "number", "boolean", "date", "image", "file", "select", "object", "uuid"]);
 const NAME = /^[A-Za-z0-9_-]+$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const stats = [];
@@ -117,6 +117,7 @@ function checkFields(fields, objects, path, entry) {
       case "string":
       case "text":
       case "image":
+      case "file":
         if (!present.every((v) => typeof v === "string")) err(`${entry}:${p} ${f.type} field holds a non-string`);
         break;
       case "date":
@@ -140,9 +141,9 @@ function checkFields(fields, objects, path, entry) {
         break;
     }
     if (f.type !== "object" && f.fields) err(`${entry}:${p} has fields but is not an object`);
-    if (f.type === "image") {
+    if (f.type === "image" || f.type === "file") {
       const lib = f.options?.media;
-      if (!mediaByName.has(lib)) err(`${entry}:${p} image media "${lib}" is not a media library`);
+      if (!mediaByName.has(lib)) err(`${entry}:${p} ${f.type} media "${lib}" is not a media library`);
       else {
         const out = mediaByName.get(lib).output;
         for (const v of present) {

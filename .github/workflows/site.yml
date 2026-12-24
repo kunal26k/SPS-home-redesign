@@ -45,6 +45,14 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/sharp" sharp@0.35.5
           echo "SHARP_DIR=$RUNNER_TEMP/sharp" >> "$GITHUB_ENV"
 
+      # Finished WebP versions from earlier runs (scripts/optimize-images.mjs). Outside the checkout.
+      - name: Image cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/opt-cache
+          key: opt-cache-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: opt-cache-
+
       # Processes uploaded photos, restores keys Pages CMS deleted (it drops empty strings on save),
       # commits and pushes any change to this branch, then checks the CMS config is up to date.
       - name: Prepare content
@@ -52,6 +60,8 @@ jobs:
 
       # Builds, stamps with the commit sha, and publishes (main -> live + compare page, preview -> /preview/).
       - name: Build and deploy
+        env:
+          OPT_CACHE: ${{ runner.temp }}/opt-cache
         run: scripts/build-and-deploy.sh "$BRANCH"
 
       # Pushes made with GITHUB_TOKEN do not start other workflow runs, so this job syncs preview AND
@@ -63,6 +73,8 @@ jobs:
 
       - name: Rebuild preview
         if: env.BRANCH == 'main' && steps.sync.outputs.changed == 'true'
+        env:
+          OPT_CACHE: ${{ runner.temp }}/opt-cache
         run: |
           scripts/prepare-content.sh preview
           scripts/build-and-deploy.sh preview

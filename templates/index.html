@@ -22,7 +22,7 @@
 
 <!-- Hero: Poster. The campus photograph, full bleed, with the headline on a paper plate at its base. -->
 <section class="hero" id="home" aria-labelledby="hero-title">
-  <video class="hero__img hero__video" muted loop playsinline preload="auto" poster="{{hero.videoPoster|src}}" width="1920" height="1080" aria-label="{{hero.videoLabel}}">
+  <video class="hero__img hero__video" muted loop playsinline preload="none" poster="{{hero.videoPoster|src}}" width="1920" height="1080" aria-label="{{hero.videoLabel}}">
     {{#if hero.videoSmall}}<source src="{{hero.videoSmall|src}}" type="video/mp4" media="(max-width: 60rem)">{{/if}}
     {{#if hero.videoLarge}}<source src="{{hero.videoLarge|src}}" type="video/mp4">{{/if}}
   </video>
@@ -44,7 +44,7 @@
   <div class="container">
     <div class="about__split">
       <figure class="about__photo">
-        {{#if about.photo}}<img src="{{about.photo|src}}" width="{{about.photo|w}}" height="{{about.photo|h}}" alt="{{about.photoAlt}}" loading="lazy" decoding="async">{{/if}}
+        {{#if about.photo}}<img src="{{about.photo|src}}" sizes="(max-width: 40rem) calc(100vw - 32px), (max-width: 60rem) calc(100vw - 48px), (max-width: 68.75rem) 440px, min(41.7vw - 72px, 528px)" width="{{about.photo|w}}" height="{{about.photo|h}}" alt="{{about.photoAlt}}" loading="lazy" decoding="async">{{/if}}
         <figcaption>{{about.caption|rich}}</figcaption>
       </figure>
       <div class="about__text">
@@ -98,7 +98,7 @@
             <p class="meta">{{this.grades}}</p>
             <p class="stack__detail">{{this.text}}</p>
           </div>
-          {{#if this.photo}}<img src="{{this.photo|src}}" width="{{this.photo|w}}" height="{{this.photo|h}}" alt="{{this.photoAlt}}" loading="lazy" decoding="async">{{/if}}
+          {{#if this.photo}}<img src="{{this.photo|src}}" width="{{this.photo|w}}" height="{{this.photo|h}}" alt="{{this.photoAlt}}" sizes="(max-width: 40rem) calc(100vw - 120px), (max-width: 60rem) calc(100vw - 136px), min(58.3vw - 157px, 682px)" loading="lazy" decoding="async">{{/if}}
         </article>
       </li>{{|}}
       {{/each}}
@@ -172,28 +172,28 @@
     </div>
     <div class="life__grid">
       <figure class="life__a">
-        {{#if gallery.photo1}}<img src="{{gallery.photo1|src}}" width="{{gallery.photo1|w}}" height="{{gallery.photo1|h}}" alt="{{gallery.photo1Alt}}" loading="lazy" decoding="async">{{/if}}
+        {{#if gallery.photo1}}<img src="{{gallery.photo1|src}}" sizes="(max-width: 40rem) calc(105vw - 33px), (max-width: 60rem) calc(105vw - 50px), (max-width: 89.9375rem) 745px, 752px" width="{{gallery.photo1|w}}" height="{{gallery.photo1|h}}" alt="{{gallery.photo1Alt}}" loading="lazy" decoding="async">{{/if}}
         <figcaption>{{gallery.caption1}}</figcaption>
       </figure>
       <p class="life__text">{{gallery.note}}</p>
       <figure class="life__b">
-        {{#if gallery.photo2}}<img src="{{gallery.photo2|src}}" width="{{gallery.photo2|w}}" height="{{gallery.photo2|h}}" alt="{{gallery.photo2Alt}}" loading="lazy" decoding="async">{{/if}}
+        {{#if gallery.photo2}}<img src="{{gallery.photo2|src}}" sizes="(max-width: 40rem) calc(100vw - 32px), (max-width: 60rem) calc(100vw - 48px), (max-width: 89.9375rem) 283px, 304px" width="{{gallery.photo2|w}}" height="{{gallery.photo2|h}}" alt="{{gallery.photo2Alt}}" loading="lazy" decoding="async">{{/if}}
         <figcaption>{{gallery.caption2}}</figcaption>
       </figure>
       <figure class="life__c">
-        {{#if gallery.photo3}}<img src="{{gallery.photo3|src}}" width="{{gallery.photo3|w}}" height="{{gallery.photo3|h}}" alt="{{gallery.photo3Alt}}" loading="lazy" decoding="async">{{/if}}
+        {{#if gallery.photo3}}<img src="{{gallery.photo3|src}}" sizes="(max-width: 40rem) calc(100vw - 32px), (max-width: 60rem) calc(100vw - 48px), (max-width: 89.9375rem) 283px, 304px" width="{{gallery.photo3|w}}" height="{{gallery.photo3|h}}" alt="{{gallery.photo3Alt}}" loading="lazy" decoding="async">{{/if}}
         <figcaption>{{gallery.caption3}}</figcaption>
       </figure>
       <figure class="life__d">
-        {{#if gallery.photo4}}<img src="{{gallery.photo4|src}}" width="{{gallery.photo4|w}}" height="{{gallery.photo4|h}}" alt="{{gallery.photo4Alt}}" loading="lazy" decoding="async">{{/if}}
+        {{#if gallery.photo4}}<img src="{{gallery.photo4|src}}" sizes="(max-width: 40rem) calc(100vw - 32px), (max-width: 60rem) calc(100vw - 48px), (max-width: 89.9375rem) 283px, 304px" width="{{gallery.photo4|w}}" height="{{gallery.photo4|h}}" alt="{{gallery.photo4Alt}}" loading="lazy" decoding="async">{{/if}}
         <figcaption>{{gallery.caption4}}</figcaption>
       </figure>
       <figure class="life__e">
-        {{#if gallery.photo5}}<img src="{{gallery.photo5|src}}" width="{{gallery.photo5|w}}" height="{{gallery.photo5|h}}" alt="{{gallery.photo5Alt}}" loading="lazy" decoding="async">{{/if}}
+        {{#if gallery.photo5}}<img src="{{gallery.photo5|src}}" sizes="(max-width: 40rem) calc(100vw - 32px), (max-width: 60rem) calc(100vw - 48px), (max-width: 89.9375rem) 283px, 304px" width="{{gallery.photo5|w}}" height="{{gallery.photo5|h}}" alt="{{gallery.photo5Alt}}" loading="lazy" decoding="async">{{/if}}
         <figcaption>{{gallery.caption5}}</figcaption>
       </figure>
       <figure class="life__f">
-        {{#if gallery.photo6}}<img src="{{gallery.photo6|src}}" width="{{gallery.photo6|w}}" height="{{gallery.photo6|h}}" alt="{{gallery.photo6Alt}}" loading="lazy" decoding="async">{{/if}}
+        {{#if gallery.photo6}}<img src="{{gallery.photo6|src}}" sizes="(max-width: 40rem) calc(100vw - 32px), (max-width: 60rem) calc(100vw - 48px), min(41.7vw - 72px, 528px)" width="{{gallery.photo6|w}}" height="{{gallery.photo6|h}}" alt="{{gallery.photo6Alt}}" loading="lazy" decoding="async">{{/if}}
         <figcaption>{{gallery.caption6}}</figcaption>
       </figure>
     </div>
@@ -208,12 +208,12 @@
       <div class="news-faq">
         {{#each @news}}<details class="nf-item" name="news-events"{{@openfirst}}>
           <summary>
-            <img class="nf-thumb" src="{{this.thumb|src}}" alt="" loading="lazy" decoding="async" width="56" height="56">
+            <img class="nf-thumb" src="{{this.thumb|src}}" sizes="84px" alt="" loading="lazy" decoding="async" width="56" height="56">
             <span class="nf-sum"><span class="nf-title">{{this.title}}</span><span class="nf-meta"><time datetime="{{this.date}}">{{this.date|date:D MMM YYYY}}</time> <span>{{this.cat}}</span></span></span>
             <svg class="nf-chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </summary>
           <div class="nf-body">
-            <img class="nf-photo" src="{{this.photo|src}}" alt="{{this.photoAlt}}" loading="lazy" decoding="async" width="{{this.photo|w}}" height="{{this.photo|h}}">
+            <img class="nf-photo" src="{{this.photo|src}}" sizes="(max-width: 40rem) calc(100vw - 32px), (max-width: 60rem) calc(100vw - 48px), min(26.6vw - 51px, 331px)" alt="{{this.photoAlt}}" loading="lazy" decoding="async" width="{{this.photo|w}}" height="{{this.photo|h}}">
             <div class="nf-text">
               <p>{{this.text}}</p>
               <a class="textlink" href="events-gallery.html{{#if this.anchor}}#{{this.anchor}}{{/if}}" aria-label="View the {{this.title}} album">{{news.linkLabel}}</a>
@@ -225,7 +225,7 @@
 
       <aside class="moments">
         <div class="moments__collage" aria-hidden="true">
-          {{#each @collage}}<img src="{{this.thumb|src}}" alt="" width="480" height="320" loading="lazy" decoding="async">{{|}}
+          {{#each @collage}}<img src="{{this.thumb|src}}" alt="" sizes="(max-width: 30rem) 126px, (max-width: 40rem) 151px, (max-width: 60rem) calc(25vw - 13px), 156px" width="480" height="320" loading="lazy" decoding="async">{{|}}
           {{/each}}
         </div>
         <h3>{{news.momentsTitle}}</h3>
@@ -322,7 +322,7 @@
 
 {{> footer}}
 
-<script src="main.js?v=20261223" defer></script>
+<script src="main.js?v=20261225" defer></script>
 <script type="module">
 import { lockers } from './vendor/hairline.js';
 const slot = document.querySelector('[data-lockers]');

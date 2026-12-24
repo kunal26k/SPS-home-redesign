@@ -4,6 +4,7 @@
     "description": "Sharda Public School, Almora, a school of excellence in the Deodar forests of Uttarakhand."
   },
   "hero": {
+    "newVideo": "",
     "videoPoster": "/video/hero-faces-poster.jpg",
     "videoLabel": "Sharda Public School students smiling at the camera, one after another",
     "videoSmall": "/video/hero-faces-1280.mp4",

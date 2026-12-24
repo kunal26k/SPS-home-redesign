@@ -5,10 +5,12 @@
 #
 # Run from the checkout root. Steps:
 #   1. node scripts/build.mjs            -> dist/  (main also gets the portal in admin/ and compare/)
-#   2. stamp every html page with <meta name="sps-build" content="<git sha of HEAD>">
+#   2. node scripts/optimize-images.mjs dist   right-sized WebP versions for visitors (needs SHARP_DIR;
+#                                           skipped without it; OPT_CACHE keeps the finished versions)
+#   3. stamp every html page with <meta name="sps-build" content="<git sha of HEAD>">
 #      (the compare page and the portal read it to tell whether the deployed site is up to date)
-#   3. preview: add <meta name="robots" content="noindex"> to every html page
-#   4. scripts/deploy-gh-pages.sh <branch> dist
+#   4. preview: add <meta name="robots" content="noindex"> to every html page
+#   5. scripts/deploy-gh-pages.sh <branch> dist
 #
 # DEPLOY_NO_PUSH / DEPLOY_REMOTE are passed through to deploy-gh-pages.sh.
 set -euo pipefail
@@ -30,6 +32,12 @@ if [ "$branch" = "main" ]; then
   done
 else
   node scripts/build.mjs
+fi
+
+if [ -n "${SHARP_DIR:-}" ]; then
+  node scripts/optimize-images.mjs dist
+else
+  echo "build-and-deploy: SHARP_DIR is not set, skipping image optimizing; the site is published as it is now."
 fi
 
 # Stamp the build. SPS_BUILD_SHA is substituted by perl from the environment.

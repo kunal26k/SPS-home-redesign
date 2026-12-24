@@ -34,7 +34,7 @@
       <h1 id="page-title">{{header.title}}</h1>
       <p class="lead">{{header.intro}}</p>
     </div>
-    <figure class="pagehead__photo">{{#if header.photo}}<img src="{{header.photo|src}}" alt="{{header.photoAlt}}" width="{{header.photo|w}}" height="{{header.photo|h}}" fetchpriority="high">{{/if}}</figure>
+    <figure class="pagehead__photo">{{#if header.photo}}<img src="{{header.photo|src}}" sizes="(max-width: 40rem) calc(166.7vw - 53px), (max-width: 60rem) calc(166.7vw - 80px), min(83.4vw - 133px, 1067px)" alt="{{header.photoAlt}}" width="{{header.photo|w}}" height="{{header.photo|h}}" fetchpriority="high">{{/if}}</figure>
   </div>
 </section>
 
@@ -69,7 +69,7 @@
             </dl>
           </div>
           <aside class="place">
-            <figure>{{#if contact.photo}}<img src="{{contact.photo|src}}" width="{{contact.photo|w}}" height="{{contact.photo|h}}" alt="{{contact.photoAlt}}" loading="lazy" decoding="async">{{/if}}<figcaption class="meta">{{contact.photoCaption}}</figcaption></figure>
+            <figure>{{#if contact.photo}}<img src="{{contact.photo|src}}" sizes="(max-width: 40rem) calc(100vw - 32px), (max-width: 60rem) calc(100vw - 48px), min(33.4vw - 65px, 416px)" width="{{contact.photo|w}}" height="{{contact.photo|h}}" alt="{{contact.photoAlt}}" loading="lazy" decoding="async">{{/if}}<figcaption class="meta">{{contact.photoCaption}}</figcaption></figure>
             <h3>{{contact.placeTitle}}</h3>
             <p>{{contact.placeText}}</p>
             <dl class="place__meta">
@@ -249,7 +249,7 @@
 
 {{> footer}}
 
-<script src="main.js?v=20261223" defer></script>
+<script src="main.js?v=20261225" defer></script>
 <script src="about.js?v=20261224" defer></script>
 </body>
 </html>

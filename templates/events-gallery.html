@@ -32,7 +32,7 @@
         <li><span class="figure num">{{@eg.photoCount}}</span><span class="eg-stats__label">{{header.photosLabel}}</span></li>
       </ul>
     </div>
-    <figure class="pagehead__photo">{{#if header.photo}}<img src="{{header.photo|src}}" alt="{{header.photoAlt}}" width="{{header.photo|w}}" height="{{header.photo|h}}" fetchpriority="high">{{/if}}</figure>
+    <figure class="pagehead__photo">{{#if header.photo}}<img src="{{header.photo|src}}" sizes="(max-width: 40rem) calc(112.5vw - 36px), (max-width: 60rem) calc(112.5vw - 54px), min(56.3vw - 90px, 720px)" alt="{{header.photoAlt}}" width="{{header.photo|w}}" height="{{header.photo|h}}" fetchpriority="high">{{/if}}</figure>
   </div>
 </section>
 
@@ -62,7 +62,7 @@
       <ul class="eg-grid"{{#if @eg.none}} hidden{{/if}}>
         {{#each @eg.cards}}<li class="eg-card" id="{{this.id}}" data-month="{{this.month}}" data-date="{{this.date}}">
           <div class="eg-card__media">
-            <img src="{{this.thumb|src}}"{{#if this.wide}} srcset="{{this.thumb|src}} 480w, {{this.full|src}} {{this.fullWidth}}w" sizes="(min-width: 60.0625rem) 52vw, (min-width: 40.0625rem) 50vw, 100vw"{{/if}} alt="" width="480" height="320" loading="lazy" decoding="async">
+            <img src="{{this.thumb|src}}"{{#if this.wide}} srcset="{{this.thumb|src}} 480w, {{this.full|src}} {{this.fullWidth}}w" sizes="(max-width: 40rem) max(100vw - 32px, 360px), (max-width: 60rem) max(50vw - 40px, 336px), max(576px, min(58.3vw - 88px, 752px))"{{else}} sizes="(max-width: 40rem) max(100vw - 32px, 360px), (max-width: 60rem) max(50vw - 40px, 336px), 416px"{{/if}} alt="" width="480" height="320" loading="lazy" decoding="async">
             <span class="eg-card__cat">{{this.cat}}</span>
           </div>
           <div class="eg-card__body">
@@ -110,7 +110,7 @@
 </dialog>
 
 <script type="application/json" id="eg-data">{{@raw:@eg.data}}</script>
-<script src="main.js?v=20261223" defer></script>
-<script src="events-gallery.js?v=20261224" defer></script>
+<script src="main.js?v=20261225" defer></script>
+<script src="events-gallery.js?v=20261225" defer></script>
 </body>
 </html>

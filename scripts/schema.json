@@ -34,6 +34,15 @@
       "type": "object",
       "fields": [
        {
+        "name": "newVideo",
+        "label": "New banner video",
+        "type": "file",
+        "options": {
+         "media": "inbox"
+        },
+        "description": "MP4 or MOV, up to 45 MB. After you save, it is made smaller for phones and computers automatically, the sound is removed, only the first 20 seconds are used, and its first frame becomes the still picture. If the new video is still listed here 10 minutes after saving, the website could not read it: press Clear and try another file."
+       },
+       {
         "name": "videoPoster",
         "label": "Banner video still picture",
         "type": "image",
@@ -50,13 +59,15 @@
         "name": "videoSmall",
         "label": "Banner video file for phones",
         "type": "string",
-        "description": "Location of the video file in the website's video folder, for example /video/hero-faces-1280.mp4. New video files are added by a developer."
+        "readonly": true,
+        "description": "Filled in automatically after a new banner video is saved."
        },
        {
         "name": "videoLarge",
         "label": "Banner video file for computers",
         "type": "string",
-        "description": "Location of the video file in the website's video folder, for example /video/hero-faces-1280.mp4. New video files are added by a developer."
+        "readonly": true,
+        "description": "Filled in automatically after a new banner video is saved."
        },
        {
         "name": "title",
